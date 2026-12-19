@@ -96,20 +96,20 @@
 
             <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
               <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
-                 title="<p> 0.1% of total for procedures.</p>Including implementation: 199 statements,  2.0% of total for procedures.">9 statements</a>
+                 title="<p> 0.0% of total for procedures.</p>Including implementation: 30 statements,  0.3% of total for procedures.">3 statements</a>
             </li>
 
             <li class="list-inline-item" id="source-file">
               <i class="fa fa-code"></i>
-              <a href="../src/aot_table_module.f90"> Source File</a>
+              <a href="../src/aot_extdouble_table_module.f90"> Source File</a>
             </li>
         </ul>
       </div>
       <div class="col">
         <nav aria-label="breadcrumb">
           <ol class="breadcrumb justify-content-end mb-0">
-                <li class="breadcrumb-item"><a href='../sourcefile/aot_table_module.f90.html'>aot_table_module.f90</a></li>
-                <li class="breadcrumb-item"><a href='../module/aot_table_module.html'>aot_table_module</a></li>
+                <li class="breadcrumb-item"><a href='../sourcefile/aot_extdouble_table_module.f90.html'>aot_extdouble_table_module.f90</a></li>
+                <li class="breadcrumb-item"><a href='../module/aot_extdouble_table_module.html'>aot_extdouble_table_module</a></li>
             <li class="breadcrumb-item active" aria-current="page">aot_get_val</li>
           </ol>
         </nav>
@@ -155,13 +155,7 @@
       </a>
       <div id="modprocs-0" class="collapse">
         <div class="list-group list-group-flush">
-            <a class="list-group-item" href="../interface/aot_get_val~3.html#moduleprocedure-get_table_real~2">get_table_real</a>
-            <a class="list-group-item" href="../interface/aot_get_val~3.html#moduleprocedure-get_table_double~2">get_table_double</a>
-            <a class="list-group-item" href="../interface/aot_get_val~3.html#moduleprocedure-get_table_integer~2">get_table_integer</a>
-            <a class="list-group-item" href="../interface/aot_get_val~3.html#moduleprocedure-get_table_long~2">get_table_long</a>
-            <a class="list-group-item" href="../interface/aot_get_val~3.html#moduleprocedure-get_table_string~2">get_table_string</a>
-            <a class="list-group-item" href="../interface/aot_get_val~3.html#moduleprocedure-get_table_logical~2">get_table_logical</a>
-            <a class="list-group-item" href="../interface/aot_get_val~3.html#moduleprocedure-get_table_userdata~2">get_table_userdata</a>
+            <a class="list-group-item" href="../interface/aot_get_val~3.html#moduleprocedure-get_table_extdouble~2">get_table_extdouble</a>
         </div>
       </div>
     </div>
@@ -175,42 +169,28 @@
 
     <div class="col-md-9" id='text'>
       <h2>public interface aot_get_val</h2>
-      <p>Get a value from the Lua script.</p>
-<p>This is the central interface to retrieve values from a Lua script,
-its general shape looks like
-<code>call aot_{top}_get_val(&lt;outputs&gt;, &lt;id&gt;, default)</code>.
-Where the "outputs" are <code>val</code> and <code>errCode</code>. While "id" is
-at least the Lua context <code>L</code>. For global variables there has to
-be a <code>key</code> to identify the variable.</p>
-<p>The <code>errCode</code> returns an error code with various bits set for
-different errors that might happen while retrieving the variable.
-They can be checked by <code>btest</code> and the different error codes are:</p>
-<ul>
-<li><a href="../module/aot_err_module.html#variable-aoterr_fatal">aoterr_Fatal</a>: Something went irrecoverably wrong</li>
-<li><a href="../module/aot_err_module.html#variable-aoterr_nonexistent">aoterr_NonExistent</a>: The requested variable is not set
-  in the Lua script</li>
-<li><a href="../module/aot_err_module.html#variable-aoterr_wrongtype">aoterr_WrongType</a>: The requested variable in the Lua
-  script does not match the requested data type</li>
-</ul>
-<p>For example a check for a fatal error can be done by
-<code>btest(errCode, aoterr_fatal)</code>.</p>
-<p>For the access to global variables in the Lua script the interface
-therefore, looks like:
-<code>call aot_get_val(val, errCode, L, key, default)</code>.</p>
+      <p>Get a value from a table.</p>
+<p>First the given key is looked up, if this fails, the value
+at the given position is looked up, and if this also fails,
+the default value is returned.
+Positional addressing is only valid, as long,
+as no value was provided by an explicit key
+in the list before the entry in question.</p>
 <p>The interface to access table values looks like:
 <code>call aot_get_val(val, errCode, L, thandle, key, pos, default)</code>.
 Position pos and key are both optional, but one of them has to be provided.
 If both are provided the key takes precedence over the pos, and the pos
 will only be tried if the access to the key fails.
-See for example <a href="../proc/get_table_real.html">get_table_real</a> for a more detailed description of the
-parameters.</p>
-<p>have been no entries specified by keys in the table.
+See for example get_table_real() for a more detailed
+description of the parameters.</p>
+<p>Note that positional addressing only works intuitively as long as there
+have been no entries specified by keys in the table.
 This kind of resembles the behavior of Fortran interfaces with named or
 unnamed arguments, as soon as you provide a name, all following arguments
 have to be given by key also.
 Just stick to this rule for the Lua tables as well to avoid too much
-headache.
-The reason for this is, that positional addressing in Lua refers only to
+headache.</p>
+<p>The reason for this is, that positional addressing in Lua refers only to
 the unnamed entries of the tables.</p>
         <div class="card">
           <div class="card-header">
@@ -220,616 +200,418 @@ the unnamed entries of the tables.</p>
             <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<!-- Generated by graphviz version 2.43.0 (0)
+<!-- Generated by graphviz version 14.1.2 (0)
  -->
 <!-- Title: interface~~aot_get_val~3~~CallsGraph Pages: 1 -->
-<svg id="interfaceaot_get_val3CallsGraph" width="641pt" height="374pt"
- viewBox="0.00 0.00 641.00 373.98" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-<g id="interface~~aot_get_val~3~~CallsGraph" class="graph" transform="scale(0.8 0.8) rotate(0) translate(4 461)">
+<svg id="interfaceaot_get_val3CallsGraph" width="641pt" height="361pt"
+ viewBox="0.00 0.00 641.00 361.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="interface~~aot_get_val~3~~CallsGraph" class="graph" transform="scale(0.806421 0.806421) rotate(0) translate(4 444.27)">
 <title>interface~~aot_get_val~3~~CallsGraph</title>
-<polygon fill="white" stroke="transparent" points="-4,4 -4,-461 793,-461 793,4 -4,4"/>
+<polygon fill="white" stroke="none" points="-4,4 -4,-444.27 790.87,-444.27 790.87,4 -4,4"/>
 <!-- interface~aot_get_val~3 -->
 <g id="interface~~aot_get_val~3~~CallsGraph_node1" class="node">
 <title>interface~aot_get_val~3</title>
-<polygon fill="none" stroke="black" points="73,-331 0,-331 0,-307 73,-307 73,-331"/>
-<text text-anchor="middle" x="36.5" y="-316.6" font-family="Helvetica,sans-Serif" font-size="10.50">aot_get_val</text>
+<polygon fill="none" stroke="black" points="72.27,-272.27 0,-272.27 0,-248 72.27,-248 72.27,-272.27"/>
+<text xml:space="preserve" text-anchor="middle" x="36.13" y="-256.53" font-family="Helvetica,sans-Serif" font-size="10.50">aot_get_val</text>
 </g>
-<!-- proc~get_table_double -->
+<!-- proc~get_table_extdouble -->
 <g id="interface~~aot_get_val~3~~CallsGraph_node2" class="node">
-<title>proc~get_table_double</title>
-<g id="a_interface~~aot_get_val~3~~CallsGraph_node2"><a xlink:href="../proc/get_table_double.html" xlink:title="get_table_double">
-<polygon fill="#d9534f" stroke="#d9534f" points="218.5,-373 114.5,-373 114.5,-349 218.5,-349 218.5,-373"/>
-<text text-anchor="middle" x="166.5" y="-358.6" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">get_table_double</text>
+<title>proc~get_table_extdouble</title>
+<g id="a_interface~~aot_get_val~3~~CallsGraph_node2"><a xlink:href="../proc/get_table_extdouble.html" xlink:title="get_table_extdouble">
+<polygon fill="#d9534f" stroke="#d9534f" points="227.04,-272.27 108.27,-272.27 108.27,-248 227.04,-248 227.04,-272.27"/>
+<text xml:space="preserve" text-anchor="middle" x="167.65" y="-256.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">get_table_extdouble</text>
 </a>
 </g>
 </g>
-<!-- interface~aot_get_val~3&#45;&gt;proc~get_table_double -->
+<!-- interface~aot_get_val~3&#45;&gt;proc~get_table_extdouble -->
 <g id="interface~~aot_get_val~3~~CallsGraph_edge1" class="edge">
-<title>interface~aot_get_val~3&#45;&gt;proc~get_table_double</title>
-<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M73.16,-330.7C87.35,-335.36 103.89,-340.78 119.01,-345.74"/>
-<polygon fill="#000000" stroke="#000000" points="118.11,-349.13 128.7,-348.92 120.29,-342.48 118.11,-349.13"/>
+<title>interface~aot_get_val~3&#45;&gt;proc~get_table_extdouble</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M72.53,-260.13C80.04,-260.13 88.23,-260.13 96.54,-260.13"/>
+<polygon fill="#000000" stroke="#000000" points="96.37,-263.64 106.37,-260.14 96.37,-256.64 96.37,-263.64"/>
 </g>
-<!-- proc~get_table_integer -->
+<!-- interface~aot_top_get_val~4 -->
 <g id="interface~~aot_get_val~3~~CallsGraph_node3" class="node">
-<title>proc~get_table_integer</title>
-<g id="a_interface~~aot_get_val~3~~CallsGraph_node3"><a xlink:href="../proc/get_table_integer.html" xlink:title="get_table_integer">
-<polygon fill="#d9534f" stroke="#d9534f" points="219.5,-205 113.5,-205 113.5,-181 219.5,-181 219.5,-205"/>
-<text text-anchor="middle" x="166.5" y="-190.6" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">get_table_integer</text>
+<title>interface~aot_top_get_val~4</title>
+<g id="a_interface~~aot_get_val~3~~CallsGraph_node3"><a xlink:href="../interface/aot_top_get_val~4.html" xlink:title="aot_top_get_val">
+<polygon fill="#a7506f" stroke="#a7506f" points="357.81,-334.27 263.04,-334.27 263.04,-310 357.81,-310 357.81,-334.27"/>
+<text xml:space="preserve" text-anchor="middle" x="310.42" y="-318.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">aot_top_get_val</text>
 </a>
 </g>
 </g>
-<!-- interface~aot_get_val~3&#45;&gt;proc~get_table_integer -->
+<!-- proc~get_table_extdouble&#45;&gt;interface~aot_top_get_val~4 -->
 <g id="interface~~aot_get_val~3~~CallsGraph_edge2" class="edge">
-<title>interface~aot_get_val~3&#45;&gt;proc~get_table_integer</title>
-<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M42.73,-306.81C52.6,-285.16 76.01,-239.84 109,-214 110.81,-212.58 112.72,-211.26 114.71,-210.01"/>
-<polygon fill="#000000" stroke="#000000" points="116.67,-212.93 123.79,-205.08 113.33,-206.78 116.67,-212.93"/>
-</g>
-<!-- proc~get_table_logical -->
-<g id="interface~~aot_get_val~3~~CallsGraph_node4" class="node">
-<title>proc~get_table_logical</title>
-<g id="a_interface~~aot_get_val~3~~CallsGraph_node4"><a xlink:href="../proc/get_table_logical.html" xlink:title="get_table_logical">
-<polygon fill="#d9534f" stroke="#d9534f" points="218,-289 115,-289 115,-265 218,-265 218,-289"/>
-<text text-anchor="middle" x="166.5" y="-274.6" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">get_table_logical</text>
-</a>
-</g>
-</g>
-<!-- interface~aot_get_val~3&#45;&gt;proc~get_table_logical -->
-<g id="interface~~aot_get_val~3~~CallsGraph_edge3" class="edge">
-<title>interface~aot_get_val~3&#45;&gt;proc~get_table_logical</title>
-<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M73.16,-307.3C87.35,-302.64 103.89,-297.22 119.01,-292.26"/>
-<polygon fill="#000000" stroke="#000000" points="120.29,-295.52 128.7,-289.08 118.11,-288.87 120.29,-295.52"/>
-</g>
-<!-- proc~get_table_long -->
-<g id="interface~~aot_get_val~3~~CallsGraph_node5" class="node">
-<title>proc~get_table_long</title>
-<g id="a_interface~~aot_get_val~3~~CallsGraph_node5"><a xlink:href="../proc/get_table_long.html" xlink:title="get_table_long">
-<polygon fill="#d9534f" stroke="#d9534f" points="212,-247 121,-247 121,-223 212,-223 212,-247"/>
-<text text-anchor="middle" x="166.5" y="-232.6" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">get_table_long</text>
-</a>
-</g>
-</g>
-<!-- interface~aot_get_val~3&#45;&gt;proc~get_table_long -->
-<g id="interface~~aot_get_val~3~~CallsGraph_edge4" class="edge">
-<title>interface~aot_get_val~3&#45;&gt;proc~get_table_long</title>
-<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M48.58,-306.84C61.81,-292.94 85.15,-270.27 109,-256 111.83,-254.31 114.82,-252.71 117.88,-251.22"/>
-<polygon fill="#000000" stroke="#000000" points="119.53,-254.32 127.23,-247.04 116.67,-247.93 119.53,-254.32"/>
-</g>
-<!-- proc~get_table_real -->
-<g id="interface~~aot_get_val~3~~CallsGraph_node6" class="node">
-<title>proc~get_table_real</title>
-<g id="a_interface~~aot_get_val~3~~CallsGraph_node6"><a xlink:href="../proc/get_table_real.html" xlink:title="get_table_real">
-<polygon fill="#d9534f" stroke="#d9534f" points="210.5,-457 122.5,-457 122.5,-433 210.5,-433 210.5,-457"/>
-<text text-anchor="middle" x="166.5" y="-442.6" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">get_table_real</text>
-</a>
-</g>
-</g>
-<!-- interface~aot_get_val~3&#45;&gt;proc~get_table_real -->
-<g id="interface~~aot_get_val~3~~CallsGraph_edge5" class="edge">
-<title>interface~aot_get_val~3&#45;&gt;proc~get_table_real</title>
-<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M42.73,-331.19C52.6,-352.84 76.01,-398.16 109,-424 110.81,-425.42 112.72,-426.74 114.71,-427.99"/>
-<polygon fill="#000000" stroke="#000000" points="113.33,-431.22 123.79,-432.92 116.67,-425.07 113.33,-431.22"/>
-</g>
-<!-- proc~get_table_string -->
-<g id="interface~~aot_get_val~3~~CallsGraph_node7" class="node">
-<title>proc~get_table_string</title>
-<g id="a_interface~~aot_get_val~3~~CallsGraph_node7"><a xlink:href="../proc/get_table_string.html" xlink:title="get_table_string">
-<polygon fill="#d9534f" stroke="#d9534f" points="215,-415 118,-415 118,-391 215,-391 215,-415"/>
-<text text-anchor="middle" x="166.5" y="-400.6" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">get_table_string</text>
-</a>
-</g>
-</g>
-<!-- interface~aot_get_val~3&#45;&gt;proc~get_table_string -->
-<g id="interface~~aot_get_val~3~~CallsGraph_edge6" class="edge">
-<title>interface~aot_get_val~3&#45;&gt;proc~get_table_string</title>
-<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M48.58,-331.16C61.81,-345.06 85.15,-367.73 109,-382 111.83,-383.69 114.82,-385.29 117.88,-386.78"/>
-<polygon fill="#000000" stroke="#000000" points="116.67,-390.07 127.23,-390.96 119.53,-383.68 116.67,-390.07"/>
-</g>
-<!-- proc~get_table_userdata -->
-<g id="interface~~aot_get_val~3~~CallsGraph_node8" class="node">
-<title>proc~get_table_userdata</title>
-<g id="a_interface~~aot_get_val~3~~CallsGraph_node8"><a xlink:href="../proc/get_table_userdata.html" xlink:title="get_table_userdata">
-<polygon fill="#d9534f" stroke="#d9534f" points="224,-331 109,-331 109,-307 224,-307 224,-331"/>
-<text text-anchor="middle" x="166.5" y="-316.6" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">get_table_userdata</text>
-</a>
-</g>
-</g>
-<!-- interface~aot_get_val~3&#45;&gt;proc~get_table_userdata -->
-<g id="interface~~aot_get_val~3~~CallsGraph_edge7" class="edge">
-<title>interface~aot_get_val~3&#45;&gt;proc~get_table_userdata</title>
-<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M73.16,-319C81.22,-319 90.03,-319 98.91,-319"/>
-<polygon fill="#000000" stroke="#000000" points="98.93,-322.5 108.93,-319 98.93,-315.5 98.93,-322.5"/>
-</g>
-<!-- interface~aot_top_get_val~6 -->
-<g id="interface~~aot_get_val~3~~CallsGraph_node9" class="node">
-<title>interface~aot_top_get_val~6</title>
-<g id="a_interface~~aot_get_val~3~~CallsGraph_node9"><a xlink:href="../interface/aot_top_get_val~6.html" xlink:title="aot_top_get_val">
-<polygon fill="#a7506f" stroke="#a7506f" points="356,-371 260,-371 260,-347 356,-347 356,-371"/>
-<text text-anchor="middle" x="308" y="-356.6" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">aot_top_get_val</text>
-</a>
-</g>
-</g>
-<!-- proc~get_table_double&#45;&gt;interface~aot_top_get_val~6 -->
-<g id="interface~~aot_get_val~3~~CallsGraph_edge8" class="edge">
-<title>proc~get_table_double&#45;&gt;interface~aot_top_get_val~6</title>
-<path fill="none" stroke="#000000" d="M218.65,-360.27C228.68,-360.12 239.27,-359.97 249.49,-359.82"/>
-<polygon fill="#000000" stroke="#000000" points="249.61,-363.32 259.56,-359.68 249.51,-356.32 249.61,-363.32"/>
+<title>proc~get_table_extdouble&#45;&gt;interface~aot_top_get_val~4</title>
+<path fill="none" stroke="#000000" d="M197.14,-272.68C218.32,-282.01 247.46,-294.84 270.74,-305.1"/>
+<polygon fill="#000000" stroke="#000000" points="269.03,-308.17 279.6,-309 271.85,-301.76 269.03,-308.17"/>
 </g>
 <!-- proc~aot_table_push -->
-<g id="interface~~aot_get_val~3~~CallsGraph_node10" class="node">
+<g id="interface~~aot_get_val~3~~CallsGraph_node4" class="node">
 <title>proc~aot_table_push</title>
-<g id="a_interface~~aot_get_val~3~~CallsGraph_node10"><a xlink:href="../proc/aot_table_push.html" xlink:title="aot_table_push">
-<polygon fill="#d9534f" stroke="#d9534f" points="354.5,-177 261.5,-177 261.5,-153 354.5,-153 354.5,-177"/>
-<text text-anchor="middle" x="308" y="-162.6" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">aot_table_push</text>
+<g id="a_interface~~aot_get_val~3~~CallsGraph_node4"><a xlink:href="../proc/aot_table_push.html" xlink:title="aot_table_push">
+<polygon fill="#d9534f" stroke="#d9534f" points="356.31,-171.27 264.54,-171.27 264.54,-147 356.31,-147 356.31,-171.27"/>
+<text xml:space="preserve" text-anchor="middle" x="310.42" y="-155.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">aot_table_push</text>
 </a>
 </g>
 </g>
-<!-- proc~get_table_double&#45;&gt;proc~aot_table_push -->
-<g id="interface~~aot_get_val~3~~CallsGraph_edge9" class="edge">
-<title>proc~get_table_double&#45;&gt;proc~aot_table_push</title>
-<path fill="none" stroke="#000000" d="M210.88,-348.96C215.64,-346.49 220.14,-343.54 224,-340 270.28,-297.58 293.2,-223.97 302.22,-187.21"/>
-<polygon fill="#000000" stroke="#000000" points="305.72,-187.6 304.58,-177.06 298.91,-186.01 305.72,-187.6"/>
+<!-- proc~get_table_extdouble&#45;&gt;proc~aot_table_push -->
+<g id="interface~~aot_get_val~3~~CallsGraph_edge3" class="edge">
+<title>proc~get_table_extdouble&#45;&gt;proc~aot_table_push</title>
+<path fill="none" stroke="#000000" d="M186.2,-247.55C210.46,-230.14 254.46,-198.57 282.79,-178.24"/>
+<polygon fill="#000000" stroke="#000000" points="284.79,-181.12 290.87,-172.45 280.71,-175.43 284.79,-181.12"/>
 </g>
 <!-- proc~flu_getglobal -->
-<g id="interface~~aot_get_val~3~~CallsGraph_node11" class="node">
+<g id="interface~~aot_get_val~3~~CallsGraph_node5" class="node">
 <title>proc~flu_getglobal</title>
-<g id="a_interface~~aot_get_val~3~~CallsGraph_node11"><a xlink:href="../proc/flu_getglobal.html" xlink:title="flu_getglobal">
-<polygon fill="#d94e8f" stroke="#d94e8f" points="499.5,-314 417.5,-314 417.5,-290 499.5,-290 499.5,-314"/>
-<text text-anchor="middle" x="458.5" y="-299.6" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">flu_getglobal</text>
+<g id="a_interface~~aot_get_val~3~~CallsGraph_node5"><a xlink:href="../proc/flu_getglobal.html" xlink:title="flu_getglobal">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="499.83,-272.27 419.31,-272.27 419.31,-248 499.83,-248 499.83,-272.27"/>
+<text xml:space="preserve" text-anchor="middle" x="459.57" y="-256.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">flu_getglobal</text>
 </a>
 </g>
 </g>
-<!-- proc~get_table_double&#45;&gt;proc~flu_getglobal -->
-<g id="interface~~aot_get_val~3~~CallsGraph_edge10" class="edge">
-<title>proc~get_table_double&#45;&gt;proc~flu_getglobal</title>
-<path fill="none" stroke="#000000" d="M197.46,-373.08C236,-386.64 304.15,-403.85 356,-380 378.34,-369.73 372.92,-353.5 392,-338 400.94,-330.73 411.57,-324.17 421.62,-318.71"/>
-<polygon fill="#000000" stroke="#000000" points="423.39,-321.73 430.64,-314.01 420.15,-315.53 423.39,-321.73"/>
-</g>
-<!-- proc~get_table_integer&#45;&gt;interface~aot_top_get_val~6 -->
-<g id="interface~~aot_get_val~3~~CallsGraph_edge11" class="edge">
-<title>proc~get_table_integer&#45;&gt;interface~aot_top_get_val~6</title>
-<path fill="none" stroke="#000000" d="M210.05,-205.05C215.05,-207.52 219.85,-210.48 224,-214 263.75,-247.71 288.59,-305.54 299.87,-337.01"/>
-<polygon fill="#000000" stroke="#000000" points="296.61,-338.29 303.17,-346.61 303.22,-336.01 296.61,-338.29"/>
-</g>
-<!-- proc~get_table_integer&#45;&gt;proc~aot_table_push -->
-<g id="interface~~aot_get_val~3~~CallsGraph_edge12" class="edge">
-<title>proc~get_table_integer&#45;&gt;proc~aot_table_push</title>
-<path fill="none" stroke="#000000" d="M219.84,-182.49C230.15,-180.42 241.01,-178.25 251.42,-176.16"/>
-<polygon fill="#000000" stroke="#000000" points="252.12,-179.58 261.24,-174.19 250.74,-172.72 252.12,-179.58"/>
-</g>
-<!-- proc~get_table_integer&#45;&gt;proc~flu_getglobal -->
-<g id="interface~~aot_get_val~3~~CallsGraph_edge13" class="edge">
-<title>proc~get_table_integer&#45;&gt;proc~flu_getglobal</title>
-<path fill="none" stroke="#000000" d="M219.57,-203.73C258.63,-213.08 312.6,-228.81 356,-252 374.12,-261.68 373.91,-271.25 392,-281 396.93,-283.66 402.25,-286.04 407.65,-288.17"/>
-<polygon fill="#000000" stroke="#000000" points="406.8,-291.59 417.4,-291.72 409.2,-285.01 406.8,-291.59"/>
-</g>
-<!-- proc~get_table_logical&#45;&gt;interface~aot_top_get_val~6 -->
-<g id="interface~~aot_get_val~3~~CallsGraph_edge14" class="edge">
-<title>proc~get_table_logical&#45;&gt;interface~aot_top_get_val~6</title>
-<path fill="none" stroke="#000000" d="M204.63,-289.11C211.22,-291.74 217.92,-294.72 224,-298 246.25,-310 269.23,-327.35 285.36,-340.48"/>
-<polygon fill="#000000" stroke="#000000" points="283.19,-343.23 293.12,-346.91 287.65,-337.84 283.19,-343.23"/>
-</g>
-<!-- proc~get_table_logical&#45;&gt;proc~aot_table_push -->
-<g id="interface~~aot_get_val~3~~CallsGraph_edge15" class="edge">
-<title>proc~get_table_logical&#45;&gt;proc~aot_table_push</title>
-<path fill="none" stroke="#000000" d="M207.29,-264.97C213.12,-262.43 218.88,-259.45 224,-256 252.56,-236.73 278.06,-205.66 293.03,-185.28"/>
-<polygon fill="#000000" stroke="#000000" points="295.97,-187.18 298.96,-177.01 290.28,-183.1 295.97,-187.18"/>
-</g>
-<!-- proc~get_table_logical&#45;&gt;proc~flu_getglobal -->
-<g id="interface~~aot_get_val~3~~CallsGraph_edge16" class="edge">
-<title>proc~get_table_logical&#45;&gt;proc~flu_getglobal</title>
-<path fill="none" stroke="#000000" d="M218.01,-281.35C271.11,-285.93 354.14,-293.09 407.17,-297.66"/>
-<polygon fill="#000000" stroke="#000000" points="407.09,-301.17 417.36,-298.54 407.7,-294.19 407.09,-301.17"/>
-</g>
-<!-- proc~get_table_long&#45;&gt;interface~aot_top_get_val~6 -->
-<g id="interface~~aot_get_val~3~~CallsGraph_edge17" class="edge">
-<title>proc~get_table_long&#45;&gt;interface~aot_top_get_val~6</title>
-<path fill="none" stroke="#000000" d="M208.07,-247.02C213.67,-249.54 219.16,-252.51 224,-256 254.96,-278.3 280.68,-315.02 294.94,-338.07"/>
-<polygon fill="#000000" stroke="#000000" points="292,-339.98 300.16,-346.74 298,-336.37 292,-339.98"/>
-</g>
-<!-- proc~get_table_long&#45;&gt;proc~aot_table_push -->
-<g id="interface~~aot_get_val~3~~CallsGraph_edge18" class="edge">
-<title>proc~get_table_long&#45;&gt;proc~aot_table_push</title>
-<path fill="none" stroke="#000000" d="M202.86,-222.96C209.96,-220.23 217.29,-217.2 224,-214 243.32,-204.8 264.05,-192.56 279.96,-182.61"/>
-<polygon fill="#000000" stroke="#000000" points="282.15,-185.37 288.73,-177.07 278.41,-179.46 282.15,-185.37"/>
-</g>
-<!-- proc~get_table_long&#45;&gt;proc~flu_getglobal -->
-<g id="interface~~aot_get_val~3~~CallsGraph_edge19" class="edge">
-<title>proc~get_table_long&#45;&gt;proc~flu_getglobal</title>
-<path fill="none" stroke="#000000" d="M212.18,-245.32C264.98,-257.52 352.58,-277.76 407.57,-290.46"/>
-<polygon fill="#000000" stroke="#000000" points="406.91,-293.9 417.44,-292.75 408.49,-287.08 406.91,-293.9"/>
-</g>
-<!-- proc~get_table_real&#45;&gt;interface~aot_top_get_val~6 -->
-<g id="interface~~aot_get_val~3~~CallsGraph_edge20" class="edge">
-<title>proc~get_table_real&#45;&gt;interface~aot_top_get_val~6</title>
-<path fill="none" stroke="#000000" d="M205.01,-432.92C211.5,-430.31 218.06,-427.32 224,-424 246.99,-411.14 270.36,-392.2 286.42,-378.07"/>
-<polygon fill="#000000" stroke="#000000" points="289,-380.46 294.11,-371.19 284.33,-375.25 289,-380.46"/>
-</g>
-<!-- proc~get_table_real&#45;&gt;proc~aot_table_push -->
-<g id="interface~~aot_get_val~3~~CallsGraph_edge21" class="edge">
-<title>proc~get_table_real&#45;&gt;proc~aot_table_push</title>
-<path fill="none" stroke="#000000" d="M210.51,-433.89C215.5,-431.26 220.17,-428.01 224,-424 240.96,-406.24 285.17,-246.28 301.14,-186.99"/>
-<polygon fill="#000000" stroke="#000000" points="304.57,-187.71 303.78,-177.14 297.81,-185.89 304.57,-187.71"/>
-</g>
-<!-- proc~get_table_real&#45;&gt;proc~flu_getglobal -->
-<g id="interface~~aot_get_val~3~~CallsGraph_edge22" class="edge">
-<title>proc~get_table_real&#45;&gt;proc~flu_getglobal</title>
-<path fill="none" stroke="#000000" d="M210.51,-451.18C251.9,-454.7 314.2,-453.36 356,-422 388.49,-397.62 364.72,-368.09 392,-338 398.93,-330.36 407.87,-323.99 416.91,-318.84"/>
-<polygon fill="#000000" stroke="#000000" points="418.69,-321.86 425.91,-314.1 415.43,-315.67 418.69,-321.86"/>
-</g>
-<!-- proc~get_table_string&#45;&gt;interface~aot_top_get_val~6 -->
-<g id="interface~~aot_get_val~3~~CallsGraph_edge23" class="edge">
-<title>proc~get_table_string&#45;&gt;interface~aot_top_get_val~6</title>
-<path fill="none" stroke="#000000" d="M205.62,-390.98C222.07,-385.79 241.51,-379.66 258.94,-374.16"/>
-<polygon fill="#000000" stroke="#000000" points="260.44,-377.35 268.93,-371.01 258.34,-370.68 260.44,-377.35"/>
-</g>
-<!-- proc~get_table_string&#45;&gt;proc~aot_table_push -->
-<g id="interface~~aot_get_val~3~~CallsGraph_edge24" class="edge">
-<title>proc~get_table_string&#45;&gt;proc~aot_table_push</title>
-<path fill="none" stroke="#000000" d="M211.72,-390.94C216.21,-388.48 220.43,-385.53 224,-382 279.62,-326.9 298.61,-230.6 304.54,-187.26"/>
-<polygon fill="#000000" stroke="#000000" points="308.03,-187.57 305.81,-177.21 301.09,-186.69 308.03,-187.57"/>
-</g>
-<!-- proc~get_table_string&#45;&gt;proc~flu_getglobal -->
-<g id="interface~~aot_get_val~3~~CallsGraph_edge25" class="edge">
-<title>proc~get_table_string&#45;&gt;proc~flu_getglobal</title>
-<path fill="none" stroke="#000000" d="M215.09,-414.13C255.42,-420.87 313.34,-423.96 356,-399 383.17,-383.1 369.4,-359.92 392,-338 399.76,-330.47 409.42,-324.03 418.91,-318.76"/>
-<polygon fill="#000000" stroke="#000000" points="420.64,-321.8 427.89,-314.08 417.4,-315.6 420.64,-321.8"/>
-</g>
-<!-- proc~get_table_userdata&#45;&gt;interface~aot_top_get_val~6 -->
-<g id="interface~~aot_get_val~3~~CallsGraph_edge26" class="edge">
-<title>proc~get_table_userdata&#45;&gt;interface~aot_top_get_val~6</title>
-<path fill="none" stroke="#000000" d="M209.35,-331C223.71,-335.12 239.94,-339.77 255,-344.09"/>
-<polygon fill="#000000" stroke="#000000" points="254.12,-347.48 264.69,-346.87 256.04,-340.75 254.12,-347.48"/>
-</g>
-<!-- proc~get_table_userdata&#45;&gt;proc~aot_table_push -->
-<g id="interface~~aot_get_val~3~~CallsGraph_edge27" class="edge">
-<title>proc~get_table_userdata&#45;&gt;proc~aot_table_push</title>
-<path fill="none" stroke="#000000" d="M209.63,-306.94C214.76,-304.46 219.7,-301.51 224,-298 261.19,-267.66 286.53,-216.01 298.69,-186.8"/>
-<polygon fill="#000000" stroke="#000000" points="302.1,-187.72 302.58,-177.14 295.6,-185.11 302.1,-187.72"/>
-</g>
-<!-- proc~get_table_userdata&#45;&gt;proc~flu_getglobal -->
-<g id="interface~~aot_get_val~3~~CallsGraph_edge28" class="edge">
-<title>proc~get_table_userdata&#45;&gt;proc~flu_getglobal</title>
-<path fill="none" stroke="#000000" d="M224.1,-315.68C277.31,-312.56 356.18,-307.94 407.22,-304.95"/>
-<polygon fill="#000000" stroke="#000000" points="407.58,-308.43 417.36,-304.35 407.17,-301.44 407.58,-308.43"/>
+<!-- proc~get_table_extdouble&#45;&gt;proc~flu_getglobal -->
+<g id="interface~~aot_get_val~3~~CallsGraph_edge4" class="edge">
+<title>proc~get_table_extdouble&#45;&gt;proc~flu_getglobal</title>
+<path fill="none" stroke="#000000" d="M227.32,-260.13C280.28,-260.13 357.4,-260.13 407.77,-260.13"/>
+<polygon fill="#000000" stroke="#000000" points="407.52,-263.64 417.52,-260.14 407.52,-256.64 407.52,-263.64"/>
 </g>
 <!-- proc~aot_top_get_extdouble -->
-<g id="interface~~aot_get_val~3~~CallsGraph_node14" class="node">
+<g id="interface~~aot_get_val~3~~CallsGraph_node8" class="node">
 <title>proc~aot_top_get_extdouble</title>
-<g id="a_interface~~aot_get_val~3~~CallsGraph_node14"><a xlink:href="../proc/aot_top_get_extdouble.html" xlink:title="aot_top_get_extdouble">
-<polygon fill="#d9534f" stroke="#d9534f" points="525,-371 392,-371 392,-347 525,-347 525,-371"/>
-<text text-anchor="middle" x="458.5" y="-356.6" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">aot_top_get_extdouble</text>
+<g id="a_interface~~aot_get_val~3~~CallsGraph_node8"><a xlink:href="../proc/aot_top_get_extdouble.html" xlink:title="aot_top_get_extdouble">
+<polygon fill="#d9534f" stroke="#d9534f" points="525.33,-356.27 393.81,-356.27 393.81,-332 525.33,-332 525.33,-356.27"/>
+<text xml:space="preserve" text-anchor="middle" x="459.57" y="-340.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">aot_top_get_extdouble</text>
 </a>
 </g>
 </g>
-<!-- interface~aot_top_get_val~6&#45;&gt;proc~aot_top_get_extdouble -->
-<g id="interface~~aot_get_val~3~~CallsGraph_edge29" class="edge">
-<title>interface~aot_top_get_val~6&#45;&gt;proc~aot_top_get_extdouble</title>
-<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M356.39,-359C364.51,-359 373.12,-359 381.75,-359"/>
-<polygon fill="#000000" stroke="#000000" points="381.88,-362.5 391.88,-359 381.88,-355.5 381.88,-362.5"/>
+<!-- interface~aot_top_get_val~4&#45;&gt;proc~aot_top_get_extdouble -->
+<g id="interface~~aot_get_val~3~~CallsGraph_edge5" class="edge">
+<title>interface~aot_top_get_val~4&#45;&gt;proc~aot_top_get_extdouble</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M357.98,-329.1C365.74,-330.26 373.96,-331.48 382.23,-332.72"/>
+<polygon fill="#000000" stroke="#000000" points="381.59,-336.16 392,-334.18 382.63,-329.24 381.59,-336.16"/>
 </g>
 <!-- proc~aot_table_push&#45;&gt;proc~flu_getglobal -->
-<g id="interface~~aot_get_val~3~~CallsGraph_edge32" class="edge">
+<g id="interface~~aot_get_val~3~~CallsGraph_edge8" class="edge">
 <title>proc~aot_table_push&#45;&gt;proc~flu_getglobal</title>
-<path fill="none" stroke="#000000" d="M338.1,-177.04C344.62,-180.77 351.06,-185.41 356,-191 384.5,-223.3 360.49,-251.63 392,-281 396.64,-285.33 402.18,-288.76 408.05,-291.49"/>
-<polygon fill="#000000" stroke="#000000" points="406.86,-294.79 417.44,-295.22 409.44,-288.28 406.86,-294.79"/>
+<path fill="none" stroke="#000000" d="M322.34,-171.51C337.17,-187.71 365.13,-216.15 393.81,-234.13 399.01,-237.39 404.68,-240.38 410.44,-243.08"/>
+<polygon fill="#000000" stroke="#000000" points="408.86,-246.21 419.43,-247 411.66,-239.79 408.86,-246.21"/>
 </g>
 <!-- interface~flu_pushinteger -->
-<g id="interface~~aot_get_val~3~~CallsGraph_node12" class="node">
+<g id="interface~~aot_get_val~3~~CallsGraph_node6" class="node">
 <title>interface~flu_pushinteger</title>
-<g id="a_interface~~aot_get_val~3~~CallsGraph_node12"><a xlink:href="../interface/flu_pushinteger.html" xlink:title="flu_pushinteger">
-<polygon fill="#a7506f" stroke="#a7506f" points="506,-108 411,-108 411,-84 506,-84 506,-108"/>
-<text text-anchor="middle" x="458.5" y="-93.6" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">flu_pushinteger</text>
+<g id="a_interface~~aot_get_val~3~~CallsGraph_node6"><a xlink:href="../interface/flu_pushinteger.html" xlink:title="flu_pushinteger">
+<polygon fill="#a7506f" stroke="#a7506f" points="506.58,-150.27 412.56,-150.27 412.56,-126 506.58,-126 506.58,-150.27"/>
+<text xml:space="preserve" text-anchor="middle" x="459.57" y="-134.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">flu_pushinteger</text>
 </a>
 </g>
 </g>
 <!-- proc~aot_table_push&#45;&gt;interface~flu_pushinteger -->
-<g id="interface~~aot_get_val~3~~CallsGraph_edge30" class="edge">
+<g id="interface~~aot_get_val~3~~CallsGraph_edge6" class="edge">
 <title>proc~aot_table_push&#45;&gt;interface~flu_pushinteger</title>
-<path fill="none" stroke="#000000" d="M327.19,-152.95C343.62,-142.45 368.72,-127.32 392,-117 396.41,-115.05 401.05,-113.19 405.75,-111.44"/>
-<polygon fill="#000000" stroke="#000000" points="407.16,-114.65 415.42,-108.02 404.83,-108.06 407.16,-114.65"/>
+<path fill="none" stroke="#000000" d="M356.77,-152.66C370.77,-150.67 386.37,-148.44 401.08,-146.34"/>
+<polygon fill="#000000" stroke="#000000" points="401.2,-149.86 410.6,-144.98 400.21,-142.93 401.2,-149.86"/>
 </g>
 <!-- proc~flu_getfield -->
-<g id="interface~~aot_get_val~3~~CallsGraph_node15" class="node">
+<g id="interface~~aot_get_val~3~~CallsGraph_node9" class="node">
 <title>proc~flu_getfield</title>
-<g id="a_interface~~aot_get_val~3~~CallsGraph_node15"><a xlink:href="../proc/flu_getfield.html" xlink:title="flu_getfield">
-<polygon fill="#d94e8f" stroke="#d94e8f" points="494.5,-45 422.5,-45 422.5,-21 494.5,-21 494.5,-45"/>
-<text text-anchor="middle" x="458.5" y="-30.6" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">flu_getfield</text>
+<g id="a_interface~~aot_get_val~3~~CallsGraph_node9"><a xlink:href="../proc/flu_getfield.html" xlink:title="flu_getfield">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="494.95,-108.27 424.18,-108.27 424.18,-84 494.95,-84 494.95,-108.27"/>
+<text xml:space="preserve" text-anchor="middle" x="459.57" y="-92.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">flu_getfield</text>
 </a>
 </g>
 </g>
 <!-- proc~aot_table_push&#45;&gt;proc~flu_getfield -->
-<g id="interface~~aot_get_val~3~~CallsGraph_edge31" class="edge">
+<g id="interface~~aot_get_val~3~~CallsGraph_edge7" class="edge">
 <title>proc~aot_table_push&#45;&gt;proc~flu_getfield</title>
-<path fill="none" stroke="#000000" d="M318.61,-152.72C333.24,-134.48 362.53,-99.73 392,-75 402.7,-66.03 415.44,-57.45 426.82,-50.42"/>
-<polygon fill="#000000" stroke="#000000" points="428.84,-53.29 435.6,-45.13 425.23,-47.29 428.84,-53.29"/>
+<path fill="none" stroke="#000000" d="M333.7,-146.57C350.03,-137.66 372.89,-125.79 393.81,-117.13 399.97,-114.59 406.55,-112.14 413.08,-109.88"/>
+<polygon fill="#000000" stroke="#000000" points="414.11,-113.22 422.49,-106.74 411.89,-106.59 414.11,-113.22"/>
 </g>
 <!-- proc~flu_gettable -->
-<g id="interface~~aot_get_val~3~~CallsGraph_node16" class="node">
+<g id="interface~~aot_get_val~3~~CallsGraph_node10" class="node">
 <title>proc~flu_gettable</title>
-<g id="a_interface~~aot_get_val~3~~CallsGraph_node16"><a xlink:href="../proc/flu_gettable.html" xlink:title="flu_gettable">
-<polygon fill="#d94e8f" stroke="#d94e8f" points="496.5,-192 420.5,-192 420.5,-168 496.5,-168 496.5,-192"/>
-<text text-anchor="middle" x="458.5" y="-177.6" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">flu_gettable</text>
+<g id="a_interface~~aot_get_val~3~~CallsGraph_node10"><a xlink:href="../proc/flu_gettable.html" xlink:title="flu_gettable">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="496.83,-66.27 422.31,-66.27 422.31,-42 496.83,-42 496.83,-66.27"/>
+<text xml:space="preserve" text-anchor="middle" x="459.57" y="-50.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">flu_gettable</text>
 </a>
 </g>
 </g>
 <!-- proc~aot_table_push&#45;&gt;proc~flu_gettable -->
-<g id="interface~~aot_get_val~3~~CallsGraph_edge33" class="edge">
+<g id="interface~~aot_get_val~3~~CallsGraph_edge9" class="edge">
 <title>proc~aot_table_push&#45;&gt;proc~flu_gettable</title>
-<path fill="none" stroke="#000000" d="M354.77,-169.62C372.29,-171.39 392.31,-173.42 410,-175.2"/>
-<polygon fill="#000000" stroke="#000000" points="409.8,-178.7 420.1,-176.22 410.5,-171.73 409.8,-178.7"/>
+<path fill="none" stroke="#000000" d="M320.4,-146.74C334.21,-128.53 362.37,-94.6 393.81,-75.13 399.28,-71.75 405.36,-68.85 411.53,-66.39"/>
+<polygon fill="#000000" stroke="#000000" points="412.27,-69.84 420.5,-63.16 409.9,-63.25 412.27,-69.84"/>
 </g>
 <!-- proc~flu_pop -->
-<g id="interface~~aot_get_val~3~~CallsGraph_node17" class="node">
+<g id="interface~~aot_get_val~3~~CallsGraph_node11" class="node">
 <title>proc~flu_pop</title>
-<g id="a_interface~~aot_get_val~3~~CallsGraph_node17"><a xlink:href="../proc/flu_pop.html" xlink:title="flu_pop">
-<polygon fill="#d9534f" stroke="#d9534f" points="635,-234 581,-234 581,-210 635,-210 635,-234"/>
-<text text-anchor="middle" x="608" y="-219.6" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">flu_pop</text>
+<g id="a_interface~~aot_get_val~3~~CallsGraph_node11"><a xlink:href="../proc/flu_pop.html" xlink:title="flu_pop">
+<polygon fill="#d9534f" stroke="#d9534f" points="634.59,-314.27 580.59,-314.27 580.59,-290 634.59,-290 634.59,-314.27"/>
+<text xml:space="preserve" text-anchor="middle" x="607.59" y="-298.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">flu_pop</text>
 </a>
 </g>
 </g>
 <!-- proc~aot_table_push&#45;&gt;proc~flu_pop -->
-<g id="interface~~aot_get_val~3~~CallsGraph_edge34" class="edge">
+<g id="interface~~aot_get_val~3~~CallsGraph_edge10" class="edge">
 <title>proc~aot_table_push&#45;&gt;proc~flu_pop</title>
-<path fill="none" stroke="#000000" d="M331.57,-177.08C347.88,-185.24 370.71,-195.49 392,-201 453.38,-216.89 527.46,-220.95 570.69,-221.88"/>
-<polygon fill="#000000" stroke="#000000" points="570.67,-225.38 580.73,-222.05 570.79,-218.38 570.67,-225.38"/>
+<path fill="none" stroke="#000000" d="M333.27,-171.72C349.58,-180.75 372.61,-192.76 393.81,-201.13 450.4,-223.5 474.16,-206.21 525.33,-239.13 546.01,-252.44 541.73,-266.29 561.33,-281.13 564.07,-283.21 567.05,-285.15 570.13,-286.94"/>
+<polygon fill="#000000" stroke="#000000" points="568.31,-289.94 578.79,-291.46 571.55,-283.73 568.31,-289.94"/>
 </g>
 <!-- proc~flu_pushnil -->
-<g id="interface~~aot_get_val~3~~CallsGraph_node18" class="node">
+<g id="interface~~aot_get_val~3~~CallsGraph_node12" class="node">
 <title>proc~flu_pushnil</title>
-<g id="a_interface~~aot_get_val~3~~CallsGraph_node18"><a xlink:href="../proc/flu_pushnil.html" xlink:title="flu_pushnil">
-<polygon fill="#d9534f" stroke="#d9534f" points="493.5,-150 423.5,-150 423.5,-126 493.5,-126 493.5,-150"/>
-<text text-anchor="middle" x="458.5" y="-135.6" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">flu_pushnil</text>
+<g id="a_interface~~aot_get_val~3~~CallsGraph_node12"><a xlink:href="../proc/flu_pushnil.html" xlink:title="flu_pushnil">
+<polygon fill="#d9534f" stroke="#d9534f" points="493.83,-24.27 425.31,-24.27 425.31,0 493.83,0 493.83,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="459.57" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">flu_pushnil</text>
 </a>
 </g>
 </g>
 <!-- proc~aot_table_push&#45;&gt;proc~flu_pushnil -->
-<g id="interface~~aot_get_val~3~~CallsGraph_edge35" class="edge">
+<g id="interface~~aot_get_val~3~~CallsGraph_edge11" class="edge">
 <title>proc~aot_table_push&#45;&gt;proc~flu_pushnil</title>
-<path fill="none" stroke="#000000" d="M354.77,-156.68C373.46,-153.28 395,-149.36 413.51,-146"/>
-<polygon fill="#000000" stroke="#000000" points="414.23,-149.43 423.44,-144.19 412.98,-142.54 414.23,-149.43"/>
+<path fill="none" stroke="#000000" d="M316.17,-146.74C326.44,-121.58 353.11,-64.24 393.81,-33.13 399.8,-28.56 406.82,-24.96 413.99,-22.13"/>
+<polygon fill="#000000" stroke="#000000" points="415.1,-25.45 423.43,-18.91 412.84,-18.83 415.1,-25.45"/>
 </g>
 <!-- proc~flu_type -->
-<g id="interface~~aot_get_val~3~~CallsGraph_node19" class="node">
+<g id="interface~~aot_get_val~3~~CallsGraph_node13" class="node">
 <title>proc~flu_type</title>
-<g id="a_interface~~aot_get_val~3~~CallsGraph_node19"><a xlink:href="../proc/flu_type.html" xlink:title="flu_type">
-<polygon fill="#d94e8f" stroke="#d94e8f" points="486,-272 431,-272 431,-248 486,-248 486,-272"/>
-<text text-anchor="middle" x="458.5" y="-257.6" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">flu_type</text>
+<g id="a_interface~~aot_get_val~3~~CallsGraph_node13"><a xlink:href="../proc/flu_type.html" xlink:title="flu_type">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="486.57,-192.27 432.57,-192.27 432.57,-168 486.57,-168 486.57,-192.27"/>
+<text xml:space="preserve" text-anchor="middle" x="459.57" y="-176.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">flu_type</text>
 </a>
 </g>
 </g>
 <!-- proc~aot_table_push&#45;&gt;proc~flu_type -->
-<g id="interface~~aot_get_val~3~~CallsGraph_edge36" class="edge">
+<g id="interface~~aot_get_val~3~~CallsGraph_edge12" class="edge">
 <title>proc~aot_table_push&#45;&gt;proc~flu_type</title>
-<path fill="none" stroke="#000000" d="M334.98,-177.15C342.14,-181.08 349.67,-185.78 356,-191 375.23,-206.86 371.8,-219.4 392,-234 400.7,-240.29 411.13,-245.32 421.09,-249.22"/>
-<polygon fill="#000000" stroke="#000000" points="420.21,-252.62 430.8,-252.74 422.59,-246.04 420.21,-252.62"/>
+<path fill="none" stroke="#000000" d="M356.77,-165.61C377.43,-168.56 401.58,-172 421.18,-174.8"/>
+<polygon fill="#000000" stroke="#000000" points="420.53,-178.24 430.93,-176.19 421.52,-171.31 420.53,-178.24"/>
 </g>
 <!-- interface~lua_getglobal -->
-<g id="interface~~aot_get_val~3~~CallsGraph_node13" class="node">
+<g id="interface~~aot_get_val~3~~CallsGraph_node7" class="node">
 <title>interface~lua_getglobal</title>
-<g id="a_interface~~aot_get_val~3~~CallsGraph_node13"><a xlink:href="../interface/lua_getglobal.html" xlink:title="lua_getglobal">
-<polygon fill="#a7506f" stroke="#a7506f" points="650.5,-314 565.5,-314 565.5,-290 650.5,-290 650.5,-314"/>
-<text text-anchor="middle" x="608" y="-299.6" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">lua_getglobal</text>
+<g id="a_interface~~aot_get_val~3~~CallsGraph_node7"><a xlink:href="../interface/lua_getglobal.html" xlink:title="lua_getglobal">
+<polygon fill="#a7506f" stroke="#a7506f" points="649.35,-272.27 565.83,-272.27 565.83,-248 649.35,-248 649.35,-272.27"/>
+<text xml:space="preserve" text-anchor="middle" x="607.59" y="-256.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">lua_getglobal</text>
 </a>
 </g>
 </g>
 <!-- proc~flu_getglobal&#45;&gt;interface~lua_getglobal -->
-<g id="interface~~aot_get_val~3~~CallsGraph_edge37" class="edge">
+<g id="interface~~aot_get_val~3~~CallsGraph_edge13" class="edge">
 <title>proc~flu_getglobal&#45;&gt;interface~lua_getglobal</title>
-<path fill="none" stroke="#000000" d="M499.81,-302C516.93,-302 537.1,-302 555.3,-302"/>
-<polygon fill="#000000" stroke="#000000" points="555.46,-305.5 565.46,-302 555.46,-298.5 555.46,-305.5"/>
+<path fill="none" stroke="#000000" d="M500.09,-260.13C516.71,-260.13 536.3,-260.13 554.11,-260.13"/>
+<polygon fill="#000000" stroke="#000000" points="554,-263.64 564,-260.14 554,-256.64 554,-263.64"/>
 </g>
 <!-- proc~flu_pushint -->
-<g id="interface~~aot_get_val~3~~CallsGraph_node27" class="node">
+<g id="interface~~aot_get_val~3~~CallsGraph_node21" class="node">
 <title>proc~flu_pushint</title>
-<g id="a_interface~~aot_get_val~3~~CallsGraph_node27"><a xlink:href="../proc/flu_pushint.html" xlink:title="flu_pushint">
-<polygon fill="#d9534f" stroke="#d9534f" points="643,-66 573,-66 573,-42 643,-42 643,-66"/>
-<text text-anchor="middle" x="608" y="-51.6" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">flu_pushint</text>
+<g id="a_interface~~aot_get_val~3~~CallsGraph_node21"><a xlink:href="../proc/flu_pushint.html" xlink:title="flu_pushint">
+<polygon fill="#d9534f" stroke="#d9534f" points="642.22,-150.27 572.95,-150.27 572.95,-126 642.22,-126 642.22,-150.27"/>
+<text xml:space="preserve" text-anchor="middle" x="607.59" y="-134.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">flu_pushint</text>
 </a>
 </g>
 </g>
 <!-- interface~flu_pushinteger&#45;&gt;proc~flu_pushint -->
-<g id="interface~~aot_get_val~3~~CallsGraph_edge38" class="edge">
+<g id="interface~~aot_get_val~3~~CallsGraph_edge14" class="edge">
 <title>interface~flu_pushinteger&#45;&gt;proc~flu_pushint</title>
-<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M501.77,-83.96C520.91,-78.52 543.53,-72.07 562.88,-66.56"/>
-<polygon fill="#000000" stroke="#000000" points="564.01,-69.88 572.67,-63.78 562.09,-63.15 564.01,-69.88"/>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M506.77,-138.13C524.32,-138.13 544.26,-138.13 561.69,-138.13"/>
+<polygon fill="#000000" stroke="#000000" points="561.21,-141.64 571.21,-138.14 561.21,-134.64 561.21,-141.64"/>
 </g>
 <!-- proc~flu_pushlong -->
-<g id="interface~~aot_get_val~3~~CallsGraph_node28" class="node">
+<g id="interface~~aot_get_val~3~~CallsGraph_node22" class="node">
 <title>proc~flu_pushlong</title>
-<g id="a_interface~~aot_get_val~3~~CallsGraph_node28"><a xlink:href="../proc/flu_pushlong.html" xlink:title="flu_pushlong">
-<polygon fill="#d9534f" stroke="#d9534f" points="648,-108 568,-108 568,-84 648,-84 648,-108"/>
-<text text-anchor="middle" x="608" y="-93.6" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">flu_pushlong</text>
+<g id="a_interface~~aot_get_val~3~~CallsGraph_node22"><a xlink:href="../proc/flu_pushlong.html" xlink:title="flu_pushlong">
+<polygon fill="#d9534f" stroke="#d9534f" points="647.1,-192.27 568.08,-192.27 568.08,-168 647.1,-168 647.1,-192.27"/>
+<text xml:space="preserve" text-anchor="middle" x="607.59" y="-176.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">flu_pushlong</text>
 </a>
 </g>
 </g>
 <!-- interface~flu_pushinteger&#45;&gt;proc~flu_pushlong -->
-<g id="interface~~aot_get_val~3~~CallsGraph_edge39" class="edge">
+<g id="interface~~aot_get_val~3~~CallsGraph_edge15" class="edge">
 <title>interface~flu_pushinteger&#45;&gt;proc~flu_pushlong</title>
-<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M506.17,-96C522.53,-96 540.94,-96 557.52,-96"/>
-<polygon fill="#000000" stroke="#000000" points="557.57,-99.5 567.57,-96 557.57,-92.5 557.57,-99.5"/>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M504.38,-150.74C520.92,-155.49 539.85,-160.94 556.89,-165.84"/>
+<polygon fill="#000000" stroke="#000000" points="555.74,-169.15 566.32,-168.55 557.67,-162.42 555.74,-169.15"/>
 </g>
 <!-- proc~aot_top_get_extdouble&#45;&gt;proc~flu_pop -->
-<g id="interface~~aot_get_val~3~~CallsGraph_edge42" class="edge">
+<g id="interface~~aot_get_val~3~~CallsGraph_edge18" class="edge">
 <title>proc~aot_top_get_extdouble&#45;&gt;proc~flu_pop</title>
-<path fill="none" stroke="#000000" d="M486.8,-346.97C499.16,-340.8 513.55,-332.56 525,-323 532.74,-316.53 569.62,-269.9 591.19,-242.31"/>
-<polygon fill="#000000" stroke="#000000" points="594.21,-244.14 597.6,-234.1 588.69,-239.83 594.21,-244.14"/>
+<path fill="none" stroke="#000000" d="M504.38,-331.53C525.03,-325.6 549.4,-318.58 569.17,-312.9"/>
+<polygon fill="#000000" stroke="#000000" points="570.12,-316.27 578.76,-310.14 568.18,-309.54 570.12,-316.27"/>
 </g>
 <!-- proc~flu_isnoneornil -->
-<g id="interface~~aot_get_val~3~~CallsGraph_node25" class="node">
+<g id="interface~~aot_get_val~3~~CallsGraph_node19" class="node">
 <title>proc~flu_isnoneornil</title>
-<g id="a_interface~~aot_get_val~3~~CallsGraph_node25"><a xlink:href="../proc/flu_isnoneornil.html" xlink:title="flu_isNoneOrNil">
-<polygon fill="#d94e8f" stroke="#d94e8f" points="655,-356 561,-356 561,-332 655,-332 655,-356"/>
-<text text-anchor="middle" x="608" y="-341.6" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">flu_isNoneOrNil</text>
+<g id="a_interface~~aot_get_val~3~~CallsGraph_node19"><a xlink:href="../proc/flu_isnoneornil.html" xlink:title="flu_isNoneOrNil">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="653.85,-356.27 561.33,-356.27 561.33,-332 653.85,-332 653.85,-356.27"/>
+<text xml:space="preserve" text-anchor="middle" x="607.59" y="-340.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">flu_isNoneOrNil</text>
 </a>
 </g>
 </g>
 <!-- proc~aot_top_get_extdouble&#45;&gt;proc~flu_isnoneornil -->
-<g id="interface~~aot_get_val~3~~CallsGraph_edge40" class="edge">
+<g id="interface~~aot_get_val~3~~CallsGraph_edge16" class="edge">
 <title>proc~aot_top_get_extdouble&#45;&gt;proc~flu_isnoneornil</title>
-<path fill="none" stroke="#000000" d="M525.05,-352.33C533.59,-351.47 542.27,-350.58 550.63,-349.73"/>
-<polygon fill="#000000" stroke="#000000" points="551.05,-353.21 560.65,-348.71 550.35,-346.24 551.05,-353.21"/>
+<path fill="none" stroke="#000000" d="M525.47,-344.13C533.55,-344.13 541.77,-344.13 549.72,-344.13"/>
+<polygon fill="#000000" stroke="#000000" points="549.62,-347.64 559.62,-344.14 549.62,-340.64 549.62,-347.64"/>
 </g>
 <!-- proc~flu_isnumber -->
-<g id="interface~~aot_get_val~3~~CallsGraph_node26" class="node">
+<g id="interface~~aot_get_val~3~~CallsGraph_node20" class="node">
 <title>proc~flu_isnumber</title>
-<g id="a_interface~~aot_get_val~3~~CallsGraph_node26"><a xlink:href="../proc/flu_isnumber.html" xlink:title="flu_isnumber">
-<polygon fill="#d94e8f" stroke="#d94e8f" points="649,-398 567,-398 567,-374 649,-374 649,-398"/>
-<text text-anchor="middle" x="608" y="-383.6" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">flu_isnumber</text>
+<g id="a_interface~~aot_get_val~3~~CallsGraph_node20"><a xlink:href="../proc/flu_isnumber.html" xlink:title="flu_isnumber">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="647.85,-440.27 567.33,-440.27 567.33,-416 647.85,-416 647.85,-440.27"/>
+<text xml:space="preserve" text-anchor="middle" x="607.59" y="-424.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">flu_isnumber</text>
 </a>
 </g>
 </g>
 <!-- proc~aot_top_get_extdouble&#45;&gt;proc~flu_isnumber -->
-<g id="interface~~aot_get_val~3~~CallsGraph_edge41" class="edge">
+<g id="interface~~aot_get_val~3~~CallsGraph_edge17" class="edge">
 <title>proc~aot_top_get_extdouble&#45;&gt;proc~flu_isnumber</title>
-<path fill="none" stroke="#000000" d="M525.05,-371C535.67,-372.94 546.52,-374.93 556.7,-376.79"/>
-<polygon fill="#000000" stroke="#000000" points="556.16,-380.25 566.63,-378.61 557.42,-373.37 556.16,-380.25"/>
+<path fill="none" stroke="#000000" d="M479.1,-356.69C499,-369.95 531.76,-391.11 561.33,-407.13 563.41,-408.26 565.57,-409.39 567.75,-410.5"/>
+<polygon fill="#000000" stroke="#000000" points="566.2,-413.64 576.72,-414.9 569.28,-407.35 566.2,-413.64"/>
 </g>
 <!-- proc~flu_todouble -->
-<g id="interface~~aot_get_val~3~~CallsGraph_node29" class="node">
+<g id="interface~~aot_get_val~3~~CallsGraph_node23" class="node">
 <title>proc~flu_todouble</title>
-<g id="a_interface~~aot_get_val~3~~CallsGraph_node29"><a xlink:href="../proc/flu_todouble.html" xlink:title="flu_todouble">
-<polygon fill="#d94e8f" stroke="#d94e8f" points="647.5,-440 568.5,-440 568.5,-416 647.5,-416 647.5,-440"/>
-<text text-anchor="middle" x="608" y="-425.6" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">flu_todouble</text>
+<g id="a_interface~~aot_get_val~3~~CallsGraph_node23"><a xlink:href="../proc/flu_todouble.html" xlink:title="flu_todouble">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="646.35,-398.27 568.83,-398.27 568.83,-374 646.35,-374 646.35,-398.27"/>
+<text xml:space="preserve" text-anchor="middle" x="607.59" y="-382.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">flu_todouble</text>
 </a>
 </g>
 </g>
 <!-- proc~aot_top_get_extdouble&#45;&gt;proc~flu_todouble -->
-<g id="interface~~aot_get_val~3~~CallsGraph_edge43" class="edge">
+<g id="interface~~aot_get_val~3~~CallsGraph_edge19" class="edge">
 <title>proc~aot_top_get_extdouble&#45;&gt;proc~flu_todouble</title>
-<path fill="none" stroke="#000000" d="M484.9,-371.13C505.4,-380.89 535.01,-394.92 561,-407 564.2,-408.49 567.53,-410.03 570.87,-411.56"/>
-<polygon fill="#000000" stroke="#000000" points="569.67,-414.86 580.22,-415.85 572.58,-408.5 569.67,-414.86"/>
+<path fill="none" stroke="#000000" d="M504.38,-356.74C521.2,-361.57 540.48,-367.12 557.74,-372.08"/>
+<polygon fill="#000000" stroke="#000000" points="556.71,-375.43 567.29,-374.83 558.65,-368.7 556.71,-375.43"/>
 </g>
 <!-- interface~lua_getfield -->
-<g id="interface~~aot_get_val~3~~CallsGraph_node20" class="node">
+<g id="interface~~aot_get_val~3~~CallsGraph_node14" class="node">
 <title>interface~lua_getfield</title>
-<g id="a_interface~~aot_get_val~3~~CallsGraph_node20"><a xlink:href="../interface/lua_getfield.html" xlink:title="lua_getfield">
-<polygon fill="#a7506f" stroke="#a7506f" points="645.5,-24 570.5,-24 570.5,0 645.5,0 645.5,-24"/>
-<text text-anchor="middle" x="608" y="-9.6" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">lua_getfield</text>
+<g id="a_interface~~aot_get_val~3~~CallsGraph_node14"><a xlink:href="../interface/lua_getfield.html" xlink:title="lua_getfield">
+<polygon fill="#a7506f" stroke="#a7506f" points="644.47,-108.27 570.7,-108.27 570.7,-84 644.47,-84 644.47,-108.27"/>
+<text xml:space="preserve" text-anchor="middle" x="607.59" y="-92.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">lua_getfield</text>
 </a>
 </g>
 </g>
 <!-- proc~flu_getfield&#45;&gt;interface~lua_getfield -->
-<g id="interface~~aot_get_val~3~~CallsGraph_edge44" class="edge">
+<g id="interface~~aot_get_val~3~~CallsGraph_edge20" class="edge">
 <title>proc~flu_getfield&#45;&gt;interface~lua_getfield</title>
-<path fill="none" stroke="#000000" d="M494.83,-27.97C514.46,-25.18 539.13,-21.66 560.33,-18.65"/>
-<polygon fill="#000000" stroke="#000000" points="561.01,-22.08 570.42,-17.21 560.02,-15.15 561.01,-22.08"/>
+<path fill="none" stroke="#000000" d="M495.17,-96.13C514.23,-96.13 538.16,-96.13 558.95,-96.13"/>
+<polygon fill="#000000" stroke="#000000" points="558.94,-99.64 568.94,-96.14 558.94,-92.64 558.94,-99.64"/>
 </g>
 <!-- interface~lua_gettable -->
-<g id="interface~~aot_get_val~3~~CallsGraph_node21" class="node">
+<g id="interface~~aot_get_val~3~~CallsGraph_node15" class="node">
 <title>interface~lua_gettable</title>
-<g id="a_interface~~aot_get_val~3~~CallsGraph_node21"><a xlink:href="../interface/lua_gettable.html" xlink:title="lua_gettable">
-<polygon fill="#a7506f" stroke="#a7506f" points="647.5,-192 568.5,-192 568.5,-168 647.5,-168 647.5,-192"/>
-<text text-anchor="middle" x="608" y="-177.6" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">lua_gettable</text>
+<g id="a_interface~~aot_get_val~3~~CallsGraph_node15"><a xlink:href="../interface/lua_gettable.html" xlink:title="lua_gettable">
+<polygon fill="#a7506f" stroke="#a7506f" points="646.35,-66.27 568.83,-66.27 568.83,-42 646.35,-42 646.35,-66.27"/>
+<text xml:space="preserve" text-anchor="middle" x="607.59" y="-50.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">lua_gettable</text>
 </a>
 </g>
 </g>
 <!-- proc~flu_gettable&#45;&gt;interface~lua_gettable -->
-<g id="interface~~aot_get_val~3~~CallsGraph_edge45" class="edge">
+<g id="interface~~aot_get_val~3~~CallsGraph_edge21" class="edge">
 <title>proc~flu_gettable&#45;&gt;interface~lua_gettable</title>
-<path fill="none" stroke="#000000" d="M496.72,-180C515.33,-180 538.08,-180 558.08,-180"/>
-<polygon fill="#000000" stroke="#000000" points="558.25,-183.5 568.25,-180 558.25,-176.5 558.25,-183.5"/>
+<path fill="none" stroke="#000000" d="M497.04,-54.13C515.26,-54.13 537.57,-54.13 557.29,-54.13"/>
+<polygon fill="#000000" stroke="#000000" points="557.03,-57.64 567.03,-54.14 557.03,-50.64 557.03,-57.64"/>
 </g>
 <!-- interface~lua_settop -->
-<g id="interface~~aot_get_val~3~~CallsGraph_node23" class="node">
+<g id="interface~~aot_get_val~3~~CallsGraph_node17" class="node">
 <title>interface~lua_settop</title>
-<g id="a_interface~~aot_get_val~3~~CallsGraph_node23"><a xlink:href="../interface/lua_settop.html" xlink:title="lua_settop">
-<polygon fill="#a7506f" stroke="#a7506f" points="773.5,-234 706.5,-234 706.5,-210 773.5,-210 773.5,-234"/>
-<text text-anchor="middle" x="740" y="-219.6" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">lua_settop</text>
+<g id="a_interface~~aot_get_val~3~~CallsGraph_node17"><a xlink:href="../interface/lua_settop.html" xlink:title="lua_settop">
+<polygon fill="#a7506f" stroke="#a7506f" points="771.5,-314.27 705.23,-314.27 705.23,-290 771.5,-290 771.5,-314.27"/>
+<text xml:space="preserve" text-anchor="middle" x="738.36" y="-298.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">lua_settop</text>
 </a>
 </g>
 </g>
 <!-- proc~flu_pop&#45;&gt;interface~lua_settop -->
-<g id="interface~~aot_get_val~3~~CallsGraph_edge46" class="edge">
+<g id="interface~~aot_get_val~3~~CallsGraph_edge22" class="edge">
 <title>proc~flu_pop&#45;&gt;interface~lua_settop</title>
-<path fill="none" stroke="#000000" d="M635.31,-222C652.74,-222 676.02,-222 696.11,-222"/>
-<polygon fill="#000000" stroke="#000000" points="696.27,-225.5 706.27,-222 696.27,-218.5 696.27,-225.5"/>
+<path fill="none" stroke="#000000" d="M634.96,-302.13C651.86,-302.13 674.2,-302.13 693.7,-302.13"/>
+<polygon fill="#000000" stroke="#000000" points="693.58,-305.64 703.58,-302.14 693.58,-298.64 693.58,-305.64"/>
 </g>
 <!-- interface~lua_pushnil -->
-<g id="interface~~aot_get_val~3~~CallsGraph_node22" class="node">
+<g id="interface~~aot_get_val~3~~CallsGraph_node16" class="node">
 <title>interface~lua_pushnil</title>
-<g id="a_interface~~aot_get_val~3~~CallsGraph_node22"><a xlink:href="../interface/lua_pushnil.html" xlink:title="lua_pushnil">
-<polygon fill="#a7506f" stroke="#a7506f" points="644.5,-150 571.5,-150 571.5,-126 644.5,-126 644.5,-150"/>
-<text text-anchor="middle" x="608" y="-135.6" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">lua_pushnil</text>
+<g id="a_interface~~aot_get_val~3~~CallsGraph_node16"><a xlink:href="../interface/lua_pushnil.html" xlink:title="lua_pushnil">
+<polygon fill="#a7506f" stroke="#a7506f" points="643.35,-24.27 571.83,-24.27 571.83,0 643.35,0 643.35,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="607.59" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">lua_pushnil</text>
 </a>
 </g>
 </g>
 <!-- proc~flu_pushnil&#45;&gt;interface~lua_pushnil -->
-<g id="interface~~aot_get_val~3~~CallsGraph_edge47" class="edge">
+<g id="interface~~aot_get_val~3~~CallsGraph_edge23" class="edge">
 <title>proc~flu_pushnil&#45;&gt;interface~lua_pushnil</title>
-<path fill="none" stroke="#000000" d="M493.71,-138C513.84,-138 539.55,-138 561.39,-138"/>
-<polygon fill="#000000" stroke="#000000" points="561.44,-141.5 571.44,-138 561.44,-134.5 561.44,-141.5"/>
+<path fill="none" stroke="#000000" d="M494.07,-12.13C513.61,-12.13 538.55,-12.13 559.98,-12.13"/>
+<polygon fill="#000000" stroke="#000000" points="559.95,-15.64 569.95,-12.14 559.95,-8.64 559.95,-15.64"/>
 </g>
 <!-- interface~lua_type -->
-<g id="interface~~aot_get_val~3~~CallsGraph_node24" class="node">
+<g id="interface~~aot_get_val~3~~CallsGraph_node18" class="node">
 <title>interface~lua_type</title>
-<g id="a_interface~~aot_get_val~3~~CallsGraph_node24"><a xlink:href="../interface/lua_type.html" xlink:title="lua_type">
-<polygon fill="#a7506f" stroke="#a7506f" points="769,-316 711,-316 711,-292 769,-292 769,-316"/>
-<text text-anchor="middle" x="740" y="-301.6" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">lua_type</text>
+<g id="a_interface~~aot_get_val~3~~CallsGraph_node18"><a xlink:href="../interface/lua_type.html" xlink:title="lua_type">
+<polygon fill="#a7506f" stroke="#a7506f" points="766.62,-356.27 710.1,-356.27 710.1,-332 766.62,-332 766.62,-356.27"/>
+<text xml:space="preserve" text-anchor="middle" x="738.36" y="-340.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">lua_type</text>
 </a>
 </g>
 </g>
 <!-- proc~flu_type&#45;&gt;interface~lua_type -->
-<g id="interface~~aot_get_val~3~~CallsGraph_edge48" class="edge">
+<g id="interface~~aot_get_val~3~~CallsGraph_edge24" class="edge">
 <title>proc~flu_type&#45;&gt;interface~lua_type</title>
-<path fill="none" stroke="#000000" d="M486.26,-261.51C524.1,-263.96 595.3,-269.7 655,-281 670.18,-283.87 686.63,-288.12 700.91,-292.18"/>
-<polygon fill="#000000" stroke="#000000" points="700.3,-295.65 710.88,-295.09 702.26,-288.93 700.3,-295.65"/>
+<path fill="none" stroke="#000000" d="M486.84,-185.24C533.71,-194.81 629.13,-216.52 653.85,-239.13 683.82,-266.55 661.29,-294.25 689.85,-323.13 692.81,-326.13 696.28,-328.74 699.97,-330.99"/>
+<polygon fill="#000000" stroke="#000000" points="698.2,-334.02 708.69,-335.47 701.4,-327.79 698.2,-334.02"/>
 </g>
 <!-- proc~flu_isnoneornil&#45;&gt;interface~lua_type -->
-<g id="interface~~aot_get_val~3~~CallsGraph_edge49" class="edge">
+<g id="interface~~aot_get_val~3~~CallsGraph_edge25" class="edge">
 <title>proc~flu_isnoneornil&#45;&gt;interface~lua_type</title>
-<path fill="none" stroke="#000000" d="M648,-332C664.73,-326.85 684.2,-320.86 700.83,-315.75"/>
-<polygon fill="#000000" stroke="#000000" points="702.24,-318.97 710.76,-312.69 700.18,-312.28 702.24,-318.97"/>
+<path fill="none" stroke="#000000" d="M653.99,-344.13C668.58,-344.13 684.61,-344.13 698.68,-344.13"/>
+<polygon fill="#000000" stroke="#000000" points="698.44,-347.64 708.44,-344.14 698.44,-340.64 698.44,-347.64"/>
 </g>
 <!-- interface~lua_isnumber -->
-<g id="interface~~aot_get_val~3~~CallsGraph_node30" class="node">
+<g id="interface~~aot_get_val~3~~CallsGraph_node24" class="node">
 <title>interface~lua_isnumber</title>
-<g id="a_interface~~aot_get_val~3~~CallsGraph_node30"><a xlink:href="../interface/lua_isnumber.html" xlink:title="lua_isNumber">
-<polygon fill="#a7506f" stroke="#a7506f" points="782.5,-398 697.5,-398 697.5,-374 782.5,-374 782.5,-398"/>
-<text text-anchor="middle" x="740" y="-383.6" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">lua_isNumber</text>
+<g id="a_interface~~aot_get_val~3~~CallsGraph_node24"><a xlink:href="../interface/lua_isnumber.html" xlink:title="lua_isNumber">
+<polygon fill="#a7506f" stroke="#a7506f" points="780.5,-440.27 696.23,-440.27 696.23,-416 780.5,-416 780.5,-440.27"/>
+<text xml:space="preserve" text-anchor="middle" x="738.36" y="-424.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">lua_isNumber</text>
 </a>
 </g>
 </g>
 <!-- proc~flu_isnumber&#45;&gt;interface~lua_isnumber -->
-<g id="interface~~aot_get_val~3~~CallsGraph_edge50" class="edge">
+<g id="interface~~aot_get_val~3~~CallsGraph_edge26" class="edge">
 <title>proc~flu_isnumber&#45;&gt;interface~lua_isnumber</title>
-<path fill="none" stroke="#000000" d="M649.07,-386C661.19,-386 674.68,-386 687.45,-386"/>
-<polygon fill="#000000" stroke="#000000" points="687.49,-389.5 697.49,-386 687.49,-382.5 687.49,-389.5"/>
+<path fill="none" stroke="#000000" d="M648.28,-428.13C659.7,-428.13 672.35,-428.13 684.44,-428.13"/>
+<polygon fill="#000000" stroke="#000000" points="684.29,-431.64 694.29,-428.14 684.29,-424.64 684.29,-431.64"/>
 </g>
 <!-- interface~lua_pushinteger -->
-<g id="interface~~aot_get_val~3~~CallsGraph_node31" class="node">
+<g id="interface~~aot_get_val~3~~CallsGraph_node25" class="node">
 <title>interface~lua_pushinteger</title>
-<g id="a_interface~~aot_get_val~3~~CallsGraph_node31"><a xlink:href="../interface/lua_pushinteger.html" xlink:title="lua_pushinteger">
-<polygon fill="#a7506f" stroke="#a7506f" points="789,-87 691,-87 691,-63 789,-63 789,-87"/>
-<text text-anchor="middle" x="740" y="-72.6" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">lua_pushinteger</text>
+<g id="a_interface~~aot_get_val~3~~CallsGraph_node25"><a xlink:href="../interface/lua_pushinteger.html" xlink:title="lua_pushinteger">
+<polygon fill="#a7506f" stroke="#a7506f" points="786.87,-171.27 689.85,-171.27 689.85,-147 786.87,-147 786.87,-171.27"/>
+<text xml:space="preserve" text-anchor="middle" x="738.36" y="-155.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">lua_pushinteger</text>
 </a>
 </g>
 </g>
 <!-- proc~flu_pushint&#45;&gt;interface~lua_pushinteger -->
-<g id="interface~~aot_get_val~3~~CallsGraph_edge51" class="edge">
+<g id="interface~~aot_get_val~3~~CallsGraph_edge27" class="edge">
 <title>proc~flu_pushint&#45;&gt;interface~lua_pushinteger</title>
-<path fill="none" stroke="#000000" d="M643.16,-59.52C654.67,-61.38 667.87,-63.51 680.71,-65.58"/>
-<polygon fill="#000000" stroke="#000000" points="680.47,-69.09 690.9,-67.23 681.58,-62.18 680.47,-69.09"/>
+<path fill="none" stroke="#000000" d="M642.42,-143.65C653.49,-145.46 666.13,-147.52 678.49,-149.53"/>
+<polygon fill="#000000" stroke="#000000" points="677.79,-152.97 688.22,-151.12 678.91,-146.06 677.79,-152.97"/>
 </g>
 <!-- proc~flu_pushlong&#45;&gt;interface~lua_pushinteger -->
-<g id="interface~~aot_get_val~3~~CallsGraph_edge52" class="edge">
+<g id="interface~~aot_get_val~3~~CallsGraph_edge28" class="edge">
 <title>proc~flu_pushlong&#45;&gt;interface~lua_pushinteger</title>
-<path fill="none" stroke="#000000" d="M648,-89.7C658.31,-88.03 669.66,-86.2 680.75,-84.41"/>
-<polygon fill="#000000" stroke="#000000" points="681.5,-87.83 690.82,-82.78 680.39,-80.92 681.5,-87.83"/>
+<path fill="none" stroke="#000000" d="M647.57,-173.78C657.25,-172.2 667.84,-170.47 678.24,-168.78"/>
+<polygon fill="#000000" stroke="#000000" points="678.61,-172.26 687.91,-167.2 677.48,-165.35 678.61,-172.26"/>
 </g>
 <!-- interface~lua_tonumberx -->
-<g id="interface~~aot_get_val~3~~CallsGraph_node32" class="node">
+<g id="interface~~aot_get_val~3~~CallsGraph_node26" class="node">
 <title>interface~lua_tonumberx</title>
-<g id="a_interface~~aot_get_val~3~~CallsGraph_node32"><a xlink:href="../interface/lua_tonumberx.html" xlink:title="lua_tonumberx">
-<polygon fill="#a7506f" stroke="#a7506f" points="786,-440 694,-440 694,-416 786,-416 786,-440"/>
-<text text-anchor="middle" x="740" y="-425.6" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">lua_tonumberx</text>
+<g id="a_interface~~aot_get_val~3~~CallsGraph_node26"><a xlink:href="../interface/lua_tonumberx.html" xlink:title="lua_tonumberx">
+<polygon fill="#a7506f" stroke="#a7506f" points="783.87,-398.27 692.85,-398.27 692.85,-374 783.87,-374 783.87,-398.27"/>
+<text xml:space="preserve" text-anchor="middle" x="738.36" y="-382.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">lua_tonumberx</text>
 </a>
 </g>
 </g>
 <!-- proc~flu_todouble&#45;&gt;interface~lua_tonumberx -->
-<g id="interface~~aot_get_val~3~~CallsGraph_edge53" class="edge">
+<g id="interface~~aot_get_val~3~~CallsGraph_edge29" class="edge">
 <title>proc~flu_todouble&#45;&gt;interface~lua_tonumberx</title>
-<path fill="none" stroke="#000000" d="M647.65,-428C659,-428 671.63,-428 683.79,-428"/>
-<polygon fill="#000000" stroke="#000000" points="683.86,-431.5 693.86,-428 683.86,-424.5 683.86,-431.5"/>
+<path fill="none" stroke="#000000" d="M646.53,-386.13C657.32,-386.13 669.32,-386.13 680.96,-386.13"/>
+<polygon fill="#000000" stroke="#000000" points="680.91,-389.64 690.91,-386.14 680.91,-382.64 680.91,-389.64"/>
 </g>
 </g>
 </svg>
@@ -852,55 +634,55 @@ the unnamed entries of the tables.</p>
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<!-- Generated by graphviz version 2.43.0 (0)
+<!-- Generated by graphviz version 14.1.2 (0)
  -->
 <!-- Title: Graph Key Pages: 1 -->
 <svg width="641pt" height="28pt"
- viewBox="0.00 0.00 641.00 27.51" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-<g id="graph0" class="graph" transform="scale(0.86 0.86) rotate(0) translate(4 28)">
+ viewBox="0.00 0.00 641.00 28.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(0.873868 0.873868) rotate(0) translate(4 28.27)">
 <title>Graph Key</title>
-<polygon fill="white" stroke="transparent" points="-4,4 -4,-28 741.5,-28 741.5,4 -4,4"/>
+<polygon fill="white" stroke="none" points="-4,4 -4,-28.27 729.52,-28.27 729.52,4 -4,4"/>
 <!-- Subroutine -->
 <g id="node1" class="node">
 <title>Subroutine</title>
-<polygon fill="#d9534f" stroke="#d9534f" points="70,-24 0,-24 0,0 70,0 70,-24"/>
-<text text-anchor="middle" x="35" y="-9.6" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Subroutine</text>
+<polygon fill="#d9534f" stroke="#d9534f" points="69.27,-24.27 0,-24.27 0,0 69.27,0 69.27,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="34.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Subroutine</text>
 </g>
 <!-- Function -->
 <g id="node2" class="node">
 <title>Function</title>
-<polygon fill="#d94e8f" stroke="#d94e8f" points="146,-24 88,-24 88,0 146,0 146,-24"/>
-<text text-anchor="middle" x="117" y="-9.6" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Function</text>
+<polygon fill="#d94e8f" stroke="#d94e8f" points="143.89,-24.27 87.38,-24.27 87.38,0 143.89,0 143.89,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="115.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Function</text>
 </g>
 <!-- Interface -->
 <g id="node3" class="node">
 <title>Interface</title>
-<polygon fill="#a7506f" stroke="#a7506f" points="225.5,-24 164.5,-24 164.5,0 225.5,0 225.5,-24"/>
-<text text-anchor="middle" x="195" y="-9.6" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Interface</text>
+<polygon fill="#a7506f" stroke="#a7506f" points="221.39,-24.27 161.88,-24.27 161.88,0 221.39,0 221.39,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="191.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Interface</text>
 </g>
 <!-- Type Bound Procedure -->
 <g id="node4" class="node">
 <title>Type Bound Procedure</title>
-<polygon fill="#a7506f" stroke="#a7506f" points="374,-24 244,-24 244,0 374,0 374,-24"/>
-<text text-anchor="middle" x="309" y="-9.6" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Type Bound Procedure</text>
+<polygon fill="#a7506f" stroke="#a7506f" points="368.27,-24.27 239,-24.27 239,0 368.27,0 368.27,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="303.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Type Bound Procedure</text>
 </g>
 <!-- Unknown Procedure Type -->
 <g id="node5" class="node">
 <title>Unknown Procedure Type</title>
-<polygon fill="#777777" stroke="#777777" points="537.5,-24 392.5,-24 392.5,0 537.5,0 537.5,-24"/>
-<text text-anchor="middle" x="465" y="-9.6" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Unknown Procedure Type</text>
+<polygon fill="#777777" stroke="#777777" points="529.39,-24.27 385.88,-24.27 385.88,0 529.39,0 529.39,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="457.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Unknown Procedure Type</text>
 </g>
 <!-- Program -->
 <g id="node6" class="node">
 <title>Program</title>
-<polygon fill="#f0ad4e" stroke="#f0ad4e" points="614,-24 556,-24 556,0 614,0 614,-24"/>
-<text text-anchor="middle" x="585" y="-9.6" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Program</text>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="603.89,-24.27 547.38,-24.27 547.38,0 603.89,0 603.89,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="575.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Program</text>
 </g>
 <!-- This Page&#39;s Entity -->
 <g id="node7" class="node">
 <title>This Page&#39;s Entity</title>
-<polygon fill="none" stroke="black" points="737.5,-24 632.5,-24 632.5,0 737.5,0 737.5,-24"/>
-<text text-anchor="middle" x="685" y="-9.6" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+<polygon fill="none" stroke="black" points="725.52,-24.27 621.75,-24.27 621.75,0 725.52,0 725.52,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="673.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
 </g>
 </g>
 </svg>
@@ -921,11 +703,11 @@ implementation in a submodule of an interface in a parent module.
 
         <h2>Module Procedures</h2>
             <div class="card">
-    <div class="card-header codesum"><span class="anchor" id="proc-get_table_real"></span> <h3>private  subroutine <a href='../proc/get_table_real.html'>get_table_real</a>(val, ErrCode, L, thandle, key, pos, default)  
+    <div class="card-header codesum"><span class="anchor" id="proc-get_table_extdouble"></span> <h3>private  subroutine <a href='../proc/get_table_extdouble.html'>get_table_extdouble</a>(val, ErrCode, L, thandle, key, pos, default)  
 </h3></div>
     <div class="card-body">
           
-  <p>Retrieve a single precision real value from a table.</p>
+  <p>Retrieve a extdouble precision real value from a table.</p><a href="../proc/get_table_extdouble.html" class="pull-right"><emph>Read more&hellip;</emph></a>
 
   <h4>Arguments</h4>
       <table class="table table-striped varlist">
@@ -940,8 +722,8 @@ implementation in a submodule of an interface in a parent module.
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-val~19"></span>
-              real(kind=single_k),
+              <span class="anchor" id="variable-val~27"></span>
+              real(kind=xdble_k),
             </td>
 <td>intent(out)</td>
               <td></td>            <td>
@@ -955,7 +737,7 @@ implementation in a submodule of an interface in a parent module.
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-errcode~6"></span>
+              <span class="anchor" id="variable-errcode~28"></span>
               integer,
             </td>
 <td>intent(out)</td>
@@ -970,7 +752,7 @@ implementation in a submodule of an interface in a parent module.
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-l~13"></span>
+              <span class="anchor" id="variable-l~27"></span>
               type(<a href='../type/flu_state.html'>flu_State</a>)
             </td>
 <td></td>
@@ -980,536 +762,12 @@ implementation in a submodule of an interface in a parent module.
             <td>::</td>
             <td><strong>L</strong></td>
             <td>
-<p>Handle to the Lua script.</p>
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-thandle~8"></span>
-              integer,
-            </td>
-<td>intent(in),</td>
-              <td>optional</td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>thandle</strong></td>
-            <td>
-<p>Handle to the table to look the value up in.</p>
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-key~7"></span>
-              character(len=*),
-            </td>
-<td>intent(in),</td>
-              <td>optional</td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>key</strong></td>
-            <td>
-<p>Name of the entry to look for.</p><a href="../proc/get_table_real.html#variable-key~7" class="pull-right"><emph>Read more&hellip;</emph></a>
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-pos~7"></span>
-              integer,
-            </td>
-<td>intent(in),</td>
-              <td>optional</td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>pos</strong></td>
-            <td>
-<p>Position of the entry to look for in the table.</p><a href="../proc/get_table_real.html#variable-pos~7" class="pull-right"><emph>Read more&hellip;</emph></a>
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-default~5"></span>
-              real(kind=single_k),
-            </td>
-<td>intent(in),</td>
-              <td>optional</td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>default</strong></td>
-            <td>
-<p>Some default value, that should be used, if the variable is not set in
-the Lua script.</p>
-            </td>
-        </tr>
-    </tbody>
-  </table>
 
-
-    </div>
-  </div>
-
-            <div class="card">
-    <div class="card-header codesum"><span class="anchor" id="proc-get_table_double"></span> <h3>private  subroutine <a href='../proc/get_table_double.html'>get_table_double</a>(val, ErrCode, L, thandle, key, pos, default)  
-</h3></div>
-    <div class="card-body">
-          
-  <p>Retrieve a double precision real value from a table.</p>
-
-  <h4>Arguments</h4>
-      <table class="table table-striped varlist">
-    <thead>
-      <tr>
-        <th scope="col">Type</th>
-<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
-        <th scope="col"></th>
-        <th scope="col">Name</th>
-        <th scope="col"></th>
-    </thead>
-    <tbody>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-val~20"></span>
-              real(kind=double_k),
-            </td>
-<td>intent(out)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>val</strong></td>
-            <td>
-<p>Value of the table entry if it exists.</p>
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-errcode~7"></span>
-              integer,
-            </td>
-<td>intent(out)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>ErrCode</strong></td>
-            <td>
-<p>Error code to indicate what kind of problem might have occured.</p>
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-l~14"></span>
-              type(<a href='../type/flu_state.html'>flu_State</a>)
-            </td>
-<td></td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>L</strong></td>
-            <td>
-<p>Handle to the Lua script.</p>
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-thandle~9"></span>
-              integer,
-            </td>
-<td>intent(in),</td>
-              <td>optional</td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>thandle</strong></td>
-            <td>
-<p>Handle to the table to look the value up in.</p>
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-key~8"></span>
-              character(len=*),
-            </td>
-<td>intent(in),</td>
-              <td>optional</td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>key</strong></td>
-            <td>
-<p>Name of the entry to look for.</p><a href="../proc/get_table_double.html#variable-key~8" class="pull-right"><emph>Read more&hellip;</emph></a>
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-pos~8"></span>
-              integer,
-            </td>
-<td>intent(in),</td>
-              <td>optional</td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>pos</strong></td>
-            <td>
-<p>Position of the entry to look for in the table.</p><a href="../proc/get_table_double.html#variable-pos~8" class="pull-right"><emph>Read more&hellip;</emph></a>
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-default~6"></span>
-              real(kind=double_k),
-            </td>
-<td>intent(in),</td>
-              <td>optional</td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>default</strong></td>
-            <td>
-<p>Some default value, that should be used, if the variable is not set in
-the Lua script.</p>
-            </td>
-        </tr>
-    </tbody>
-  </table>
-
-
-    </div>
-  </div>
-
-            <div class="card">
-    <div class="card-header codesum"><span class="anchor" id="proc-get_table_integer"></span> <h3>private  subroutine <a href='../proc/get_table_integer.html'>get_table_integer</a>(val, ErrCode, L, thandle, key, pos, default)  
-</h3></div>
-    <div class="card-body">
-          
-  <p>Retrieve a default integer value from a table.</p>
-
-  <h4>Arguments</h4>
-      <table class="table table-striped varlist">
-    <thead>
-      <tr>
-        <th scope="col">Type</th>
-<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
-        <th scope="col"></th>
-        <th scope="col">Name</th>
-        <th scope="col"></th>
-    </thead>
-    <tbody>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-val~21"></span>
-              integer(kind=int_k),
-            </td>
-<td>intent(out)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>val</strong></td>
-            <td>
-<p>Value of the table entry if it exists.</p>
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-errcode~8"></span>
-              integer,
-            </td>
-<td>intent(out)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>ErrCode</strong></td>
-            <td>
-<p>Error code to indicate what kind of problem might have occured.</p>
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-l~15"></span>
-              type(<a href='../type/flu_state.html'>flu_State</a>)
-            </td>
-<td></td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>L</strong></td>
-            <td>
-<p>Handle to the Lua script.</p>
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-thandle~10"></span>
-              integer,
-            </td>
-<td>intent(in),</td>
-              <td>optional</td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>thandle</strong></td>
-            <td>
-<p>Handle to the table to look the value up in.</p>
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-key~9"></span>
-              character(len=*),
-            </td>
-<td>intent(in),</td>
-              <td>optional</td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>key</strong></td>
-            <td>
-<p>Name of the entry to look for.</p><a href="../proc/get_table_integer.html#variable-key~9" class="pull-right"><emph>Read more&hellip;</emph></a>
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-pos~9"></span>
-              integer,
-            </td>
-<td>intent(in),</td>
-              <td>optional</td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>pos</strong></td>
-            <td>
-<p>Position of the entry to look for in the table.</p><a href="../proc/get_table_integer.html#variable-pos~9" class="pull-right"><emph>Read more&hellip;</emph></a>
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-default~7"></span>
-              integer(kind=int_k),
-            </td>
-<td>intent(in),</td>
-              <td>optional</td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>default</strong></td>
-            <td>
-<p>Some default value, that should be used, if the variable is not set in
-the Lua script.</p>
-            </td>
-        </tr>
-    </tbody>
-  </table>
-
-
-    </div>
-  </div>
-
-            <div class="card">
-    <div class="card-header codesum"><span class="anchor" id="proc-get_table_long"></span> <h3>private  subroutine <a href='../proc/get_table_long.html'>get_table_long</a>(val, ErrCode, L, thandle, key, pos, default)  
-</h3></div>
-    <div class="card-body">
-          
-  <p>Retrieve a long integer value from a table.</p>
-
-  <h4>Arguments</h4>
-      <table class="table table-striped varlist">
-    <thead>
-      <tr>
-        <th scope="col">Type</th>
-<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
-        <th scope="col"></th>
-        <th scope="col">Name</th>
-        <th scope="col"></th>
-    </thead>
-    <tbody>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-val~22"></span>
-              integer(kind=long_k),
-            </td>
-<td>intent(out)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>val</strong></td>
-            <td>
-<p>Value of the table entry if it exists.</p>
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-errcode~9"></span>
-              integer,
-            </td>
-<td>intent(out)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>ErrCode</strong></td>
-            <td>
-<p>Error code to indicate what kind of problem might have occured.</p>
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-l~16"></span>
-              type(<a href='../type/flu_state.html'>flu_State</a>)
-            </td>
-<td></td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>L</strong></td>
-            <td>
-<p>Handle to the Lua script.</p>
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-thandle~11"></span>
-              integer,
-            </td>
-<td>intent(in),</td>
-              <td>optional</td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>thandle</strong></td>
-            <td>
-<p>Handle to the table to look the value up in.</p>
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-key~10"></span>
-              character(len=*),
-            </td>
-<td>intent(in),</td>
-              <td>optional</td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>key</strong></td>
-            <td>
-<p>Name of the entry to look for.</p><a href="../proc/get_table_long.html#variable-key~10" class="pull-right"><emph>Read more&hellip;</emph></a>
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-pos~10"></span>
-              integer,
-            </td>
-<td>intent(in),</td>
-              <td>optional</td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>pos</strong></td>
-            <td>
-<p>Position of the entry to look for in the table.</p><a href="../proc/get_table_long.html#variable-pos~10" class="pull-right"><emph>Read more&hellip;</emph></a>
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-default~8"></span>
-              integer(kind=long_k),
-            </td>
-<td>intent(in),</td>
-              <td>optional</td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>default</strong></td>
-            <td>
-<p>Some default value, that should be used, if the variable is not set in
-the Lua script.</p>
-            </td>
-        </tr>
-    </tbody>
-  </table>
-
-
-    </div>
-  </div>
-
-            <div class="card">
-    <div class="card-header codesum"><span class="anchor" id="proc-get_table_string"></span> <h3>private  subroutine <a href='../proc/get_table_string.html'>get_table_string</a>(val, ErrCode, L, thandle, key, pos, default)  
-</h3></div>
-    <div class="card-body">
-          
-  <p>Retrieve a string from a table.</p>
-
-  <h4>Arguments</h4>
-      <table class="table table-striped varlist">
-    <thead>
-      <tr>
-        <th scope="col">Type</th>
-<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
-        <th scope="col"></th>
-        <th scope="col">Name</th>
-        <th scope="col"></th>
-    </thead>
-    <tbody>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-val~25"></span>
-              character(len=*)
-            </td>
-<td></td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>val</strong></td>
-            <td>
-<p>Value of the table entry if it exists.</p>
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-errcode~12"></span>
-              integer,
-            </td>
-<td>intent(out)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>ErrCode</strong></td>
-            <td>
-<p>Error code to indicate what kind of problem might have occured.</p>
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-l~19"></span>
-              type(<a href='../type/flu_state.html'>flu_State</a>)
-            </td>
-<td></td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>L</strong></td>
-            <td>
-<p>Handle to the Lua script.</p>
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-thandle~14"></span>
+              <span class="anchor" id="variable-thandle~13"></span>
               integer,
             </td>
 <td>intent(in),</td>
@@ -1534,7 +792,7 @@ the Lua script.</p>
             <td>::</td>
             <td><strong>key</strong></td>
             <td>
-<p>Name of the entry to look for.</p><a href="../proc/get_table_string.html#variable-key~13" class="pull-right"><emph>Read more&hellip;</emph></a>
+<p>Name of the entry to look for.</p><a href="../proc/get_table_extdouble.html#variable-key~13" class="pull-right"><emph>Read more&hellip;</emph></a>
             </td>
         </tr>
         <tr>
@@ -1549,275 +807,13 @@ the Lua script.</p>
             <td>::</td>
             <td><strong>pos</strong></td>
             <td>
-<p>Position of the entry to look for in the table.</p><a href="../proc/get_table_string.html#variable-pos~13" class="pull-right"><emph>Read more&hellip;</emph></a>
+<p>Position of the entry to look for in the table.</p><a href="../proc/get_table_extdouble.html#variable-pos~13" class="pull-right"><emph>Read more&hellip;</emph></a>
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-default~11"></span>
-              character(len=*),
-            </td>
-<td>intent(in),</td>
-              <td>optional</td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>default</strong></td>
-            <td>
-<p>Some default value, that should be used, if the variable is not set in
-the Lua script.</p>
-            </td>
-        </tr>
-    </tbody>
-  </table>
-
-
-    </div>
-  </div>
-
-            <div class="card">
-    <div class="card-header codesum"><span class="anchor" id="proc-get_table_logical"></span> <h3>private  subroutine <a href='../proc/get_table_logical.html'>get_table_logical</a>(val, ErrCode, L, thandle, key, pos, default)  
-</h3></div>
-    <div class="card-body">
-          
-  <p>Retrieve a logical value from a table.</p>
-
-  <h4>Arguments</h4>
-      <table class="table table-striped varlist">
-    <thead>
-      <tr>
-        <th scope="col">Type</th>
-<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
-        <th scope="col"></th>
-        <th scope="col">Name</th>
-        <th scope="col"></th>
-    </thead>
-    <tbody>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-val~23"></span>
-              logical,
-            </td>
-<td>intent(out)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>val</strong></td>
-            <td>
-<p>Value of the table entry if it exists.</p>
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-errcode~10"></span>
-              integer,
-            </td>
-<td>intent(out)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>ErrCode</strong></td>
-            <td>
-<p>Error code to indicate what kind of problem might have occured.</p>
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-l~17"></span>
-              type(<a href='../type/flu_state.html'>flu_State</a>)
-            </td>
-<td></td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>L</strong></td>
-            <td>
-<p>Handle to the Lua script.</p>
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-thandle~12"></span>
-              integer,
-            </td>
-<td>intent(in),</td>
-              <td>optional</td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>thandle</strong></td>
-            <td>
-<p>Handle to the table to look the value up in.</p>
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-key~11"></span>
-              character(len=*),
-            </td>
-<td>intent(in),</td>
-              <td>optional</td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>key</strong></td>
-            <td>
-<p>Name of the entry to look for.</p><a href="../proc/get_table_logical.html#variable-key~11" class="pull-right"><emph>Read more&hellip;</emph></a>
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-pos~11"></span>
-              integer,
-            </td>
-<td>intent(in),</td>
-              <td>optional</td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>pos</strong></td>
-            <td>
-<p>Position of the entry to look for in the table.</p><a href="../proc/get_table_logical.html#variable-pos~11" class="pull-right"><emph>Read more&hellip;</emph></a>
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-default~9"></span>
-              logical,
-            </td>
-<td>intent(in),</td>
-              <td>optional</td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>default</strong></td>
-            <td>
-<p>Some default value, that should be used, if the variable is not set in
-the Lua script.</p>
-            </td>
-        </tr>
-    </tbody>
-  </table>
-
-
-    </div>
-  </div>
-
-            <div class="card">
-    <div class="card-header codesum"><span class="anchor" id="proc-get_table_userdata"></span> <h3>private  subroutine <a href='../proc/get_table_userdata.html'>get_table_userdata</a>(val, ErrCode, L, thandle, key, pos, default)  
-</h3></div>
-    <div class="card-body">
-          
-  <p>Retrieve a userdata value (generic C pointer) from a table.</p>
-
-  <h4>Arguments</h4>
-      <table class="table table-striped varlist">
-    <thead>
-      <tr>
-        <th scope="col">Type</th>
-<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
-        <th scope="col"></th>
-        <th scope="col">Name</th>
-        <th scope="col"></th>
-    </thead>
-    <tbody>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-val~24"></span>
-              type(c_ptr),
-            </td>
-<td>intent(out)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>val</strong></td>
-            <td>
-<p>Value of the table entry if it exists.</p>
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-errcode~11"></span>
-              integer,
-            </td>
-<td>intent(out)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>ErrCode</strong></td>
-            <td>
-<p>Error code to indicate what kind of problem might have occured.</p>
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-l~18"></span>
-              type(<a href='../type/flu_state.html'>flu_State</a>)
-            </td>
-<td></td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>L</strong></td>
-            <td>
-<p>Handle to the Lua script.</p>
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-thandle~13"></span>
-              integer,
-            </td>
-<td>intent(in),</td>
-              <td>optional</td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>thandle</strong></td>
-            <td>
-<p>Handle to the table to look the value up in.</p>
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-key~12"></span>
-              character(len=*),
-            </td>
-<td>intent(in),</td>
-              <td>optional</td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>key</strong></td>
-            <td>
-<p>Name of the entry to look for.</p><a href="../proc/get_table_userdata.html#variable-key~12" class="pull-right"><emph>Read more&hellip;</emph></a>
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-pos~12"></span>
-              integer,
-            </td>
-<td>intent(in),</td>
-              <td>optional</td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>pos</strong></td>
-            <td>
-<p>Position of the entry to look for in the table.</p><a href="../proc/get_table_userdata.html#variable-pos~12" class="pull-right"><emph>Read more&hellip;</emph></a>
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-default~10"></span>
-              type(c_ptr),
+              <span class="anchor" id="variable-default~27"></span>
+              real(kind=xdble_k),
             </td>
 <td>intent(in),</td>
               <td>optional</td>            <td>
@@ -1847,14 +843,14 @@ the Lua script.</p>
           <div class="col">
             <p>
               Aotus
- was developed by APES Team<br>              &copy; 2025 <a rel="license" href="https://opensource.org/licenses/MIT">MIT</a>
-<br /><small>2c1ec4d4629a</small></p>
+ was developed by APES Team<br>              &copy; 2026 <a rel="license" href="https://opensource.org/licenses/MIT">MIT</a>
+<br /><small>9dd537df2390</small></p>
           </div>
           <div class="col">
             <p class="text-end">
               Documentation generated by
               <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
- on 2025-11-30T20:28:00.829546+0000             </p>
+ on 2026-12-19T14:00:55.002018+0000             </p>
           </div>
         </div>
         <br>
