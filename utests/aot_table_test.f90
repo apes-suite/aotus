@@ -25,10 +25,13 @@
 program aot_table_test
   use flu_binding, only: flu_State
 
+  use flu_kinds_module, only: long_k
   use aotus_module, only: open_config_file, close_config
   use aot_top_module, only: aoterr_Fatal, aoterr_NonExistent, aoterr_WrongType
   use aot_table_module, only: aot_table_open, aot_table_close, &
-    &                         aot_table_length, aot_table_get_val
+    &                         aot_table_length, aot_table_get_val, &
+    &                         aot_table_set_val
+  use utest_utils_module, only: check, check_summary, reset_checks
 
   implicit none
 
@@ -36,99 +39,83 @@ program aot_table_test
 
   type(flu_State) :: conf
   integer :: globhandle
+  integer :: setthandle
   integer :: tabint
   integer :: tablen
   integer :: iError
   integer :: i
+  integer(kind=long_k) :: longval
+  integer(kind=long_k) :: readlong
   character(len=80) :: ErrString
-  logical :: passed
 
+  call reset_checks()
   call create_script('aot_table_test_config.lua')
 
-  write(*,*)
-  write(*,*) 'Running aot_table_test...'
-
-  passed = .true.
   call open_config_file(L = conf, filename = 'aot_table_test_config.lua', &
     &                   ErrCode = iError, ErrString = ErrString)
+  call check(iError == 0, 'open_config_file succeeded')
   if (iError /= 0) then
-    write(*,*) 'Unexpected FATAL Error occured !!!'
-    write(*,*) 'Could not open the config file aot_table_test_config.lua:'
     write(*,*) trim(ErrString)
-    STOP
+    call check_summary()
+    STOP 1
   end if
 
   ! Testing for global Table
-  write(*,*) ' * opening a global table'
   call aot_table_open(L = conf, thandle = globhandle, key = 'primes')
-  if (globhandle == 0) then
-    write(*,*) '  : unexpected FATAL Error occured !!!'
-    write(*,*) '  : could not open global table primes.'
-    passed = .false.
-  else
-    write(*,*) '  : success.'
-    write(*,*) ' * getting the length of the table'
+  call check(globhandle > 0, 'open global table primes')
+
+  if (globhandle > 0) then
     tablen = aot_table_length(L = conf, thandle = globhandle)
-    if (tablen /= 5) then
-      write(*,*) '  : unexpected FATAL Error occured !!!'
-      write(*,*) '  : found a table length of ', tablen
-      write(*,*) '  :    but should have been ', 5
-      passed = .false.
-    else
-      write(*,*) '  : success.'
-      write(*,*) ' * retrieving entries of table by position'
-      do i=1,5
-        call aot_table_get_val(L = conf, thandle = globhandle, &
-          &                pos = i, &
-          &                val = tabint, ErrCode = iError)
-        if (btest(iError, aoterr_Fatal)) then
-          write(*,*) '  : unexpected FATAL Error occured !!!'
-          passed = .false.
-          if (btest(iError, aoterr_NonExistent)) &
-            &   write(*,*) '  : Variable not existent!'
-          if (btest(iError, aoterr_WrongType)) &
-            &   write(*,*) '  : Variable has wrong type!'
-          exit
-        else
-          if (tabint /= primes(i)) then
-            write(*,*) '  : unexpected ERROR, value mismatch, got: ', tabint
-            write(*,*) '  :                             should be: ', primes(i)
-            passed = .false.
-            iError = 42
-            exit
-          end if
-        end if
-      end do
-      if (iError == 0) write(*,*) '  : success.'
-      write(*,*) ' * Attempting read of nonexistent entry'
+    call check(tablen == 5, 'table length is 5')
+
+    do i=1,5
       call aot_table_get_val(L = conf, thandle = globhandle, &
-        &                pos = 10, &
-        &                val = tabint, ErrCode = iError)
-      if (btest(iError, aoterr_Fatal)) then
-        write(*,*) '  : success.'
-      else
-        passed = .false.
-        write(*,*) '  : ERROR, unexpected success in reading nonexistent entry'
-        if (btest(iError, aoterr_NonExistent)) &
-          &   write(*,*) '  : Variable not existent, but should be fatal!'
-        if (btest(iError, aoterr_WrongType)) &
-          &   write(*,*) '  : Variable has wrong type but should not exist!'
+        &                    pos = i, val = tabint, ErrCode = iError)
+      call check(.not. btest(iError, aoterr_Fatal), &
+        &        'read table entry without fatal error')
+      call check(.not. btest(iError, aoterr_WrongType), &
+        &        'read table entry without type error')
+      if (.not. btest(iError, aoterr_Fatal)) then
+        call check(tabint == primes(i), 'read table entry value')
       end if
-    end if
+    end do
+
+    ! Attempting read of nonexistent entry
+    call aot_table_get_val(L = conf, thandle = globhandle, &
+      &                    pos = 10, val = tabint, ErrCode = iError)
+    call check(btest(iError, aoterr_Fatal), &
+      &        'nonexistent table entry is fatal')
+    call check(btest(iError, aoterr_NonExistent), &
+      &        'nonexistent table entry sets NonExistent')
   end if
 
-  write(*,*) ' * Closing table'
   call aot_table_close(L = conf, thandle = globhandle)
-  write(*,*) '  : success.'
+
+  ! Store and retrieve 64-bit integer values by key and position.
+  call aot_table_open(L = conf, thandle = setthandle)
+  call check(setthandle > 0, 'create new table')
+
+  longval = 5000000000_long_k
+  call aot_table_set_val(val = longval, L = conf, thandle = setthandle, &
+    &                   key = 'big')
+  call aot_table_get_val(L = conf, thandle = setthandle, key = 'big', &
+    &                    val = readlong, ErrCode = iError)
+  call check(iError == 0, 'long key read error code')
+  call check(readlong == longval, 'long key roundtrip')
+
+  longval = 6000000000_long_k
+  call aot_table_set_val(val = longval, L = conf, thandle = setthandle, &
+    &                   pos = 1)
+  call aot_table_get_val(L = conf, thandle = setthandle, pos = 1, &
+    &                    val = readlong, ErrCode = iError)
+  call check(iError == 0, 'long position read error code')
+  call check(readlong == longval, 'long position roundtrip')
+
+  call aot_table_close(L = conf, thandle = setthandle)
 
   call close_config(conf)
-  write(*,*) '... Done with aot_table_test.'
 
-  if (passed) then
-    write(*,*) 'PASSED'
-  else
-    write(*,*) 'FAILED'
-  end if
+  call check_summary()
 
 contains
 

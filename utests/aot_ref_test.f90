@@ -33,6 +33,7 @@ program aot_ref_test
   use aot_references_module, only: aot_reference_for, aot_reference_to_top
   use aot_err_module, only: aoterr_Fatal, aoterr_NonExistent, aoterr_WrongType
   use aot_table_module, only: aot_table_open, aot_table_close
+  use utest_utils_module, only: check, check_summary, reset_checks
 
   implicit none
 
@@ -43,83 +44,56 @@ program aot_ref_test
   integer :: thandle
   real :: res
   character(len=80) :: ErrString
-  logical :: passed
 
-  passed = .true.
-
+  call reset_checks()
   call create_script('aot_ref_test_config.lua')
-  write(*,*)
-  write(*,*) 'Running aot_ref_test...'
-  write(*,*) ' * open_config_file (aot_ref_test_config.lua)'
   call open_config_file(L = conf, filename = 'aot_ref_test_config.lua', &
     &                   ErrCode = iError, ErrString = ErrString)
+  call check(iError == 0, 'open_config_file succeeded')
   if (iError /= 0) then
-    write(*,*) ' : unexpected FATAL Error occured !!!'
-    write(*,*) ' : Could not open the config file aot_ref_test_config.lua:'
     write(*,*) trim(ErrString)
-    STOP
+    call check_summary()
+    STOP 1
   end if
-  write(*,*) '  : success.'
 
   ! Testing for references
-  write(*,*) ' * reference from the global variable with the function'
   globref = aot_reference_for(L = conf, key = 'funref')
-  write(*,*) '   : got the reference: ', globref
+  call check(globref >= 0, 'reference from global function')
   call aot_reference_to_top(L = conf, ref = globref)
-  write(*,*) '   : pointer: ', flu_topointer(conf, -1)
+  call check(flu_topointer(conf, -1) /= 0, 'global reference pointer')
   call flu_pop(conf)
 
-  write(*,*) ' * reference from inside a table'
   call aot_table_open(L = conf, key = 'test_table', thandle = thandle)
+  call check(thandle > 0, 'open test_table')
 
   if (thandle > 0) then
     tabref = aot_reference_for(L = conf, thandle = thandle, key = 'myfun')
-    write(*,*) '   : got the reference: ', tabref
-  else
-    write(*,*) 'FATAL Error occured: could not open table test_table!'
-    passed = .false.
+    call check(tabref >= 0, 'reference from table function')
   end if
 
   call aot_table_close(L = conf, thandle = thandle)
 
   ! Recalling the function and executing it
   res = 0.0
-  write(*,*) ' * Recalling the function in the reference and executing it'
   call aot_fun_open(L = conf, fun=luafun, ref = tabref)
-  write(*,*) '   : id: ', aot_fun_id(luafun)
+  call check(aot_fun_id(luafun) /= '', 'opened function has an id')
   call aot_fun_put(L = conf, fun = luafun, arg = 2.0)
   call aot_fun_do(L = conf, fun = luafun, nresults = 1)
   call aot_top_get_val(L = conf, val = res, ErrCode = iError)
 
-  if (btest(iError, aoterr_Fatal)) then
-    write(*,*) '  : unexpected FATAL Error'
-    write(*,*) '  : after executing the function occured !!!'
-    if (btest(iError, aoterr_NonExistent)) &
-      &   write(*,*) '  : Variable not existent!'
-    if (btest(iError, aoterr_WrongType)) &
-      &   write(*,*) '  : Variable has wrong type!'
-    passed = .false.
-  else
-    if (nint(res) /= 4) then
-      write(*,*) '  : Function evaluation returned wrong result, should be 4'
-      write(*,*) '  : but is: ', res
-      passed = .false.
-    else
-      write(*,*) '  : success'
-    end if
-  end if
+  call check(.not. btest(iError, aoterr_Fatal), &
+    &        'function evaluation without fatal error')
+  call check(.not. btest(iError, aoterr_NonExistent), &
+    &        'function evaluation result exists')
+  call check(.not. btest(iError, aoterr_WrongType), &
+    &        'function evaluation result has right type')
+  call check(nint(res) == 4, 'function evaluation result is 4')
 
   call aot_fun_close(L = conf, fun=luafun)
 
-  write(*,*) ' * close_conf'
   call close_config(conf)
-  write(*,*) '  : success.'
-  write(*,*) '... Done with aot_ref_test.'
-  if (passed) then
-    write(*,*) 'PASSED'
-  else
-    write(*,*) 'FAILED'
-  end if
+
+  call check_summary()
 
 contains
 
