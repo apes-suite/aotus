@@ -154,8 +154,8 @@ ranlib libaotus.a
 What is Built
 -------------
 
-For your convenience the Lua library is included in version 5.4.8 (released
-2025-05-21).
+For your convenience the Lua library is included in version 5.5.1 (released
+2026-08-03).
 Its objects are completely gathered into the final *libaotus* library, so it is
 only necessary to link against this single static library to gain the
 configuration features of aotus in your Fortran application.

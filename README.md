@@ -68,8 +68,8 @@ You can get a list of available options by running
 What is Built
 -------------
 
-For your convenience the Lua library is included in version 5.4.8 (released
-2025-05-21).
+For your convenience the Lua library is included in version 5.5.1 (released
+2026-08-03).
 Its objects are completely gathered into the final *libaotus* library, so you
 only need to link against this single static library to gain the
 configuration features of Aotus in your Fortran application.

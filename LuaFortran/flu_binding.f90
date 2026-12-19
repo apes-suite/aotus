@@ -785,7 +785,7 @@ contains
     type(flu_State) :: L
 
     if (.not. L%opened_libs) then
-      call luaL_openlibs(L%state)
+      call luaL_openselectedlibs(L%state, FLUAL_ALL_LIBS, 0_c_int)
       L%opened_libs = .true.
     end if
   end subroutine fluL_openlibs

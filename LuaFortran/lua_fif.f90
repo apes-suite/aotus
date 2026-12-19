@@ -1,4 +1,4 @@
-! Copyright (c) 2011-2012, 2015-2016 Harald Klimach <harald@klimachs.de>
+! Copyright (c) 2011-2012, 2015-2016, 2026 Harald Klimach <harald@klimachs.de>
 ! Copyright (c) 2012-2013 James Spencer <j.spencer@imperial.ac.uk>
 ! Copyright (c) 2015 Peter Vitt <peter.vitt2@uni-siegen.de>
 ! Copyright (c) 2016 Ruth Franklin
@@ -29,7 +29,7 @@
 ! **************************************************************************** !
 
 !> This module provides a direct translation of some
-!! Lua 5.3.2
+!! Lua 5.5.1
 !! C-Interfaces to Fortran 2003 interfaces using the
 !! ISO_C_BINDING facilities.
 module lua_fif
@@ -37,6 +37,8 @@ module lua_fif
   use lua_parameters
 
   implicit none
+
+  integer(c_int), parameter :: FLUAL_ALL_LIBS = ieor(0_c_int, -1_c_int)
 
   ! !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! !
   ! Lua API interfaces
@@ -270,10 +272,13 @@ module lua_fif
   ! !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! !
   interface
 
-    subroutine luaL_openlibs(L) bind(c, name="luaL_openlibs")
+    subroutine luaL_openselectedlibs(L, load, preload) &
+      &          bind(c, name="luaL_openselectedlibs")
       use, intrinsic :: iso_c_binding
       type(c_ptr), value :: L
-    end subroutine luaL_openlibs
+      integer(c_int), value :: load
+      integer(c_int), value :: preload
+    end subroutine luaL_openselectedlibs
 
     function luaL_newstate() bind(c, name="luaL_newstate")
       use, intrinsic :: iso_c_binding
