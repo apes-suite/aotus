@@ -366,10 +366,16 @@ def build(bld):
         use = 'flu',
         target = 'flu_sample')
 
+    bld(
+        features = 'fc',
+        source = ['utests/utest_utils_module.f90'],
+        target = 'utestutils')
+
     from waflib.extras import utest_results
-    utest_results.utests(bld, 'aotus')
+    utest_results.utests(bld, use = ['aotus', 'utestutils'])
     if bld.env['fortsupp_quad_kind'] > 0:
-        utest_results.utests(bld, use = 'aotus', path = 'utests/quadruple')
+        utest_results.utests(bld, use = ['aotus', 'utestutils'],
+                             path = 'utests/quadruple')
     bld.add_post_fun(utest_results.summary)
 
     # install_files actually only done, if in install mode.
