@@ -1,0 +1,14 @@
+external/lua-5.5.1/src/lvm.c
+  h_b9a7a903c53b46 193,197,255-256
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "405c22249fec540e10b22a61380f87a349abaaa1",
+  "prompts": {},
+  "humans": {
+    "h_b9a7a903c53b46": {
+      "author": "Harald Klimach <harald.klimach@dlr.de>"
+    }
+  }
+}
