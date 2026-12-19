@@ -807,7 +807,7 @@ contains
       if (present(key)) then
         ! If there is a key, use that.
         ! First put the value on the top of the stack
-        call flu_pushInteger(L, int(val))
+        call flu_pushInteger(L, val)
         ! Now put it into the table
         call flu_setField(L, thandle, trim(key))
       else
@@ -817,7 +817,7 @@ contains
           ! stack.
           call flu_pushInteger(L, pos)
           ! Now put the actual value on the top of the stack.
-          call flu_pushInteger(L, int(val))
+          call flu_pushInteger(L, val)
           ! Get the two entries from the stack into the table.
           call flu_setTable(L, thandle)
         end if
