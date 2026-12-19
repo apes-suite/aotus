@@ -108,12 +108,13 @@ module lua_fif
 
     function lua_pcallk(L, nargs, nresults, errfunc, ctx, k) bind(c, name="lua_pcallk")
       use, intrinsic :: iso_c_binding
+      use lua_parameters, only: lua_kcontext
       type(c_ptr), value :: L
       integer(kind=c_int), value :: nargs
       integer(kind=c_int), value :: nresults
       integer(kind=c_int), value :: errfunc
-      integer(kind=c_int), value :: ctx
-      type(c_ptr), value :: k
+      integer(kind=lua_kcontext), value :: ctx
+      type(c_funptr), value :: k
       integer(kind=c_int) :: lua_pcallk
     end function lua_pcallk
 
@@ -126,9 +127,8 @@ module lua_fif
 
     subroutine lua_pushboolean(L, n) bind(c, name="lua_pushboolean")
       use, intrinsic :: iso_c_binding
-      use lua_parameters, only: lua_int
       type(c_ptr), value :: L
-      integer(kind=lua_int), value :: n
+      integer(kind=c_int), value :: n
     end subroutine lua_pushboolean
 
     subroutine lua_pushnil(L) bind(c, name="lua_pushnil")
@@ -158,9 +158,10 @@ module lua_fif
 
     function lua_rawgeti(L, index, n) bind(c, name="lua_rawgeti")
       use, intrinsic :: iso_c_binding
+      use lua_parameters, only: lua_int
       type(c_ptr), value :: L
       integer(kind=c_int), value :: index
-      integer(kind=c_int), value :: n
+      integer(kind=lua_int), value :: n
       integer(kind=c_int) :: lua_rawgeti
     end function lua_rawgeti
 
@@ -231,7 +232,7 @@ module lua_fif
       use, intrinsic :: iso_c_binding
       type(c_ptr), value :: L
       integer(kind=c_int), value :: index
-      integer(kind=c_intptr_t) :: lua_topointer
+      type(c_ptr) :: lua_topointer
     end function lua_topointer
 
     function lua_type(L, index) bind(c, name="lua_type")
@@ -293,6 +294,16 @@ module lua_fif
       integer(kind=c_int) :: luaL_loadfilex
     end function luaL_loadfilex
 
+    !> Variant of luaL_loadfilex that can pass NULL for filename or mode.
+    function luaL_loadfilex_ptr(L, filename, mode) &
+      &          bind(c, name="luaL_loadfilex")
+      use, intrinsic :: iso_c_binding
+      type(c_ptr), value :: L
+      type(c_ptr), value :: filename
+      type(c_ptr), value :: mode
+      integer(kind=c_int) :: luaL_loadfilex_ptr
+    end function luaL_loadfilex_ptr
+
     function luaL_loadbufferx(L, buff, sz, name, mode) bind(c, name="luaL_loadbufferx")
       use, intrinsic :: iso_c_binding
       type(c_ptr), value :: L
@@ -302,6 +313,18 @@ module lua_fif
       character(kind=c_char), dimension(*) :: mode
       integer(kind=c_int) :: luaL_loadbufferx
     end function luaL_loadbufferx
+
+    !> Variant of luaL_loadbufferx that can pass NULL for name or mode.
+    function luaL_loadbufferx_ptr(L, buff, sz, name, mode) &
+      &          bind(c, name="luaL_loadbufferx")
+      use, intrinsic :: iso_c_binding
+      type(c_ptr), value :: L
+      type(c_ptr), value :: buff
+      integer(kind=c_size_t), value :: sz
+      type(c_ptr), value :: name
+      type(c_ptr), value :: mode
+      integer(kind=c_int) :: luaL_loadbufferx_ptr
+    end function luaL_loadbufferx_ptr
 
     function luaL_loadstring(L, string) bind(c, name="luaL_loadstring")
       use, intrinsic :: iso_c_binding

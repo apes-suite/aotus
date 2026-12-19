@@ -96,7 +96,7 @@
 
             <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
               <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
-                 title="12.4% of total for source files.">560 statements</a>
+                 title="12.1% of total for source files.">560 statements</a>
             </li>
 
             <li class="list-inline-item" id="source-file">
@@ -975,7 +975,7 @@ can be.
 <br>
       <section>
         <h2><span class="anchor" id="src"></span>Source Code</h2>
-        <div class="hl codehilite"><pre><span></span><a id="ln-1" name="ln-1" href="#ln-1"></a><span class="c">! Copyright (c) 2011-2013, 2015-2016, 2018 Harald Klimach &lt;harald@klimachs.de&gt;</span>
+        <div class="hl codehilite"><pre><span></span><a id="ln-1" name="ln-1" href="#ln-1"></a><span class="c">! Copyright (c) 2011-2013, 2015-2016, 2018, 2026 Harald Klimach &lt;harald@klimachs.de&gt;</span>
 <a id="ln-2" name="ln-2" href="#ln-2"></a><span class="c">! Copyright (c) 2012, 2014 Kannan Masilamani &lt;kannan.masilamani@uni-siegen.de&gt;</span>
 <a id="ln-3" name="ln-3" href="#ln-3"></a><span class="c">! Copyright (c) 2012-2013 James Spencer &lt;j.spencer@imperial.ac.uk&gt;</span>
 <a id="ln-4" name="ln-4" href="#ln-4"></a><span class="c">! Copyright (c) 2014 dgloger</span>
@@ -1367,7 +1367,7 @@ can be.
 <a id="ln-390" name="ln-390" href="#ln-390"></a><span class="w">    </span><span class="n">c_errfunc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">errfunc</span>
 <a id="ln-391" name="ln-391" href="#ln-391"></a>
 <a id="ln-392" name="ln-392" href="#ln-392"></a><span class="w">    </span><span class="n">c_errcode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">lua_pcallk</span><span class="p">(</span><span class="n">L</span><span class="p">%</span><span class="n">state</span><span class="p">,</span><span class="w"> </span><span class="n">c_nargs</span><span class="p">,</span><span class="w"> </span><span class="n">c_nresults</span><span class="p">,</span><span class="w"> </span><span class="n">c_errfunc</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
-<a id="ln-393" name="ln-393" href="#ln-393"></a><span class="w">      </span><span class="p">&amp;</span><span class="w">                    </span><span class="mi">0_c_int</span><span class="p">,</span><span class="w"> </span><span class="nb">C_NULL_PTR</span><span class="p">)</span>
+<a id="ln-393" name="ln-393" href="#ln-393"></a><span class="w">      </span><span class="p">&amp;</span><span class="w">                    </span><span class="mi">0_lua_kcontext</span><span class="p">,</span><span class="w"> </span><span class="nb">c_null_funptr</span><span class="p">)</span>
 <a id="ln-394" name="ln-394" href="#ln-394"></a><span class="w">    </span><span class="n">errcode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">c_errcode</span>
 <a id="ln-395" name="ln-395" href="#ln-395"></a><span class="w">  </span><span class="k">end function </span><span class="n">flu_pcall</span>
 <a id="ln-396" name="ln-396" href="#ln-396"></a>
@@ -1411,12 +1411,12 @@ can be.
 <a id="ln-434" name="ln-434" href="#ln-434"></a><span class="w">    </span><span class="k">type</span><span class="p">(</span><span class="n">flu_State</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">L</span>
 <a id="ln-435" name="ln-435" href="#ln-435"></a><span class="w">    </span><span class="kt">logical</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">b</span>
 <a id="ln-436" name="ln-436" href="#ln-436"></a>
-<a id="ln-437" name="ln-437" href="#ln-437"></a><span class="w">    </span><span class="kt">integer</span><span class="p">(</span><span class="nb">kind</span><span class="o">=</span><span class="n">lua_int</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">n_c</span>
+<a id="ln-437" name="ln-437" href="#ln-437"></a><span class="w">    </span><span class="kt">integer</span><span class="p">(</span><span class="nb">kind</span><span class="o">=</span><span class="kt">c_int</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">n_c</span>
 <a id="ln-438" name="ln-438" href="#ln-438"></a>
 <a id="ln-439" name="ln-439" href="#ln-439"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
-<a id="ln-440" name="ln-440" href="#ln-440"></a><span class="k">      </span><span class="n">n_c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1_lua_int</span>
+<a id="ln-440" name="ln-440" href="#ln-440"></a><span class="k">      </span><span class="n">n_c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1_c_int</span>
 <a id="ln-441" name="ln-441" href="#ln-441"></a><span class="w">    </span><span class="k">else</span>
-<a id="ln-442" name="ln-442" href="#ln-442"></a><span class="k">      </span><span class="n">n_c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0_lua_int</span>
+<a id="ln-442" name="ln-442" href="#ln-442"></a><span class="k">      </span><span class="n">n_c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0_c_int</span>
 <a id="ln-443" name="ln-443" href="#ln-443"></a><span class="w">    </span><span class="k">end if</span>
 <a id="ln-444" name="ln-444" href="#ln-444"></a><span class="k">    call </span><span class="n">lua_pushboolean</span><span class="p">(</span><span class="n">L</span><span class="p">%</span><span class="n">state</span><span class="p">,</span><span class="w"> </span><span class="n">n_c</span><span class="p">)</span>
 <a id="ln-445" name="ln-445" href="#ln-445"></a><span class="w">  </span><span class="k">end subroutine </span><span class="n">flu_pushboolean</span>
@@ -1487,11 +1487,11 @@ can be.
 <a id="ln-510" name="ln-510" href="#ln-510"></a><span class="w">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">luatype</span>
 <a id="ln-511" name="ln-511" href="#ln-511"></a>
 <a id="ln-512" name="ln-512" href="#ln-512"></a><span class="w">    </span><span class="kt">integer</span><span class="p">(</span><span class="nb">kind</span><span class="o">=</span><span class="kt">c_int</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">c_index</span>
-<a id="ln-513" name="ln-513" href="#ln-513"></a><span class="w">    </span><span class="kt">integer</span><span class="p">(</span><span class="nb">kind</span><span class="o">=</span><span class="kt">c_int</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">c_n</span>
+<a id="ln-513" name="ln-513" href="#ln-513"></a><span class="w">    </span><span class="kt">integer</span><span class="p">(</span><span class="nb">kind</span><span class="o">=</span><span class="n">lua_int</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">c_n</span>
 <a id="ln-514" name="ln-514" href="#ln-514"></a><span class="w">    </span><span class="kt">integer</span><span class="p">(</span><span class="nb">kind</span><span class="o">=</span><span class="kt">c_int</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">res</span>
 <a id="ln-515" name="ln-515" href="#ln-515"></a>
 <a id="ln-516" name="ln-516" href="#ln-516"></a><span class="w">    </span><span class="n">c_index</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">int</span><span class="p">(</span><span class="nb">index</span><span class="p">,</span><span class="w"> </span><span class="nb">kind</span><span class="o">=</span><span class="kt">c_int</span><span class="p">)</span>
-<a id="ln-517" name="ln-517" href="#ln-517"></a><span class="w">    </span><span class="n">c_n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">int</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="nb">kind</span><span class="o">=</span><span class="kt">c_int</span><span class="p">)</span>
+<a id="ln-517" name="ln-517" href="#ln-517"></a><span class="w">    </span><span class="n">c_n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">int</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="nb">kind</span><span class="o">=</span><span class="n">lua_int</span><span class="p">)</span>
 <a id="ln-518" name="ln-518" href="#ln-518"></a><span class="w">    </span><span class="n">res</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">lua_rawgeti</span><span class="p">(</span><span class="n">L</span><span class="p">%</span><span class="n">state</span><span class="p">,</span><span class="w"> </span><span class="n">c_index</span><span class="p">,</span><span class="w"> </span><span class="n">c_n</span><span class="p">)</span>
 <a id="ln-519" name="ln-519" href="#ln-519"></a><span class="w">    </span><span class="n">luatype</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">int</span><span class="p">(</span><span class="n">res</span><span class="p">)</span>
 <a id="ln-520" name="ln-520" href="#ln-520"></a><span class="w">  </span><span class="k">end function </span><span class="n">flu_rawgeti</span>
@@ -1621,12 +1621,12 @@ can be.
 <a id="ln-644" name="ln-644" href="#ln-644"></a><span class="w">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="nb">index</span>
 <a id="ln-645" name="ln-645" href="#ln-645"></a><span class="nb">    </span><span class="kt">integer</span><span class="p">(</span><span class="nb">kind</span><span class="o">=</span><span class="n">long_k</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">intptr</span>
 <a id="ln-646" name="ln-646" href="#ln-646"></a>
-<a id="ln-647" name="ln-647" href="#ln-647"></a><span class="w">    </span><span class="kt">integer</span><span class="p">(</span><span class="nb">kind</span><span class="o">=</span><span class="kt">c_intptr_t</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">ptr</span>
+<a id="ln-647" name="ln-647" href="#ln-647"></a><span class="w">    </span><span class="k">type</span><span class="p">(</span><span class="kt">c_ptr</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">ptr</span>
 <a id="ln-648" name="ln-648" href="#ln-648"></a><span class="w">    </span><span class="kt">integer</span><span class="p">(</span><span class="nb">kind</span><span class="o">=</span><span class="kt">c_int</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">c_index</span>
 <a id="ln-649" name="ln-649" href="#ln-649"></a>
 <a id="ln-650" name="ln-650" href="#ln-650"></a><span class="w">    </span><span class="n">c_index</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">index</span>
 <a id="ln-651" name="ln-651" href="#ln-651"></a><span class="nb">    </span><span class="n">ptr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">lua_topointer</span><span class="p">(</span><span class="n">L</span><span class="p">%</span><span class="n">state</span><span class="p">,</span><span class="w"> </span><span class="n">c_index</span><span class="p">)</span>
-<a id="ln-652" name="ln-652" href="#ln-652"></a><span class="w">    </span><span class="n">intptr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">int</span><span class="p">(</span><span class="n">ptr</span><span class="p">,</span><span class="w"> </span><span class="nb">kind</span><span class="o">=</span><span class="n">long_k</span><span class="p">)</span>
+<a id="ln-652" name="ln-652" href="#ln-652"></a><span class="w">    </span><span class="n">intptr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">int</span><span class="p">(</span><span class="nb">transfer</span><span class="p">(</span><span class="n">ptr</span><span class="p">,</span><span class="w"> </span><span class="mi">0_c_intptr_t</span><span class="p">),</span><span class="w"> </span><span class="nb">kind</span><span class="o">=</span><span class="n">long_k</span><span class="p">)</span>
 <a id="ln-653" name="ln-653" href="#ln-653"></a><span class="w">  </span><span class="k">end function </span><span class="n">flu_topointer</span>
 <a id="ln-654" name="ln-654" href="#ln-654"></a>
 <a id="ln-655" name="ln-655" href="#ln-655"></a>
@@ -1889,13 +1889,13 @@ can be.
             <p>
               Aotus
  was developed by APES Team<br>              &copy; 2026 <a rel="license" href="https://opensource.org/licenses/MIT">MIT</a>
-<br /><small>9dd537df2390</small></p>
+<br /><small>0ac7788c9eba</small></p>
           </div>
           <div class="col">
             <p class="text-end">
               Documentation generated by
               <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
- on 2026-12-19T14:00:55.002018+0000             </p>
+ on 2026-12-19T15:35:12.518077+0000             </p>
           </div>
         </div>
         <br>

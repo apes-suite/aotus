@@ -96,7 +96,7 @@
 
             <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
               <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
-                 title=" 0.4% of total for modules and submodules.">17 statements</a>
+                 title=" 2.0% of total for modules and submodules.">92 statements</a>
             </li>
 
             <li class="list-inline-item" id="source-file">
@@ -139,6 +139,7 @@
         <div class="list-group list-group-flush">
             <a class="list-group-item" href="../module/lua_parameters.html#variable-lua_int">lua_int</a>
             <a class="list-group-item" href="../module/lua_parameters.html#variable-lua_num">lua_num</a>
+            <a class="list-group-item" href="../module/lua_parameters.html#variable-lua_kcontext">lua_kcontext</a>
             <a class="list-group-item" href="../module/lua_parameters.html#variable-lua_tnone">LUA_TNONE</a>
             <a class="list-group-item" href="../module/lua_parameters.html#variable-lua_tnil">LUA_TNIL</a>
             <a class="list-group-item" href="../module/lua_parameters.html#variable-lua_tboolean">LUA_TBOOLEAN</a>
@@ -149,7 +150,81 @@
             <a class="list-group-item" href="../module/lua_parameters.html#variable-lua_tfunction">LUA_TFUNCTION</a>
             <a class="list-group-item" href="../module/lua_parameters.html#variable-lua_tuserdata">LUA_TUSERDATA</a>
             <a class="list-group-item" href="../module/lua_parameters.html#variable-lua_tthread">LUA_TTHREAD</a>
+            <a class="list-group-item" href="../module/lua_parameters.html#variable-lua_numtypes">LUA_NUMTYPES</a>
+            <a class="list-group-item" href="../module/lua_parameters.html#variable-lua_minstack">LUA_MINSTACK</a>
+            <a class="list-group-item" href="../module/lua_parameters.html#variable-lua_multret">LUA_MULTRET</a>
+            <a class="list-group-item" href="../module/lua_parameters.html#variable-lua_ok">LUA_OK</a>
+            <a class="list-group-item" href="../module/lua_parameters.html#variable-lua_yield">LUA_YIELD</a>
+            <a class="list-group-item" href="../module/lua_parameters.html#variable-lua_errrun">LUA_ERRRUN</a>
+            <a class="list-group-item" href="../module/lua_parameters.html#variable-lua_errsyntax">LUA_ERRSYNTAX</a>
+            <a class="list-group-item" href="../module/lua_parameters.html#variable-lua_errmem">LUA_ERRMEM</a>
+            <a class="list-group-item" href="../module/lua_parameters.html#variable-lua_errerr">LUA_ERRERR</a>
+            <a class="list-group-item" href="../module/lua_parameters.html#variable-lua_ridx_globals">LUA_RIDX_GLOBALS</a>
+            <a class="list-group-item" href="../module/lua_parameters.html#variable-lua_ridx_mainthread">LUA_RIDX_MAINTHREAD</a>
+            <a class="list-group-item" href="../module/lua_parameters.html#variable-lua_ridx_last">LUA_RIDX_LAST</a>
+            <a class="list-group-item" href="../module/lua_parameters.html#variable-lua_opadd">LUA_OPADD</a>
+            <a class="list-group-item" href="../module/lua_parameters.html#variable-lua_opsub">LUA_OPSUB</a>
+            <a class="list-group-item" href="../module/lua_parameters.html#variable-lua_opmul">LUA_OPMUL</a>
+            <a class="list-group-item" href="../module/lua_parameters.html#variable-lua_opmod">LUA_OPMOD</a>
+            <a class="list-group-item" href="../module/lua_parameters.html#variable-lua_oppow">LUA_OPPOW</a>
+            <a class="list-group-item" href="../module/lua_parameters.html#variable-lua_opdiv">LUA_OPDIV</a>
+            <a class="list-group-item" href="../module/lua_parameters.html#variable-lua_opidiv">LUA_OPIDIV</a>
+            <a class="list-group-item" href="../module/lua_parameters.html#variable-lua_opband">LUA_OPBAND</a>
+            <a class="list-group-item" href="../module/lua_parameters.html#variable-lua_opbor">LUA_OPBOR</a>
+            <a class="list-group-item" href="../module/lua_parameters.html#variable-lua_opbxor">LUA_OPBXOR</a>
+            <a class="list-group-item" href="../module/lua_parameters.html#variable-lua_opshl">LUA_OPSHL</a>
+            <a class="list-group-item" href="../module/lua_parameters.html#variable-lua_opshr">LUA_OPSHR</a>
+            <a class="list-group-item" href="../module/lua_parameters.html#variable-lua_opunm">LUA_OPUNM</a>
+            <a class="list-group-item" href="../module/lua_parameters.html#variable-lua_opbnot">LUA_OPBNOT</a>
+            <a class="list-group-item" href="../module/lua_parameters.html#variable-lua_opeq">LUA_OPEQ</a>
+            <a class="list-group-item" href="../module/lua_parameters.html#variable-lua_oplt">LUA_OPLT</a>
+            <a class="list-group-item" href="../module/lua_parameters.html#variable-lua_ople">LUA_OPLE</a>
+            <a class="list-group-item" href="../module/lua_parameters.html#variable-lua_gcstop">LUA_GCSTOP</a>
+            <a class="list-group-item" href="../module/lua_parameters.html#variable-lua_gcrestart">LUA_GCRESTART</a>
+            <a class="list-group-item" href="../module/lua_parameters.html#variable-lua_gccollect">LUA_GCCOLLECT</a>
+            <a class="list-group-item" href="../module/lua_parameters.html#variable-lua_gccount">LUA_GCCOUNT</a>
+            <a class="list-group-item" href="../module/lua_parameters.html#variable-lua_gccountb">LUA_GCCOUNTB</a>
+            <a class="list-group-item" href="../module/lua_parameters.html#variable-lua_gcstep">LUA_GCSTEP</a>
+            <a class="list-group-item" href="../module/lua_parameters.html#variable-lua_gcisrunning">LUA_GCISRUNNING</a>
+            <a class="list-group-item" href="../module/lua_parameters.html#variable-lua_gcgen">LUA_GCGEN</a>
+            <a class="list-group-item" href="../module/lua_parameters.html#variable-lua_gcinc">LUA_GCINC</a>
+            <a class="list-group-item" href="../module/lua_parameters.html#variable-lua_gcparam">LUA_GCPARAM</a>
+            <a class="list-group-item" href="../module/lua_parameters.html#variable-lua_gcpminormul">LUA_GCPMINORMUL</a>
+            <a class="list-group-item" href="../module/lua_parameters.html#variable-lua_gcpmajorminor">LUA_GCPMAJORMINOR</a>
+            <a class="list-group-item" href="../module/lua_parameters.html#variable-lua_gcpminormajor">LUA_GCPMINORMAJOR</a>
+            <a class="list-group-item" href="../module/lua_parameters.html#variable-lua_gcppause">LUA_GCPPAUSE</a>
+            <a class="list-group-item" href="../module/lua_parameters.html#variable-lua_gcpstepmul">LUA_GCPSTEPMUL</a>
+            <a class="list-group-item" href="../module/lua_parameters.html#variable-lua_gcpstepsize">LUA_GCPSTEPSIZE</a>
+            <a class="list-group-item" href="../module/lua_parameters.html#variable-lua_gcpn">LUA_GCPN</a>
+            <a class="list-group-item" href="../module/lua_parameters.html#variable-lua_n2sbuffsz">LUA_N2SBUFFSZ</a>
+            <a class="list-group-item" href="../module/lua_parameters.html#variable-lua_hookcall">LUA_HOOKCALL</a>
+            <a class="list-group-item" href="../module/lua_parameters.html#variable-lua_hookret">LUA_HOOKRET</a>
+            <a class="list-group-item" href="../module/lua_parameters.html#variable-lua_hookline">LUA_HOOKLINE</a>
+            <a class="list-group-item" href="../module/lua_parameters.html#variable-lua_hookcount">LUA_HOOKCOUNT</a>
+            <a class="list-group-item" href="../module/lua_parameters.html#variable-lua_hooktailcall">LUA_HOOKTAILCALL</a>
+            <a class="list-group-item" href="../module/lua_parameters.html#variable-lua_maskcall">LUA_MASKCALL</a>
+            <a class="list-group-item" href="../module/lua_parameters.html#variable-lua_maskret">LUA_MASKRET</a>
+            <a class="list-group-item" href="../module/lua_parameters.html#variable-lua_maskline">LUA_MASKLINE</a>
+            <a class="list-group-item" href="../module/lua_parameters.html#variable-lua_maskcount">LUA_MASKCOUNT</a>
             <a class="list-group-item" href="../module/lua_parameters.html#variable-lua_registryindex">LUA_REGISTRYINDEX</a>
+            <a class="list-group-item" href="../module/lua_parameters.html#variable-lua_idsize">LUA_IDSIZE</a>
+            <a class="list-group-item" href="../module/lua_parameters.html#variable-lual_buffersize">LUAL_BUFFERSIZE</a>
+            <a class="list-group-item" href="../module/lua_parameters.html#variable-lua_errfile">LUA_ERRFILE</a>
+            <a class="list-group-item" href="../module/lua_parameters.html#variable-lua_noref">LUA_NOREF</a>
+            <a class="list-group-item" href="../module/lua_parameters.html#variable-lua_refnil">LUA_REFNIL</a>
+            <a class="list-group-item" href="../module/lua_parameters.html#variable-lua_gname">LUA_GNAME</a>
+            <a class="list-group-item" href="../module/lua_parameters.html#variable-lua_loaded_table">LUA_LOADED_TABLE</a>
+            <a class="list-group-item" href="../module/lua_parameters.html#variable-lua_preload_table">LUA_PRELOAD_TABLE</a>
+            <a class="list-group-item" href="../module/lua_parameters.html#variable-lua_glibk">LUA_GLIBK</a>
+            <a class="list-group-item" href="../module/lua_parameters.html#variable-lua_loadlibk">LUA_LOADLIBK</a>
+            <a class="list-group-item" href="../module/lua_parameters.html#variable-lua_colibk">LUA_COLIBK</a>
+            <a class="list-group-item" href="../module/lua_parameters.html#variable-lua_dblibk">LUA_DBLIBK</a>
+            <a class="list-group-item" href="../module/lua_parameters.html#variable-lua_iolibk">LUA_IOLIBK</a>
+            <a class="list-group-item" href="../module/lua_parameters.html#variable-lua_mathlibk">LUA_MATHLIBK</a>
+            <a class="list-group-item" href="../module/lua_parameters.html#variable-lua_oslibk">LUA_OSLIBK</a>
+            <a class="list-group-item" href="../module/lua_parameters.html#variable-lua_strlibk">LUA_STRLIBK</a>
+            <a class="list-group-item" href="../module/lua_parameters.html#variable-lua_tablibk">LUA_TABLIBK</a>
+            <a class="list-group-item" href="../module/lua_parameters.html#variable-lua_utf8libk">LUA_UTF8LIBK</a>
         </div>
       </div>
     </div>
@@ -180,7 +255,7 @@
 
     <div class="col-md-9" id='text'>
       <p>This module provides some parameters defined in the
-Lua header file that are needed in the wrapper
+Lua header files that are needed in the wrapper
 functions for the Fortran interface.</p>
 <p>Lua_int and Lua_num are system dependent, and you
 might need to adapt them on your system.
@@ -1071,7 +1146,7 @@ parameter
             <td>::</td>
             <td><strong>lua_int</strong></td>
 <td> =</td>
-                <td>c_long</td>
+                <td>c_long_long</td>
             <td>
                 
             </td>
@@ -1089,6 +1164,23 @@ parameter
             <td><strong>lua_num</strong></td>
 <td> =</td>
                 <td>c_double</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-lua_kcontext"></span>
+              integer,
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>lua_kcontext</strong></td>
+<td> =</td>
+                <td>c_intptr_t</td>
             <td>
                 
             </td>
@@ -1265,6 +1357,958 @@ parameter
         </tr>
         <tr>
             <td>
+              <span class="anchor" id="variable-lua_numtypes"></span>
+              integer(kind=c_int),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>LUA_NUMTYPES</strong></td>
+<td> =</td>
+                <td>9</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-lua_minstack"></span>
+              integer(kind=c_int),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>LUA_MINSTACK</strong></td>
+<td> =</td>
+                <td>20</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-lua_multret"></span>
+              integer(kind=c_int),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>LUA_MULTRET</strong></td>
+<td> =</td>
+                <td>-1</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-lua_ok"></span>
+              integer(kind=c_int),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>LUA_OK</strong></td>
+<td> =</td>
+                <td>0</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-lua_yield"></span>
+              integer(kind=c_int),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>LUA_YIELD</strong></td>
+<td> =</td>
+                <td>1</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-lua_errrun"></span>
+              integer(kind=c_int),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>LUA_ERRRUN</strong></td>
+<td> =</td>
+                <td>2</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-lua_errsyntax"></span>
+              integer(kind=c_int),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>LUA_ERRSYNTAX</strong></td>
+<td> =</td>
+                <td>3</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-lua_errmem"></span>
+              integer(kind=c_int),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>LUA_ERRMEM</strong></td>
+<td> =</td>
+                <td>4</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-lua_errerr"></span>
+              integer(kind=c_int),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>LUA_ERRERR</strong></td>
+<td> =</td>
+                <td>5</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-lua_ridx_globals"></span>
+              integer(kind=c_int),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>LUA_RIDX_GLOBALS</strong></td>
+<td> =</td>
+                <td>2</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-lua_ridx_mainthread"></span>
+              integer(kind=c_int),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>LUA_RIDX_MAINTHREAD</strong></td>
+<td> =</td>
+                <td>3</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-lua_ridx_last"></span>
+              integer(kind=c_int),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>LUA_RIDX_LAST</strong></td>
+<td> =</td>
+                <td>3</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-lua_opadd"></span>
+              integer(kind=c_int),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>LUA_OPADD</strong></td>
+<td> =</td>
+                <td>0</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-lua_opsub"></span>
+              integer(kind=c_int),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>LUA_OPSUB</strong></td>
+<td> =</td>
+                <td>1</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-lua_opmul"></span>
+              integer(kind=c_int),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>LUA_OPMUL</strong></td>
+<td> =</td>
+                <td>2</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-lua_opmod"></span>
+              integer(kind=c_int),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>LUA_OPMOD</strong></td>
+<td> =</td>
+                <td>3</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-lua_oppow"></span>
+              integer(kind=c_int),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>LUA_OPPOW</strong></td>
+<td> =</td>
+                <td>4</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-lua_opdiv"></span>
+              integer(kind=c_int),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>LUA_OPDIV</strong></td>
+<td> =</td>
+                <td>5</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-lua_opidiv"></span>
+              integer(kind=c_int),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>LUA_OPIDIV</strong></td>
+<td> =</td>
+                <td>6</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-lua_opband"></span>
+              integer(kind=c_int),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>LUA_OPBAND</strong></td>
+<td> =</td>
+                <td>7</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-lua_opbor"></span>
+              integer(kind=c_int),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>LUA_OPBOR</strong></td>
+<td> =</td>
+                <td>8</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-lua_opbxor"></span>
+              integer(kind=c_int),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>LUA_OPBXOR</strong></td>
+<td> =</td>
+                <td>9</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-lua_opshl"></span>
+              integer(kind=c_int),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>LUA_OPSHL</strong></td>
+<td> =</td>
+                <td>10</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-lua_opshr"></span>
+              integer(kind=c_int),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>LUA_OPSHR</strong></td>
+<td> =</td>
+                <td>11</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-lua_opunm"></span>
+              integer(kind=c_int),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>LUA_OPUNM</strong></td>
+<td> =</td>
+                <td>12</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-lua_opbnot"></span>
+              integer(kind=c_int),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>LUA_OPBNOT</strong></td>
+<td> =</td>
+                <td>13</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-lua_opeq"></span>
+              integer(kind=c_int),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>LUA_OPEQ</strong></td>
+<td> =</td>
+                <td>0</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-lua_oplt"></span>
+              integer(kind=c_int),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>LUA_OPLT</strong></td>
+<td> =</td>
+                <td>1</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-lua_ople"></span>
+              integer(kind=c_int),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>LUA_OPLE</strong></td>
+<td> =</td>
+                <td>2</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-lua_gcstop"></span>
+              integer(kind=c_int),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>LUA_GCSTOP</strong></td>
+<td> =</td>
+                <td>0</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-lua_gcrestart"></span>
+              integer(kind=c_int),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>LUA_GCRESTART</strong></td>
+<td> =</td>
+                <td>1</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-lua_gccollect"></span>
+              integer(kind=c_int),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>LUA_GCCOLLECT</strong></td>
+<td> =</td>
+                <td>2</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-lua_gccount"></span>
+              integer(kind=c_int),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>LUA_GCCOUNT</strong></td>
+<td> =</td>
+                <td>3</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-lua_gccountb"></span>
+              integer(kind=c_int),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>LUA_GCCOUNTB</strong></td>
+<td> =</td>
+                <td>4</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-lua_gcstep"></span>
+              integer(kind=c_int),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>LUA_GCSTEP</strong></td>
+<td> =</td>
+                <td>5</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-lua_gcisrunning"></span>
+              integer(kind=c_int),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>LUA_GCISRUNNING</strong></td>
+<td> =</td>
+                <td>6</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-lua_gcgen"></span>
+              integer(kind=c_int),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>LUA_GCGEN</strong></td>
+<td> =</td>
+                <td>7</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-lua_gcinc"></span>
+              integer(kind=c_int),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>LUA_GCINC</strong></td>
+<td> =</td>
+                <td>8</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-lua_gcparam"></span>
+              integer(kind=c_int),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>LUA_GCPARAM</strong></td>
+<td> =</td>
+                <td>9</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-lua_gcpminormul"></span>
+              integer(kind=c_int),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>LUA_GCPMINORMUL</strong></td>
+<td> =</td>
+                <td>0</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-lua_gcpmajorminor"></span>
+              integer(kind=c_int),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>LUA_GCPMAJORMINOR</strong></td>
+<td> =</td>
+                <td>1</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-lua_gcpminormajor"></span>
+              integer(kind=c_int),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>LUA_GCPMINORMAJOR</strong></td>
+<td> =</td>
+                <td>2</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-lua_gcppause"></span>
+              integer(kind=c_int),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>LUA_GCPPAUSE</strong></td>
+<td> =</td>
+                <td>3</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-lua_gcpstepmul"></span>
+              integer(kind=c_int),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>LUA_GCPSTEPMUL</strong></td>
+<td> =</td>
+                <td>4</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-lua_gcpstepsize"></span>
+              integer(kind=c_int),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>LUA_GCPSTEPSIZE</strong></td>
+<td> =</td>
+                <td>5</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-lua_gcpn"></span>
+              integer(kind=c_int),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>LUA_GCPN</strong></td>
+<td> =</td>
+                <td>6</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-lua_n2sbuffsz"></span>
+              integer(kind=c_int),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>LUA_N2SBUFFSZ</strong></td>
+<td> =</td>
+                <td>64</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-lua_hookcall"></span>
+              integer(kind=c_int),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>LUA_HOOKCALL</strong></td>
+<td> =</td>
+                <td>0</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-lua_hookret"></span>
+              integer(kind=c_int),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>LUA_HOOKRET</strong></td>
+<td> =</td>
+                <td>1</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-lua_hookline"></span>
+              integer(kind=c_int),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>LUA_HOOKLINE</strong></td>
+<td> =</td>
+                <td>2</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-lua_hookcount"></span>
+              integer(kind=c_int),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>LUA_HOOKCOUNT</strong></td>
+<td> =</td>
+                <td>3</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-lua_hooktailcall"></span>
+              integer(kind=c_int),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>LUA_HOOKTAILCALL</strong></td>
+<td> =</td>
+                <td>4</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-lua_maskcall"></span>
+              integer(kind=c_int),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>LUA_MASKCALL</strong></td>
+<td> =</td>
+                <td>1</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-lua_maskret"></span>
+              integer(kind=c_int),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>LUA_MASKRET</strong></td>
+<td> =</td>
+                <td>2</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-lua_maskline"></span>
+              integer(kind=c_int),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>LUA_MASKLINE</strong></td>
+<td> =</td>
+                <td>4</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-lua_maskcount"></span>
+              integer(kind=c_int),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>LUA_MASKCOUNT</strong></td>
+<td> =</td>
+                <td>8</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
               <span class="anchor" id="variable-lua_registryindex"></span>
               integer(kind=c_int),
             </td>
@@ -1276,6 +2320,312 @@ parameter
             <td><strong>LUA_REGISTRYINDEX</strong></td>
 <td> =</td>
                 <td>-(ishft(huge(0_c_int), -1)+1000_c_int)</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-lua_idsize"></span>
+              integer(kind=c_int),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>LUA_IDSIZE</strong></td>
+<td> =</td>
+                <td>60</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-lual_buffersize"></span>
+              integer(kind=c_int),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>LUAL_BUFFERSIZE</strong></td>
+<td> =</td>
+                <td>16_c_int*int(storage_size(0_c_intptr_t)/8, c_int)*int(storage_size(0.0_lua_num)/8, c_int)</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-lua_errfile"></span>
+              integer(kind=c_int),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>LUA_ERRFILE</strong></td>
+<td> =</td>
+                <td>LUA_ERRERR+1_c_int</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-lua_noref"></span>
+              integer(kind=c_int),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>LUA_NOREF</strong></td>
+<td> =</td>
+                <td>-2</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-lua_refnil"></span>
+              integer(kind=c_int),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>LUA_REFNIL</strong></td>
+<td> =</td>
+                <td>-1</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-lua_gname"></span>
+              character(len=*),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>LUA_GNAME</strong></td>
+<td> =</td>
+                <td>&#34;_G&#34;</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-lua_loaded_table"></span>
+              character(len=*),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>LUA_LOADED_TABLE</strong></td>
+<td> =</td>
+                <td>&#34;_LOADED&#34;</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-lua_preload_table"></span>
+              character(len=*),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>LUA_PRELOAD_TABLE</strong></td>
+<td> =</td>
+                <td>&#34;_PRELOAD&#34;</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-lua_glibk"></span>
+              integer(kind=c_int),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>LUA_GLIBK</strong></td>
+<td> =</td>
+                <td>1</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-lua_loadlibk"></span>
+              integer(kind=c_int),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>LUA_LOADLIBK</strong></td>
+<td> =</td>
+                <td>2</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-lua_colibk"></span>
+              integer(kind=c_int),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>LUA_COLIBK</strong></td>
+<td> =</td>
+                <td>4</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-lua_dblibk"></span>
+              integer(kind=c_int),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>LUA_DBLIBK</strong></td>
+<td> =</td>
+                <td>8</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-lua_iolibk"></span>
+              integer(kind=c_int),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>LUA_IOLIBK</strong></td>
+<td> =</td>
+                <td>16</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-lua_mathlibk"></span>
+              integer(kind=c_int),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>LUA_MATHLIBK</strong></td>
+<td> =</td>
+                <td>32</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-lua_oslibk"></span>
+              integer(kind=c_int),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>LUA_OSLIBK</strong></td>
+<td> =</td>
+                <td>64</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-lua_strlibk"></span>
+              integer(kind=c_int),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>LUA_STRLIBK</strong></td>
+<td> =</td>
+                <td>128</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-lua_tablibk"></span>
+              integer(kind=c_int),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>LUA_TABLIBK</strong></td>
+<td> =</td>
+                <td>256</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-lua_utf8libk"></span>
+              integer(kind=c_int),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>LUA_UTF8LIBK</strong></td>
+<td> =</td>
+                <td>512</td>
             <td>
                 
             </td>
@@ -1306,13 +2656,13 @@ parameter
             <p>
               Aotus
  was developed by APES Team<br>              &copy; 2026 <a rel="license" href="https://opensource.org/licenses/MIT">MIT</a>
-<br /><small>9dd537df2390</small></p>
+<br /><small>0ac7788c9eba</small></p>
           </div>
           <div class="col">
             <p class="text-end">
               Documentation generated by
               <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
- on 2026-12-19T14:00:55.002018+0000             </p>
+ on 2026-12-19T15:35:12.518077+0000             </p>
           </div>
         </div>
         <br>
