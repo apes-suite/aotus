@@ -1,0 +1,16 @@
+external/lua-5.5.1/src/lgc.c
+  h_b9a7a903c53b46 1476-1477
+external/lua-5.5.1/src/lobject.c
+  h_b9a7a903c53b46 92
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ed273a259574808d4a42bcfa38f8fd55f032f128",
+  "prompts": {},
+  "humans": {
+    "h_b9a7a903c53b46": {
+      "author": "Harald Klimach <harald.klimach@dlr.de>"
+    }
+  }
+}
