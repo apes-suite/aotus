@@ -165,6 +165,7 @@ contains
 
     call lua_close(L%state)
     L%state = c_null_ptr
+    L%opened_libs = .false.
   end subroutine flu_close
 
 
