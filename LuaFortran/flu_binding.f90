@@ -1,4 +1,4 @@
-! Copyright (c) 2011-2013, 2015-2016, 2018 Harald Klimach <harald@klimachs.de>
+! Copyright (c) 2011-2013, 2015-2016, 2018, 2026 Harald Klimach <harald@klimachs.de>
 ! Copyright (c) 2012, 2014 Kannan Masilamani <kannan.masilamani@uni-siegen.de>
 ! Copyright (c) 2012-2013 James Spencer <j.spencer@imperial.ac.uk>
 ! Copyright (c) 2014 dgloger
@@ -390,7 +390,7 @@ contains
     c_errfunc = errfunc
 
     c_errcode = lua_pcallk(L%state, c_nargs, c_nresults, c_errfunc, &
-      &                    0_c_int, C_NULL_PTR)
+      &                    0_lua_kcontext, c_null_funptr)
     errcode = c_errcode
   end function flu_pcall
 
@@ -434,12 +434,12 @@ contains
     type(flu_State) :: L
     logical :: b
 
-    integer(kind=lua_int) :: n_c
+    integer(kind=c_int) :: n_c
 
     if (b) then
-      n_c = 1_lua_int
+      n_c = 1_c_int
     else
-      n_c = 0_lua_int
+      n_c = 0_c_int
     end if
     call lua_pushboolean(L%state, n_c)
   end subroutine flu_pushboolean
@@ -510,11 +510,11 @@ contains
     integer :: luatype
 
     integer(kind=c_int) :: c_index
-    integer(kind=c_int) :: c_n
+    integer(kind=lua_int) :: c_n
     integer(kind=c_int) :: res
 
     c_index = int(index, kind=c_int)
-    c_n = int(n, kind=c_int)
+    c_n = int(n, kind=lua_int)
     res = lua_rawgeti(L%state, c_index, c_n)
     luatype = int(res)
   end function flu_rawgeti
@@ -644,12 +644,12 @@ contains
     integer :: index
     integer(kind=long_k) :: intptr
 
-    integer(kind=c_intptr_t) :: ptr
+    type(c_ptr) :: ptr
     integer(kind=c_int) :: c_index
 
     c_index = index
     ptr = lua_topointer(L%state, c_index)
-    intptr = int(ptr, kind=long_k)
+    intptr = int(transfer(ptr, 0_c_intptr_t), kind=long_k)
   end function flu_topointer
 
 
