@@ -24,6 +24,8 @@ program lua_fif_test
   use, intrinsic :: iso_c_binding
   use lua_fif
   use lua_parameters
+  use utest_utils_module, only: check, check_lstring, check_summary, &
+    &                           ptr_eq, reset_checks
 
   implicit none
 
@@ -41,7 +43,6 @@ program lua_fif_test
   type(c_ptr) :: ptr
   type(c_ptr) :: ptr2
   type(c_ptr) :: ptr3
-  integer :: failures = 0
   integer :: tabidx
   integer :: count
   integer :: n
@@ -56,6 +57,8 @@ program lua_fif_test
   character(len=64) :: fmode
   character(kind=c_char), target :: cbuff(64)
   character(kind=c_char), target :: cname(64)
+
+  call reset_checks()
 
   ! -------------------------------------------------------------------------
   ! State creation and selected library opening
@@ -379,68 +382,10 @@ program lua_fif_test
 
   call lua_close(L)
 
-  if (failures == 0) then
-    write(*,*) 'PASSED'
-  else
-    write(*,*) 'FAILED: ', failures, ' check(s) failed'
-  end if
+  call check_summary()
 
 
 contains
-
-
-  subroutine check(condition, message)
-    logical, intent(in) :: condition
-    character(len=*), intent(in) :: message
-
-    if (.not. condition) then
-      failures = failures + 1
-      write(*,*) 'FAILED: ', trim(message)
-    end if
-  end subroutine check
-
-
-  function ptr_eq(a, b) result(equal)
-    type(c_ptr), intent(in) :: a, b
-    logical :: equal
-    integer(c_intptr_t) :: ia, ib
-
-    ia = transfer(a, 0_c_intptr_t)
-    ib = transfer(b, 0_c_intptr_t)
-    equal = (ia == ib)
-  end function ptr_eq
-
-
-  subroutine check_lstring(L, index, expected, message)
-    type(c_ptr), intent(in) :: L
-    integer(c_int), intent(in) :: index
-    character(len=*), intent(in) :: expected
-    character(len=*), intent(in) :: message
-
-    type(c_ptr) :: sptr
-    integer(c_size_t) :: slen
-    character, pointer :: chars(:)
-    integer :: i
-    integer :: nchars
-    logical :: same
-
-    sptr = lua_tolstring(L, index, slen)
-    same = c_associated(sptr)
-    nchars = int(slen)
-    if (same) then
-      same = (nchars == len(expected))
-    end if
-    if (same) then
-      call c_f_pointer(sptr, chars, [nchars])
-      do i = 1, nchars
-        if (chars(i) /= expected(i:i)) then
-          same = .false.
-          exit
-        end if
-      end do
-    end if
-    call check(same, message)
-  end subroutine check_lstring
 
 
   subroutine make_c_buffer(source, buffer, length)
