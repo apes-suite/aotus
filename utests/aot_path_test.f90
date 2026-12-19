@@ -29,14 +29,15 @@ program aot_path_test
     &                         aot_path_delNode,  &
     &                         aot_path_toString, &
     &                         aot_path_dump
+  use utest_utils_module, only: check, check_summary, reset_checks
 
   implicit none
 
   type(aot_path_type) :: path
   character(len=256) :: buffer
   character(len=10) :: shortBuffer
-  logical :: passed = .true.
 
+  call reset_checks()
   call aot_init_path(path)
 
   call aot_path_addNode( me = path, NodeType = 'table', key = 'level1' )
@@ -45,32 +46,20 @@ program aot_path_test
 
   ! Test whether the conversion works at all
   call aot_path_toString( path, buffer )
-  if (buffer /= 'level1.level2.level3') then
-    write(*,*) buffer
-    write(*,*) 'Converting path into string failed'
-    passed = .false.
-  end if
+  call check(buffer == 'level1.level2.level3', &
+    &        'converting path into string')
 
   call aot_path_delNode( path )
 
   call aot_path_toString( path, buffer )
-  if (buffer /= 'level1.level2') then
-    write(*,*) 'Converting path into string failed after deleting last node'
-    passed = .false.
-  end if
+  call check(buffer == 'level1.level2', &
+    &        'converting path into string after deleting last node')
 
-  ! Does it return an empty buffer when the buffer is to short?
+  ! Does it return an empty buffer when the buffer is too short?
   shortBuffer = 'test'
   call aot_path_toString( path, shortBuffer )
-  if (shortBuffer /= '') then
-    write(*,*) 'Buffer not empty when result is too long.'
-    passed = .false.
-  end if
+  call check(shortBuffer == '', 'buffer cleared when result is too long')
 
-  if (passed) then
-    write(*,*) 'PASSED'
-  else
-    write(*,*) 'FAILED'
-  end if
+  call check_summary()
 
 end program aot_path_test

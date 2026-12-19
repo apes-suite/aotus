@@ -28,6 +28,7 @@ program quadruple_test
   use aotus_module, only: open_config_file, close_config, aot_get_val
   use aot_top_module, only: aoterr_Fatal, aoterr_NonExistent, aoterr_WrongType
   use aot_table_module, only: aot_table_open, aot_table_close
+  use utest_utils_module, only: check, check_summary, reset_checks
 
   implicit none
 
@@ -39,90 +40,46 @@ program quadruple_test
   real(kind=quad_k) :: tab_quad
   integer :: thandle
   character(len=80) :: ErrString
-  logical :: passed
 
-  passed = .true.
-
+  call reset_checks()
   call create_script('quad_test_config.lua')
-  write(*,*)
-  write(*,*) 'Running aotus_test...'
-  write(*,*) ' * open_config_file (aotus_test_config.lua)'
   call open_config_file(L = conf, filename = 'quad_test_config.lua', &
     &                   ErrCode = iError, ErrString = ErrString)
+  call check(iError == 0, 'open_config_file succeeded')
   if (iError /= 0) then
-    write(*,*) ' : unexpected FATAL Error occured !!!'
-    write(*,*) ' : Could not open the config file quad_test_config.lua:'
     write(*,*) trim(ErrString)
-    STOP
+    call check_summary()
+    STOP 1
   end if
-  write(*,*) '  : success.'
 
-  ! Testing for global INTEGER
-  write(*,*) ' * reading a global quadruple'
+  ! Testing for global quadruple
   call aot_get_val(L = conf, key = 'real_test', &
     &              val = glob_quad, ErrCode = iError)
-
-  if (btest(iError, aoterr_Fatal)) then
-    write(*,*) '  : unexpected FATAL Error occured !!!'
-    if (btest(iError, aoterr_NonExistent)) &
-      &   write(*,*) '  : Variable not existent!'
-    if (btest(iError, aoterr_WrongType)) &
-      &   write(*,*) '  : Variable has wrong type!'
-    passed = .false.
-  else
-    if ((glob_quad > 0.5_quad_k*(1.0_quad_k-epsilon(glob_quad))) &
-      & .and. (glob_quad < 0.5_quad_k*(1.0_quad_k+epsilon(glob_quad)))) then
-      write(*,*) '  : success.'
-    else
-      write(*,*) '  : unexpected ERROR, value mismatch, got: ', glob_quad
-      write(*,*) '  :                             should be: ', 0.5
-      passed = .false.
-    end if
-  end if
+  call check(.not. btest(iError, aoterr_Fatal), &
+    &        'read global quadruple without fatal error')
+  call check(.not. btest(iError, aoterr_WrongType), &
+    &        'read global quadruple without type error')
+  call check(abs(glob_quad - 0.5_quad_k) <= epsilon(glob_quad), &
+    &        'read global quadruple value')
 
   ! Testing for global Table
-  write(*,*) ' * opening a global table'
   call aot_table_open(L = conf, thandle = thandle, key = 'tab')
-  if (thandle == 0) then
-    write(*,*) '  : unexpected FATAL Error occured !!!'
-    write(*,*) '  : could not open global table primes.'
-    passed = .false.
-  end if
+  call check(thandle > 0, 'open global table tab')
 
   call aot_get_val(L = conf, thandle = thandle, &
-    &              key = 'real_in_tab', &
-    &              val = tab_quad, ErrCode = iError)
-  if (btest(iError, aoterr_Fatal)) then
-    write(*,*) '  : unexpected FATAL Error occured !!!'
-    passed = .false.
-    if (btest(iError, aoterr_NonExistent)) &
-      &   write(*,*) '  : Variable not existent!'
-    if (btest(iError, aoterr_WrongType)) &
-      &   write(*,*) '  : Variable has wrong type!'
-  else
-    if ((tab_quad < 2.0_quad_k*(1._quad_k-epsilon(tab_quad))) &
-      & .or. (tab_quad > 2.0_quad_k*(1._quad_k+epsilon(tab_quad)))) then
-      write(*,*) '  : unexpected ERROR, value mismatch, got: ', tab_quad
-      write(*,*) '  :                             should be: ', 2.0
-      passed = .false.
-      iError = 42
-    end if
-  end if
-  if (iError == 0) write(*,*) '  : success.'
+    &              key = 'real_in_tab', val = tab_quad, ErrCode = iError)
+  call check(.not. btest(iError, aoterr_Fatal), &
+    &        'read table quadruple without fatal error')
+  call check(.not. btest(iError, aoterr_WrongType), &
+    &        'read table quadruple without type error')
+  call check(abs(tab_quad - 2.0_quad_k) <= epsilon(tab_quad), &
+    &        'read table quadruple value')
 
-  write(*,*) ' * Closing table'
   call aot_table_close(L = conf, thandle = thandle)
-  write(*,*) '  : success.'
 
-  write(*,*) ' * close_conf'
   call close_config(conf)
-  write(*,*) '  : success.'
-  write(*,*) '... Done with aotus_test.'
-  if (passed) then
-    write(*,*) 'PASSED'
-  else
-    write(*,*) 'FAILED'
-  end if
+
+  call check_summary()
 
 contains
 

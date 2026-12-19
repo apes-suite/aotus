@@ -34,6 +34,7 @@ program aot_vec_test
     &                       aot_fun_close
   use aot_references_module, only: aot_reference_for, aot_reference_to_top
   use aot_table_module, only: aot_table_open, aot_table_close
+  use utest_utils_module, only: check, check_summary, reset_checks
 
   implicit none
 
@@ -46,26 +47,19 @@ program aot_vec_test
   integer :: iError
   integer :: thandle
   character(len=80) :: ErrString
-  logical :: passed
 
-  passed = .true.
-
+  call reset_checks()
   call create_script('aot_vec_test_config.lua')
-  write(*,*)
-  write(*,*) 'Running aot_vec_test...'
-  write(*,*) ' * open_config_file (aot_vec_test_config.lua)'
   call open_config_file(L = conf, filename = 'aot_vec_test_config.lua', &
     &                   ErrCode = iError, ErrString = ErrString)
+  call check(iError == 0, 'open_config_file succeeded')
   if (iError /= 0) then
-    write(*,*) ' : unexpected FATAL Error occured !!!'
-    write(*,*) ' : Could not open the config file aot_vec_test_config.lua:'
     write(*,*) trim(ErrString)
-    STOP
+    call check_summary()
+    STOP 1
   end if
-  write(*,*) '  : success.'
 
-  ! Testing for references
-  write(*,*) ' * Reading a global list of numbers'
+  ! Reading a global list of numbers
   call aot_get_val( val       = fibo,   &
     &               ErrCode   = vError, &
     &               maxlength = 10,     &
@@ -73,45 +67,29 @@ program aot_vec_test
     &               key       = 'fibo', &
     &               default   = [1, 1]  )
 
-  if (size(fibo) /= 8) then
-    write(*,*) 'ERROR: got wrong number of elements. Should be 8,'
-    write(*,*) '       but is: ', size(fibo)
-    passed = .false.
-  end if
-
-  if (any(vError /= 0)) then
-    write(*,*) 'ERROR: Something went wrong while reading the global list of'
-    write(*,*) '       numbers!'
-    passed = .false.
-  end if
+  call check(size(fibo) == 8, 'fibo vector length is 8')
+  call check(all(vError == 0), 'fibo vector has no errors')
 
   deallocate(fibo)
   deallocate(vError)
 
-  write(*,*) ' * Reading a global scalar string into an allocatable array.'
+  ! Reading a global scalar string into an allocatable array.
   call aot_get_val( val       = names,  &
     &               ErrCode   = vError, &
     &               maxlength = 10,     &
     &               L         = conf,   &
     &               key       = 'aname' )
 
-  if (size(names) /= 1) then
-    write(*,*) 'ERROR: got wrong number of elements. Should be 1,'
-    write(*,*) '       but is: ', size(names)
-    passed = .false.
-  end if
-
-  if (any(vError /= 0)) then
-    write(*,*) 'ERROR: Something went wrong while reading the global scalar'
-    write(*,*) '       string!'
-    passed = .false.
-  end if
+  call check(size(names) == 1, 'aname vector length is 1')
+  call check(all(vError == 0), 'aname vector has no errors')
 
   deallocate(names)
   deallocate(vError)
 
-  write(*,*) ' * Looking for vectors inside other tables.'
+  ! Looking for vectors inside other tables.
   call aot_table_open(L = conf, key = 'stuff', thandle = thandle)
+  call check(thandle > 0, 'open table stuff')
+
   if (thandle > 0) then
     call aot_get_val( val       = names,      &
       &               ErrCode   = vError,     &
@@ -120,17 +98,8 @@ program aot_vec_test
       &               thandle   = thandle,    &
       &               key       = 'namelist'  )
 
-    if (size(names) /= 3) then
-      write(*,*) 'ERROR: got wrong number of elements. Should be 3,'
-      write(*,*) '       but is: ', size(names)
-      passed = .false.
-    end if
-
-    if (any(vError /= 0)) then
-      write(*,*) 'ERROR: Something went wrong while reading the list of strings'
-      write(*,*) '       inside the table "stuff"!'
-      passed = .false.
-    end if
+    call check(size(names) == 3, 'namelist vector length is 3')
+    call check(all(vError == 0), 'namelist vector has no errors')
 
     deallocate(names)
     deallocate(vError)
@@ -142,39 +111,19 @@ program aot_vec_test
       &               thandle   = thandle,    &
       &               key       = 'anumber'   )
 
-    if (size(res) /= 1) then
-      write(*,*) 'ERROR: got wrong number of elements. Should be 1,'
-      write(*,*) '       but is: ', size(names)
-      passed = .false.
-    end if
-
-    if (any(vError /= 0)) then
-      write(*,*) 'ERROR: Something went wrong while reading the scalar number'
-      write(*,*) '       inside the table "stuff"!'
-      passed = .false.
-    end if
-
-  else
-
-    write(*,*) 'FATAL Error occured: could not open table "stuff"!'
-    passed = .false.
-
+    call check(size(res) == 1, 'anumber vector length is 1')
+    call check(all(vError == 0), 'anumber vector has no errors')
   end if
 
   call aot_table_close(L = conf, thandle = thandle)
 
-  write(*,*) ' * close_conf'
   call close_config(conf)
-  write(*,*) '  : success.'
-  write(*,*) '... Done with aot_vec_test.'
-  if (passed) then
-    write(*,*) 'PASSED'
-  else
-    write(*,*) 'FAILED'
-  end if
 
   ! for the sake of the address sanitizer
-  deallocate(res, vError)
+  if (allocated(res)) deallocate(res)
+  if (allocated(vError)) deallocate(vError)
+
+  call check_summary()
 
 contains
 

@@ -24,10 +24,11 @@
 
 program aot_buffer_test
   use flu_binding, only: flu_State, cbuf_type, fluL_newstate, fluL_loadfile, &
-    &                    flu_dump
+    &                    flu_dump, flu_free_cbuf, flu_isopen
   use aotus_module, only: aot_get_val, aot_err_handler, &
     &                     open_config_buffer, close_config, &
     &                     aoterr_Fatal, aoterr_NonExistent, aoterr_WrongType
+  use utest_utils_module, only: check, check_summary, reset_checks
 
   implicit none
 
@@ -35,63 +36,46 @@ program aot_buffer_test
   integer :: buflen
   integer :: glob_int
   integer :: iError
-  logical :: passed
   type(cbuf_type) :: scriptBuffer
   type(flu_State) :: L
 
-  passed = .true.
+  call reset_checks()
   call create_script('aot_buffer_config.lua')
 
   L = fluL_newstate()
   err = fluL_loadfile(L, 'aot_buffer_config.lua')
-  call aot_err_handler(L, err, 'Cannot load configuration file:')
+  call aot_err_handler(L, err, 'Cannot load configuration file:', &
+    &                  ErrCode=iError)
+  call check(iError == 0, 'load configuration file')
 
-  ! Dump the loaded script into a buffer
-  write(*,*) 'Dumping a script into a buffer'
-  call flu_dump(L = L, buf = scriptbuffer, length = buflen, iError = err)
-  if (err /= 0) then
-    write(*,*) 'Could not dump the script into a buffer'
-    STOP
-  else
-    write(*,*) '  : success'
-  end if
+  if (iError == 0) then
+    ! Dump the loaded script into a buffer
+    call flu_dump(L = L, buf = scriptbuffer, length = buflen, iError = err)
+    call check(err == 0, 'dump script into a buffer')
 
-  ! Completely close the state to reopen it with the buffered code.
-  call close_config(L)
+    if (err == 0) then
+      ! Completely close the state to reopen it with the buffered code.
+      call close_config(L)
 
-  write(*,*) 'Reading the script back from a buffer'
-  call open_config_buffer(L, scriptbuffer%buffer)
+      call open_config_buffer(L, scriptbuffer%buffer, ErrCode=iError)
+      call check(iError == 0, 'open buffered configuration')
 
-  ! Testing for global INTEGER
-  write(*,*) ' * reading a global integer'
-  call aot_get_val(L = L, key = 'int_test', &
-    &              val = glob_int, ErrCode = iError)
-
-  if (btest(iError, aoterr_Fatal)) then
-    write(*,*) '  : unexpected FATAL Error occured !!!'
-    if (btest(iError, aoterr_NonExistent)) &
-      &   write(*,*) '  : Variable not existent!'
-    if (btest(iError, aoterr_WrongType)) &
-      &   write(*,*) '  : Variable has wrong type!'
-    passed = .false.
-  else
-    if (glob_int == 5) then
-      write(*,*) '  : success.'
-    else
-      write(*,*) '  : unexpected ERROR, value mismatch, got: ', glob_int
-      write(*,*) '  :                             should be: ', 5
-      passed = .false.
+      if (iError == 0) then
+        call aot_get_val(L = L, key = 'int_test', &
+          &              val = glob_int, ErrCode = iError)
+        call check(.not. btest(iError, aoterr_Fatal), &
+          &        'read integer without fatal error')
+        call check(.not. btest(iError, aoterr_WrongType), &
+          &        'read integer without type error')
+        call check(glob_int == 5, 'read integer value')
+      end if
+      call flu_free_cbuf(scriptBuffer)
     end if
   end if
-  ! -------------------------------- !
 
-  call close_config(L)
+  if (flu_isopen(L)) call close_config(L)
 
-  if (passed) then
-    write(*,*) 'PASSED'
-  else
-    write(*,*) 'FAILED'
-  end if
+  call check_summary()
 
 contains
 
