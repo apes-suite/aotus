@@ -1,4 +1,4 @@
-! Copyright (c) 2011-2012, 2016 Harald Klimach <harald@klimachs.de>
+! Copyright (c) 2011-2012, 2016, 2026 Harald Klimach <harald@klimachs.de>
 ! Copyright (c) 2012 Kannan Masilamani <k.masilamani@grs-sim.de>
 ! Copyright (c) 2013 James Spencer <j.spencer@imperial.ac.uk>
 !
@@ -43,10 +43,6 @@ module lua_parameters
   integer, parameter :: lua_int = c_long
   integer, parameter :: lua_num = c_double
 
-  ! Lua config constants (see luaconf.h)
-  ! Attention: might need to be adapted!
-  integer(kind=c_int), parameter :: LUAI_MAXSTACK = 1000000
-
   ! Lua constants (see lua.h)
   integer(kind=c_int), parameter :: LUA_TNONE          = -1
   integer(kind=c_int), parameter :: LUA_TNIL           =  0
@@ -59,6 +55,7 @@ module lua_parameters
   integer(kind=c_int), parameter :: LUA_TUSERDATA      =  7
   integer(kind=c_int), parameter :: LUA_TTHREAD        =  8
 
-  integer(kind=c_int), parameter :: LUA_REGISTRYINDEX  = -LUAI_MAXSTACK - 1000
+  integer(kind=c_int), parameter :: LUA_REGISTRYINDEX &
+    &  = -(ishft(huge(0_c_int), -1) + 1000_c_int)
 
 end module lua_parameters
