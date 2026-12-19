@@ -45,31 +45,40 @@ module lua_parameters
   integer, parameter :: lua_kcontext = c_intptr_t
 
   ! General Lua constants (see lua.h)
-  integer(kind=c_int), parameter :: LUA_TNONE           = -1
-  integer(kind=c_int), parameter :: LUA_TNIL            =  0
-  integer(kind=c_int), parameter :: LUA_TBOOLEAN        =  1
-  integer(kind=c_int), parameter :: LUA_TLIGHTUSERDATA  =  2
-  integer(kind=c_int), parameter :: LUA_TNUMBER         =  3
-  integer(kind=c_int), parameter :: LUA_TSTRING         =  4
-  integer(kind=c_int), parameter :: LUA_TTABLE          =  5
-  integer(kind=c_int), parameter :: LUA_TFUNCTION       =  6
-  integer(kind=c_int), parameter :: LUA_TUSERDATA       =  7
-  integer(kind=c_int), parameter :: LUA_TTHREAD         =  8
-  integer(kind=c_int), parameter :: LUA_NUMTYPES        =  9
-  integer(kind=c_int), parameter :: LUA_MINSTACK        = 20
+  integer(kind=c_int), parameter :: LUA_VERSION_MAJOR_N     = 5
+  integer(kind=c_int), parameter :: LUA_VERSION_MINOR_N     = 5
+  integer(kind=c_int), parameter :: LUA_VERSION_RELEASE_N   = 1
+  integer(kind=c_int), parameter :: LUA_VERSION_NUM         = 505
+  integer(kind=c_int), parameter :: LUA_VERSION_RELEASE_NUM = 50501
+  integer(kind=c_size_t), parameter :: LUAL_NUMSIZES            &
+    &  = 16_c_size_t * int(storage_size(0_lua_int)/8, c_size_t) &
+    &    + int(storage_size(0.0_lua_num)/8, c_size_t)
 
-  integer(kind=c_int), parameter :: LUA_MULTRET         = -1
+  integer(kind=c_int), parameter :: LUA_TNONE               = -1
+  integer(kind=c_int), parameter :: LUA_TNIL                =  0
+  integer(kind=c_int), parameter :: LUA_TBOOLEAN            =  1
+  integer(kind=c_int), parameter :: LUA_TLIGHTUSERDATA      =  2
+  integer(kind=c_int), parameter :: LUA_TNUMBER             =  3
+  integer(kind=c_int), parameter :: LUA_TSTRING             =  4
+  integer(kind=c_int), parameter :: LUA_TTABLE              =  5
+  integer(kind=c_int), parameter :: LUA_TFUNCTION           =  6
+  integer(kind=c_int), parameter :: LUA_TUSERDATA           =  7
+  integer(kind=c_int), parameter :: LUA_TTHREAD             =  8
+  integer(kind=c_int), parameter :: LUA_NUMTYPES            =  9
+  integer(kind=c_int), parameter :: LUA_MINSTACK            = 20
 
-  integer(kind=c_int), parameter :: LUA_OK              = 0
-  integer(kind=c_int), parameter :: LUA_YIELD           = 1
-  integer(kind=c_int), parameter :: LUA_ERRRUN          = 2
-  integer(kind=c_int), parameter :: LUA_ERRSYNTAX       = 3
-  integer(kind=c_int), parameter :: LUA_ERRMEM          = 4
-  integer(kind=c_int), parameter :: LUA_ERRERR          = 5
+  integer(kind=c_int), parameter :: LUA_MULTRET             = -1
 
-  integer(kind=c_int), parameter :: LUA_RIDX_GLOBALS    = 2
-  integer(kind=c_int), parameter :: LUA_RIDX_MAINTHREAD = 3
-  integer(kind=c_int), parameter :: LUA_RIDX_LAST       = 3
+  integer(kind=c_int), parameter :: LUA_OK                  = 0
+  integer(kind=c_int), parameter :: LUA_YIELD               = 1
+  integer(kind=c_int), parameter :: LUA_ERRRUN              = 2
+  integer(kind=c_int), parameter :: LUA_ERRSYNTAX           = 3
+  integer(kind=c_int), parameter :: LUA_ERRMEM              = 4
+  integer(kind=c_int), parameter :: LUA_ERRERR              = 5
+
+  integer(kind=c_int), parameter :: LUA_RIDX_GLOBALS        = 2
+  integer(kind=c_int), parameter :: LUA_RIDX_MAINTHREAD     = 3
+  integer(kind=c_int), parameter :: LUA_RIDX_LAST           = 3
 
   ! Arithmetic and comparison operations (see lua.h)
   integer(kind=c_int), parameter :: LUA_OPADD  =  0

@@ -30,7 +30,7 @@ module utest_utils_module
 
   private
 
-  public :: check, check_lstring, check_summary, reset_checks
+  public :: check, check_cstring, check_lstring, check_summary, reset_checks
   public :: ptr_eq, ptr_to_int
 
   integer :: failures = 0
@@ -71,6 +71,36 @@ contains
       write(*,*) 'FAILED: ', failures, ' check(s) failed'
     end if
   end subroutine check_summary
+
+
+  !> Check a NUL-terminated C string pointed to by a C pointer.
+  subroutine check_cstring(ptr, expected, message)
+    type(c_ptr), intent(in) :: ptr
+    character(len=*), intent(in) :: expected
+    character(len=*), intent(in) :: message
+
+    character, pointer :: chars(:)
+    integer :: i
+    integer :: nchars
+    logical :: same
+
+    same = c_associated(ptr)
+    nchars = len(expected)
+    if (same) then
+      call c_f_pointer(ptr, chars, [nchars + 1])
+      same = (chars(nchars + 1) == c_null_char)
+      if (same) then
+        do i = 1, nchars
+          if (chars(i) /= expected(i:i)) then
+            same = .false.
+            exit
+          end if
+        end do
+      end if
+      nullify(chars)
+    end if
+    call check(same, message)
+  end subroutine check_cstring
 
 
   !> Compare two C pointers by their address values.
