@@ -5,8 +5,9 @@ src_dir: source
 src_dir: LuaFortran
 page_dir: doc_pages
 output_dir: docu
-project_website: https://apes-suite.org/pages/aotus
+project_website: https://apes-suite.org/aotus/
 project_github: https://github.com/apes-suite/aotus
+exclude: **/examples/test.f90
 graph: true
 display: public
 display: protected

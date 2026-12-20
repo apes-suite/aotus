@@ -5,7 +5,7 @@ author = "APES Team"
 maintainer = "APES Team"
 copyright = "Copyright (c) APES Team"
 description = "Fortran bindings for the Lua C-API bundled with Aotus."
-homepage = "https://apes-suite.org/pages/aotus"
+homepage = "https://apes-suite.org/aotus/"
 
 [library]
 source-dir = "."

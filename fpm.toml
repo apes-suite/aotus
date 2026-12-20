@@ -5,7 +5,7 @@ author = "APES Team"
 maintainer = "APES Team"
 copyright = "Copyright (c) APES Team"
 description = "A Fortran wrapper around the C-API of Lua, for usage as configuration."
-homepage = "https://apes-suite.org/pages/aotus"
+homepage = "https://apes-suite.org/aotus/"
 keywords = ["lua", "configuration", "scripting"]
 
 [library]
