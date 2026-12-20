@@ -19,7 +19,7 @@ The output mechanism relies on a file-handle described by the **aot_out_type**.
 It is initialized with:
 
     :::fortran
-    call aot_out_open(put_conf, filename, outUnit, indentation)
+    call aot_out_open(put_conf, filename, outUnit, indentation, outstat)
 
 Where:
 
@@ -28,23 +28,34 @@ Where:
  * _optional_ **outUnit**: Pre-Connected file unit to write to
  * _optional_ **indentation**: Number of spaces to use for indentation
    (defaults to 4).
+ * _optional_ **outstat**: IO status returned by the open operation. It is 0
+   on success. A nonzero value is returned if no output target was supplied or
+   the file could not be opened or the given unit is not connected.
 
 You either have to state the **filename** or the **outUnit**, if both are given,
 the filename will be used and outUnit ignored.
 When you specify a filename to open, the according file will be replaced, if it
-exists and opened for writing.
+exists and opened for reading and writing. A pre-connected **outUnit** must
+already be opened when passed to `aot_out_open`; the caller remains responsible
+for closing it.
 
 After putting all values into the script, the output has to be finished with
 
     :::fortran
     call aot_out_close(put_conf)
 
-This will close the given handle and, if the file was opened it is closed as
-well.
+This will close the file if it was opened by `aot_out_open`. A pre-connected
+external unit is left open.
 
 The concept of writing into the Lua script is very similar to the reading.
 Values are written by calling [[aot_out_val]], which is a generic interface for
 the various intrinsic types in Fortran, except complex numbers.
+Supported scalar types are default and long integers, single- and
+double-precision reals, logicals, and strings. Quadruple and extended-double
+overloads are additionally available when those precisions are compiled in.
+Strings are written as single-quoted Lua literals; single quotes, backslashes,
+newlines, carriage returns, and tabs are escaped automatically.
+
 The interface for scalar values looks like this:
 
     :::fortran
@@ -67,7 +78,8 @@ different:
 Where all parameters have the same meaning as in the scalar interface, and the
 additional optional parameter **max_per_line** indicates how many entries of
 the array should be put on a common line. If none is provided some default
-depending on the data type will be used.
+depending on the data type will be used. A non-positive value is ignored and
+also falls back to the data-type default.
 The opening bracket of the table will always be on the same line as the first
 entry, and the closing bracket on the same line as the last entry.
 
@@ -103,6 +115,32 @@ Where:
  * _optional_ **advance_previous**: A flag to indicate the closing bracket
    should be put on a new line (default = .true.)
 
+
+Converting Output to a Chunk
+----------------------------
+
+The contents written to the output unit can be converted into a Fortran string
+with:
+
+    :::fortran
+    call aot_out_toChunk(out_conf, chunk, ErrCode, ErrString)
+
+Where:
+
+ * **out_conf**: is the handle of an open output file
+ * **chunk**: receives the script text, with newline characters between records
+ * _optional_ **ErrCode**: returns 0 on success, 1 if the output unit is not
+   opened, 2 if `chunk` is too short, or a positive IO status for read/rewind
+   errors
+ * _optional_ **ErrString**: human-readable error description
+
+If neither `ErrCode` nor `ErrString` is provided, the routine prints an error
+message and stops on failure. The output unit must be open and readable.
+Files opened through `aot_out_open` use `action='readwrite'` for this purpose.
+A pre-connected `outUnit` must also have been opened for reading and writing;
+the routine rewinds the unit and reads it from the beginning, so it should be
+called before `aot_out_close`.
+
 Example
 -------
 
@@ -136,9 +174,12 @@ Here is a short example how this could be used in Fortran:
 And here is the resulting Lua script:
 
     :::lua
-    screen = {
+     screen = {
         width = 123,
         height = 456,
-        origin = { 100.00000000, 0.00000000 } 
+        origin = {  100.0000000E+00,    0.0000000E+00 } 
     }
-    testarray = { 0, 1, 2, 3 }
+     testarray = { 0, 1, 2, 3 }
+
+Exact spacing and real-number formatting depend on the Fortran compiler and
+its formatted IO implementation.
