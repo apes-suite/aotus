@@ -38,6 +38,12 @@ program quadruple_test
   integer :: iError
   real(kind=quad_k) :: glob_quad
   real(kind=quad_k) :: tab_quad
+  real(kind=quad_k), allocatable :: qvec(:)
+  real(kind=quad_k) :: qfixed(3)
+  real(kind=quad_k) :: qshort(4)
+  integer :: qfixed_err(3)
+  integer :: qshort_err(4)
+  integer, allocatable :: qerr(:)
   integer :: thandle
   character(len=80) :: ErrString
 
@@ -77,6 +83,69 @@ program quadruple_test
 
   call aot_table_close(L = conf, thandle = thandle)
 
+  ! Quadruple vector edge cases.
+  call aot_get_val(val = qvec, ErrCode = qerr, maxlength = 3, L = conf, &
+    &              key = 'vec', default = [10.0_quad_k, 20.0_quad_k, &
+    &                                     30.0_quad_k, 40.0_quad_k])
+  call check(allocated(qvec) .and. size(qvec) == 3, &
+    &        'quad vector capped to maxlength')
+  call check(allocated(qerr) .and. size(qerr) == 3, &
+    &        'quad vector error array matches maxlength')
+  call check(all(qvec == [1.0_quad_k, 2.0_quad_k, 3.0_quad_k]), &
+    &        'quad vector reads first maxlength entries')
+  call check(all(qerr == 0), 'quad vector has no errors')
+  deallocate(qvec, qerr)
+
+  call aot_get_val(val = qvec, ErrCode = qerr, maxlength = 0, L = conf, &
+    &              key = 'vec', default = [1.0_quad_k])
+  call check(allocated(qvec) .and. size(qvec) == 0, &
+    &        'quad zero maxlength returns empty vector')
+  call check(allocated(qerr) .and. size(qerr) == 0, &
+    &        'quad zero maxlength returns empty errors')
+  deallocate(qvec, qerr)
+
+  call aot_get_val(val = qvec, ErrCode = qerr, maxlength = 2, L = conf, &
+    &              key = 'missing_vec', &
+    &              default = [10.0_quad_k, 20.0_quad_k, 30.0_quad_k])
+  call check(allocated(qvec) .and. size(qvec) == 2, &
+    &        'quad missing vector default respects maxlength')
+  call check(allocated(qerr) .and. size(qerr) == 2, &
+    &        'quad missing vector error array matches length')
+  call check(all(qvec == [10.0_quad_k, 20.0_quad_k]), &
+    &        'quad missing vector uses capped default')
+  call check(all(btest(qerr, aoterr_NonExistent)), &
+    &        'quad missing vector reports NonExistent')
+  deallocate(qvec, qerr)
+
+  call aot_get_val(val = qfixed, ErrCode = qfixed_err, L = conf, &
+    &              key = 'vec', default = [10.0_quad_k, 20.0_quad_k, &
+    &                                     30.0_quad_k, 40.0_quad_k, &
+    &                                     50.0_quad_k])
+  call check(all(qfixed == [1.0_quad_k, 2.0_quad_k, 3.0_quad_k]), &
+    &        'quad fixed vector clips long default')
+  call check(all(qfixed_err == 0), 'quad fixed vector reads entries')
+
+  call aot_get_val(val = qfixed, ErrCode = qfixed_err, L = conf, &
+    &              key = 'missing_vec', &
+    &              default = [10.0_quad_k, 20.0_quad_k, 30.0_quad_k, &
+    &                         40.0_quad_k, 50.0_quad_k])
+  call check(all(qfixed == [10.0_quad_k, 20.0_quad_k, 30.0_quad_k]), &
+    &        'quad fixed vector clips long default on missing entry')
+  call check(all(btest(qfixed_err, aoterr_NonExistent)), &
+    &        'quad fixed vector missing entry reports NonExistent')
+
+  call aot_get_val(val = qshort, ErrCode = qshort_err, L = conf, &
+    &              key = 'shortvec', &
+    &              default = [10.0_quad_k, 20.0_quad_k, 30.0_quad_k])
+  call check(qshort(1) == 1.0_quad_k .and. qshort(2) == 2.0_quad_k .and. &
+    &        qshort(3) == 30.0_quad_k, &
+    &        'quad fixed vector fills remainder from default')
+  call check(btest(qshort_err(3), aoterr_NonExistent) .and. &
+    &        .not. btest(qshort_err(3), aoterr_Fatal), &
+    &        'quad fixed default error not overwritten as Fatal')
+  call check(btest(qshort_err(4), aoterr_Fatal), &
+    &        'quad remaining fixed entry marked Fatal')
+
   call close_config(conf)
 
   call check_summary()
@@ -92,6 +161,8 @@ contains
     write(22,*) 'long_test = 5000000000'
     write(22,*) 'real_test = 0.5'
     write(22,*) 'tab = {real_in_tab = 2.0}'
+    write(22,*) 'vec = {1.0, 2.0, 3.0, 4.0, 5.0}'
+    write(22,*) 'shortvec = {1.0, 2.0}'
     write(22,*) 'log_test = true'
     write(22,*) "string_test = 'last words'"
     close(22)
