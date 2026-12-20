@@ -43,6 +43,7 @@ module aot_table_ops_module
   public :: aot_push
   public :: aot_type_of
 
+  !> Generic alias for [[aot_table_push]].
   interface aot_push
     module procedure aot_table_push
   end interface aot_push
@@ -162,6 +163,7 @@ contains
     !> Position of the entry to push to the stack.
     integer, intent(in), optional :: pos
 
+    !> Optional Lua type of the pushed value.
     integer, intent(out), optional :: toptype
 
     integer :: loctype
@@ -314,7 +316,7 @@ contains
   function aot_table_length(L, thandle) result(length)
     type(flu_state) :: L !! Handle for the Lua script.
 
-    !> Handle of the table to count the enries in.
+    !> Handle of the table to count the entries in.
     integer, intent(in) :: thandle
 
     !> Returns the number of entries in the table.

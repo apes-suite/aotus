@@ -147,9 +147,16 @@ contains
   !! previous entry, you have to set advance_previous=.false.
   subroutine aot_out_val_int(put_conf, val, vname, advance_previous)
     !------------------------------------------------------------------------
+    !> Output handle to write to.
     type(aot_out_type), intent(inout)  :: put_conf
+
+    !> Optional variable name to assign the value to.
     character(len=*), optional, intent(in) :: vname
+
+    !> If false, keep the entry on the same line as the previous one.
     logical, optional, intent(in) :: advance_previous
+
+    !> Value to write.
     integer(kind=int_k), intent(in) :: val
     !------------------------------------------------------------------------
     character(len=3) :: adv_string
@@ -184,9 +191,16 @@ contains
   !! previous entry, you have to set advance_previous=.false.
   subroutine aot_out_val_long(put_conf, val, vname, advance_previous)
     !------------------------------------------------------------------------
+    !> Output handle to write to.
     type(aot_out_type), intent(inout)  :: put_conf
+
+    !> Optional variable name to assign the value to.
     character(len=*), optional, intent(in) :: vname
+
+    !> If false, keep the entry on the same line as the previous one.
     logical, optional, intent(in) :: advance_previous
+
+    !> Value to write.
     integer(kind=long_k), intent(in) :: val
     !------------------------------------------------------------------------
     character(len=3) :: adv_string
@@ -221,9 +235,16 @@ contains
   !! previous entry, you have to set advance_previous=.false.
   subroutine aot_out_val_real(put_conf, val, vname, advance_previous)
     !------------------------------------------------------------------------
+    !> Output handle to write to.
     type(aot_out_type), intent(inout)  :: put_conf
+
+    !> Optional variable name to assign the value to.
     character(len=*), optional, intent(in) :: vname
+
+    !> If false, keep the entry on the same line as the previous one.
     logical, optional, intent(in) :: advance_previous
+
+    !> Value to write.
     real(kind=single_k), intent(in) :: val
     !------------------------------------------------------------------------
     character(len=3) :: adv_string
@@ -258,9 +279,16 @@ contains
   !! previous entry, you have to set advance_previous=.false.
   subroutine aot_out_val_double(put_conf, val, vname, advance_previous)
     !------------------------------------------------------------------------
+    !> Output handle to write to.
     type(aot_out_type), intent(inout)  :: put_conf
+
+    !> Optional variable name to assign the value to.
     character(len=*), optional, intent(in) :: vname
+
+    !> If false, keep the entry on the same line as the previous one.
     logical, optional, intent(in) :: advance_previous
+
+    !> Value to write.
     real(kind=double_k), intent(in) :: val
     !------------------------------------------------------------------------
     character(len=3) :: adv_string
@@ -295,9 +323,16 @@ contains
   !! previous entry, you have to set advance_previous=.false.
   subroutine aot_out_val_logical(put_conf, val, vname, advance_previous)
     !------------------------------------------------------------------------
+    !> Output handle to write to.
     type(aot_out_type), intent(inout)  :: put_conf
+
+    !> Optional variable name to assign the value to.
     character(len=*), optional, intent(in) :: vname
+
+    !> Value to write.
     logical, intent(in) :: val
+
+    !> If false, keep the entry on the same line as the previous one.
     logical, optional, intent(in) :: advance_previous
     !------------------------------------------------------------------------
     character(len=3) :: adv_string
@@ -336,12 +371,21 @@ contains
   !!
   !! The value is passed in with val, optionally you can assign a name to it
   !! with the vname argument. If it should be put on the same line as the
-  !! previous entry, you have to set advance_previous=.false.
+  !! previous entry, you have to set advance_previous=.false. Single quotes,
+  !! backslashes, newlines, carriage returns, and tabs are escaped for the Lua
+  !! string literal.
   subroutine aot_out_val_string(put_conf, val, vname, advance_previous)
     !------------------------------------------------------------------------
+    !> Output handle to write to.
     type(aot_out_type), intent(inout)  :: put_conf
+
+    !> Optional variable name to assign the value to.
     character(len=*), optional, intent(in) :: vname
+
+    !> Value to write.
     character(len=*), intent(in) :: val
+
+    !> If false, keep the entry on the same line as the previous one.
     logical, optional, intent(in) :: advance_previous
     !------------------------------------------------------------------------
     character(len=3) :: adv_string

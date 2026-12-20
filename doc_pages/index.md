@@ -33,12 +33,21 @@ Aotus provides several layers, encapsulating the bare Lua C-API:
    functions in Fortran
  * [[aotus_module]]: provides the high end level to easily retrieve data from a
    Lua script
+ * [[aot_vector_module]]: allows the direct reading of values into arrays of
+   rank 1
+ * [[aot_out_module]]: allows [output](Output.html) of Fortran values into
+   nested Lua tables
+ * [[aot_err_module]]: provides the `aoterr_*` constants and the Lua error
+   handler
+ * [[aot_references_module]]: stores and restores references to Lua objects
 
-On top of those there is an additional [[aot_vector_module]] that allows the
-direct reading of values into arrays of rank 1.
-
-Finally, there is an additional module which allows [output](Output.html) of
-Fortran values into nested Lua tables.
+Optional convenience modules for quadruple and extended-double precision are
+provided when the compiler supports those kinds:
+[[aot_quadruple_top_module]], [[aot_quadruple_table_module]],
+[[aot_quadruple_vector_module]], [[aot_quadruple_fun_module]],
+[[aot_quadruple_out_module]], and their `aot_extdouble_*` counterparts.
+Lua itself only stores numbers in double precision, so these interfaces convert
+values when reading from and writing to Lua.
 
 The library can be compiled by various modern Fortran compilers as outlined in
 [Compiler Support](CompilerSupport.html).
@@ -76,11 +85,34 @@ It is also possible to load already processed scripts in byte code by using the
 [[open_config_buffer]] routine, which expects an array of characters with the
 script in byte code.
 
+The optional `buffer` argument of [[open_config_file]] returns the compiled
+script as a `cbuf_type` before it is executed. To read a file into a compiled
+buffer without executing it, use [[aot_file_to_buffer]]:
+
+    :::fortran
+    call aot_file_to_buffer(filename, buffer, errCode, errString)
+
+Such a buffer can be executed later with [[open_config_buffer]], or registered
+under a module name in Lua's `package.loaded` table with [[aot_require_buffer]]:
+
+    :::fortran
+    call aot_require_buffer(L, buffer, modname)
+
 In the end, after getting all configuration values, close it again with
 [[close_config]]:
 
     :::fortran
     call close_config(L)
+
+### Error handling
+
+Routines that load or execute Lua code and [[aot_fun_do]] report failures
+through the optional `ErrCode` and `ErrString` arguments. If both are omitted,
+the error is printed and program execution stops. If at least one of them is
+provided, [[aot_err_handler]] removes the error object from the Lua stack and
+returns its description; non-string error objects produce a fallback message.
+The `ErrCode` value is zero on success and nonzero on failure (for example, an
+invalid function handle in [[aot_fun_do]] returns -1).
 
 Retrieving Variables from the Script
 ------------------------------------
@@ -187,6 +219,43 @@ calling
     :::fortran
     call aot_table_close(L, thandle)
 
+Values can also be written into a table with [[aot_table_set_val]], or by
+moving the value currently on top of the Lua stack into the table with
+[[aot_table_set_top]]:
+
+    :::fortran
+    call aot_table_set_val(val=val, L=L, thandle=thandle, key=key, pos=pos)
+    call aot_table_set_top(L, thandle, key=key, pos=pos)
+
+For both routines `key` takes precedence over `pos`, and at least one of them
+should be provided. When `key` or `pos` is given and `thandle` is a valid table
+below the top of the stack, `aot_table_set_top` consumes the top stack value;
+otherwise it does nothing.
+
+A uniform one-dimensional Fortran array can be turned into a new Lua table with
+[[aot_table_from_1Darray]]:
+
+    :::fortran
+    call aot_table_from_1Darray(L, thandle, val)
+
+The returned `thandle` refers to the newly created table.
+
+The remaining table helpers allow checking and traversing tables:
+
+* [[aot_exists]] returns true if the entry addressed by `thandle`, `key`, or
+  `pos` exists and is not nil.
+* [[aot_table_top]] returns a handle when the top stack entry is a table, and
+  0 otherwise (popping a non-table top entry).
+* [[aot_table_first]] pushes the first key-value pair of a table onto the stack
+  and returns true if the table is non-empty; further entries can be visited
+  with `flu_next`.
+* [[aot_table_length]] returns the number of entries in a table.
+* [[aot_table_push]] pushes the entry addressed by `thandle`, `key`, or `pos`
+  onto the stack. If `thandle` is absent, `key` refers to a global variable;
+  passing only `pos` is invalid and pushes nil. It is also available under the
+  alias [[aot_push]]; the optional `toptype` argument returns the Lua type of
+  the pushed value.
+
 ### Type dependent actions
 
 Sometimes there might be different types possible for a given setting, and
@@ -198,7 +267,7 @@ put the requested variable onto the top of the stack and return the
 Lua data type of it:
 
     :::fortran
-    luatype = aot_type_of(L, thandle, key, pos)
+    luatype = aot_type_of(L=L, thandle=thandle, key=key, pos=pos)
 
 With:
 
@@ -227,6 +296,26 @@ Where:
 * **fun**: is the handle to the opened function
 * **key**: is the name of the function you want to access
 
+A function already on top of the stack can be opened with [[aot_fun_top]]:
+
+    :::fortran
+    fun = aot_fun_top(L)
+
+If the top stack entry is not a function, the returned handle is 0.
+The string returned by [[aot_fun_id]] identifies an opened function within a
+Lua script.
+
+A function can also be reopened from a stored Lua reference. Create a
+reference with [[aot_reference_for]] (from a table entry or the top of the
+stack) and pass it to [[aot_fun_open]]:
+
+    :::fortran
+    ref = aot_reference_for(L=L, thandle=thandle, key=key, pos=pos)
+    call aot_fun_open(L=L, fun=fun, ref=ref)
+
+The underlying reference can be put back on the top of the stack with
+[[aot_reference_to_top]]. See [[aot_references_module]].
+
 To access a function, which is within a table, use:
 
     :::fortran
@@ -249,16 +338,31 @@ Where:
 * **fun**: handle to the function to put the arguments in
 * **arg**: argument to provide to the function
 
+Overloads of [[aot_fun_put]] accept single- and double-precision real scalars
+and one-dimensional arrays, as well as quadruple and extended-double values
+when those precisions are available. To pass the value currently on top of the
+Lua stack as the next argument, use [[aot_fun_put_top]]:
+
+    :::fortran
+    call aot_fun_put_top(L, fun)
+
 When all arguments are written, the function needs to be executed with:
 
     :::fortran
-    call aot_fun_do(L, fun, nresults)
+    call aot_fun_do(L=L, fun=fun, nresults=nresults, &
+      &             ErrCode=ErrCode, ErrString=ErrString)
 
 Where:
 
 * **L**: Lua context
 * **fun**: opened function to execute
 * **nresults**: number of results you want to retrieve from that function
+* _optional_ **ErrCode**: error code from Lua if execution failed, or -1 for an
+  invalid function handle
+* _optional_ **ErrString**: description of the error if execution failed
+
+If both error arguments are omitted, an execution error is printed and stops
+program execution.
 
 After the function is executed, the results can be read, using:
 

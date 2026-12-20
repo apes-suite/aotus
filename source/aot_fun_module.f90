@@ -76,8 +76,10 @@ module aot_fun_module
   !> Put an argument into the lua function.
   !!
   !! Arguments have to be in order, first put the first argument then the second
-  !! and so on.
-  !! Currently only real number arguments are supported.
+  !! and so on. Supported overloads accept the value on top of the stack,
+  !! single- and double-precision real scalars and one-dimensional arrays, and
+  !! (when available) quadruple and extended-double precision scalars and
+  !! arrays.
   interface aot_fun_put
     module procedure aot_fun_put_top
     module procedure aot_fun_put_double

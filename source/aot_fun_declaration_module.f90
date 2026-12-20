@@ -30,10 +30,14 @@ module aot_fun_declaration_module
 
   private
 
+  !> Handle to an opened Lua function.
+  !!
+  !! The fields keep track of the function on the Lua stack and identify it
+  !! across repeated evaluations.
   type aot_fun_type
-    integer :: handle = 0
-    integer :: arg_count = 0
-    integer(kind=long_k) :: id = 0
+    integer :: handle = 0             !< Stack index of the function handle.
+    integer :: arg_count = 0          !< Number of arguments currently pushed.
+    integer(kind=long_k) :: id = 0    !< Unique pointer-based function id.
   end type
 
   public :: aot_fun_type

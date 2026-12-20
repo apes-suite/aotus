@@ -31,8 +31,10 @@
 !> This module provides some convenience functions to access complete vectors
 !! from a lua table at once.
 !!
-!! It provides two generic interfaces, one for vectors inside tables, and one
-!! for vectors defined as global variables (get_config_val).
+!! It provides generic interfaces for vectors inside tables
+!! ([[aot_table_get_val]]), vectors defined as global variables
+!! ([[aot_get_val]]), and vectors on top of the Lua stack
+!! ([[aot_top_get_val]]).
 !! Vectors might be accessed with a variable length, to be defined by the
 !! Lua table and allocated in the get_ routines or with a fixed length.
 !! For the variable length vectors, a maximal length has to be provided
@@ -74,6 +76,7 @@ module aot_vector_module
     module procedure get_table_string_vvect
   end interface
 
+  !> Get an allocatable vector of unknown length from a table.
   interface aot_table_get_val
     module procedure get_table_real_vvect
     module procedure get_table_double_vvect
@@ -83,6 +86,7 @@ module aot_vector_module
     module procedure get_table_string_vvect
   end interface
 
+  !> Get an allocatable vector of unknown length from the top of the Lua stack.
   interface aot_top_get_val
     module procedure get_top_real_vvect
     module procedure get_top_double_vvect
@@ -108,6 +112,7 @@ module aot_vector_module
     module procedure get_table_string_v
   end interface
 
+  !> Get a fixed-size vector of known length from a table.
   interface aot_table_get_val
     module procedure get_table_real_v
     module procedure get_table_double_v
@@ -117,6 +122,7 @@ module aot_vector_module
     module procedure get_table_string_v
   end interface
 
+  !> Get a fixed-size vector of known length from the top of the Lua stack.
   interface aot_top_get_val
     module procedure get_top_real_v
     module procedure get_top_double_v
@@ -765,6 +771,11 @@ contains
 
 
 
+  !> Read a vector of unknown length from the top of the Lua stack.
+  !!
+  !! The top stack entry is interpreted as a Lua table (or scalar number) and
+  !! consumed from the stack. The returned vector is allocated up to maxlength
+  !! entries. Missing entries are filled from default when provided.
   subroutine get_top_real_vvect(val, ErrCode, maxlength, L, default)
     type(flu_State) :: L !! Handle to the lua script
 
@@ -882,6 +893,11 @@ contains
 
 
 
+  !> Read a vector of unknown length from the top of the Lua stack.
+  !!
+  !! The top stack entry is interpreted as a Lua table (or scalar number) and
+  !! consumed from the stack. The returned vector is allocated up to maxlength
+  !! entries. Missing entries are filled from default when provided.
   subroutine get_top_double_vvect(val, ErrCode, maxlength, L, default)
     type(flu_State) :: L !! Handle to the lua script
 
@@ -998,6 +1014,11 @@ contains
   end subroutine get_top_double_vvect
 
 
+  !> Read a vector of unknown length from the top of the Lua stack.
+  !!
+  !! The top stack entry is interpreted as a Lua table (or scalar number) and
+  !! consumed from the stack. The returned vector is allocated up to maxlength
+  !! entries. Missing entries are filled from default when provided.
   subroutine get_top_integer_vvect(val, ErrCode, maxlength, L, default)
     type(flu_State) :: L !! Handle to the lua script
 
@@ -1114,6 +1135,11 @@ contains
   end subroutine get_top_integer_vvect
 
 
+  !> Read a vector of unknown length from the top of the Lua stack.
+  !!
+  !! The top stack entry is interpreted as a Lua table (or scalar number) and
+  !! consumed from the stack. The returned vector is allocated up to maxlength
+  !! entries. Missing entries are filled from default when provided.
   subroutine get_top_long_vvect(val, ErrCode, maxlength, L, default)
     type(flu_State) :: L !! Handle to the lua script
 
@@ -1230,6 +1256,11 @@ contains
   end subroutine get_top_long_vvect
 
 
+  !> Read a vector of unknown length from the top of the Lua stack.
+  !!
+  !! The top stack entry is interpreted as a Lua table (or scalar number) and
+  !! consumed from the stack. The returned vector is allocated up to maxlength
+  !! entries. Missing entries are filled from default when provided.
   subroutine get_top_logical_vvect(val, ErrCode, maxlength, L, default)
     type(flu_State) :: L !! Handle to the lua script
 
@@ -1346,6 +1377,11 @@ contains
   end subroutine get_top_logical_vvect
 
 
+  !> Read a vector of unknown length from the top of the Lua stack.
+  !!
+  !! The top stack entry is interpreted as a Lua table (or scalar number) and
+  !! consumed from the stack. The returned vector is allocated up to maxlength
+  !! entries. Missing entries are filled from default when provided.
   subroutine get_top_string_vvect(val, ErrCode, maxlength, L, default)
     type(flu_State) :: L !! Handle to the lua script
 
@@ -1463,6 +1499,12 @@ contains
 
 
 
+  !> Read a vector of known length from the top of the Lua stack.
+  !!
+  !! The top stack entry is interpreted as a Lua table and consumed from the
+  !! stack. The provided val array keeps its length; entries missing from the
+  !! table are filled from default where available. Per-entry problems are
+  !! reported in ErrCode.
   subroutine get_top_real_v(val, ErrCode, L,  default)
     type(flu_State) :: L !! Handle to the lua script
 
@@ -1542,6 +1584,12 @@ contains
   end subroutine get_top_real_v
 
 
+  !> Read a vector of known length from the top of the Lua stack.
+  !!
+  !! The top stack entry is interpreted as a Lua table and consumed from the
+  !! stack. The provided val array keeps its length; entries missing from the
+  !! table are filled from default where available. Per-entry problems are
+  !! reported in ErrCode.
   subroutine get_top_double_v(val, ErrCode, L,  default)
     type(flu_State) :: L !! Handle to the lua script
 
@@ -1622,6 +1670,12 @@ contains
   end subroutine get_top_double_v
 
 
+  !> Read a vector of known length from the top of the Lua stack.
+  !!
+  !! The top stack entry is interpreted as a Lua table and consumed from the
+  !! stack. The provided val array keeps its length; entries missing from the
+  !! table are filled from default where available. Per-entry problems are
+  !! reported in ErrCode.
   subroutine get_top_integer_v(val, ErrCode, L,  default)
     type(flu_State) :: L !! Handle to the lua script
 
@@ -1701,6 +1755,12 @@ contains
   end subroutine get_top_integer_v
 
 
+  !> Read a vector of known length from the top of the Lua stack.
+  !!
+  !! The top stack entry is interpreted as a Lua table and consumed from the
+  !! stack. The provided val array keeps its length; entries missing from the
+  !! table are filled from default where available. Per-entry problems are
+  !! reported in ErrCode.
   subroutine get_top_long_v(val, ErrCode, L,  default)
     type(flu_State) :: L !! Handle to the lua script
 
@@ -1781,6 +1841,12 @@ contains
   end subroutine get_top_long_v
 
 
+  !> Read a vector of known length from the top of the Lua stack.
+  !!
+  !! The top stack entry is interpreted as a Lua table and consumed from the
+  !! stack. The provided val array keeps its length; entries missing from the
+  !! table are filled from default where available. Per-entry problems are
+  !! reported in ErrCode.
   subroutine get_top_logical_v(val, ErrCode, L,  default)
     type(flu_State) :: L !! Handle to the lua script
 
@@ -1861,6 +1927,12 @@ contains
   end subroutine get_top_logical_v
 
 
+  !> Read a vector of known length from the top of the Lua stack.
+  !!
+  !! The top stack entry is interpreted as a Lua table and consumed from the
+  !! stack. The provided val array keeps its length; entries missing from the
+  !! table are filled from default where available. Per-entry problems are
+  !! reported in ErrCode.
   subroutine get_top_string_v(val, ErrCode, L,  default)
     type(flu_State) :: L !! Handle to the lua script
 
