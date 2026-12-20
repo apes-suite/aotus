@@ -71,6 +71,15 @@ program aotus_test
     &        'read long without type error')
   call check(glob_long == 5000000000_long_k, 'read long value')
 
+  ! Testing a long integer above the exact double-precision range.
+  call aot_get_val(L = conf, key = 'big_long_test', &
+    &                 val = glob_long, ErrCode = iError)
+  call check(.not. btest(iError, aoterr_Fatal), &
+    &        'read big long without fatal error')
+  call check(.not. btest(iError, aoterr_WrongType), &
+    &        'read big long without type error')
+  call check(glob_long == 9007199254740993_long_k, 'read big long value')
+
   ! Testing for global REAL
   call aot_get_val(L = conf, key = 'real_test', &
     &              val = glob_real, ErrCode = iError)
@@ -138,6 +147,7 @@ contains
     write(22,*) '-- test script for aotus_test'
     write(22,*) 'int_test = 5'
     write(22,*) 'long_test = 5000000000'
+    write(22,*) 'big_long_test = 9007199254740993'
     write(22,*) 'real_test = 0.5'
     write(22,*) 'log_test = true'
     write(22,*) "string_test = 'last words'"

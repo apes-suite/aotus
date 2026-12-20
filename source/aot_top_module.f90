@@ -32,6 +32,7 @@
 module aot_top_module
   use flu_binding
   use flu_kinds_module, only: double_k, single_k, int_k, long_k
+  use lua_parameters, only: lua_int
   use aot_err_module, only: aoterr_Fatal, aoterr_NonExistent, &
     &                       aoterr_WrongType, aot_err_handler
 
@@ -182,6 +183,7 @@ contains
     integer(kind=int_k), optional, intent(in) :: default
 
     logical :: not_retrievable
+    integer(kind=lua_int) :: intval
 
     ErrCode = 0
     not_retrievable = .false.
@@ -191,7 +193,15 @@ contains
       not_retrievable = .true.
     else
       if (flu_isNumber(L, -1)) then
-        val = int(flu_toDouble(L, -1))
+        intval = flu_tointeger(L, -1)
+        if (intval < -int(huge(val), kind=lua_int) - 1_lua_int &
+          & .or. intval > int(huge(val), kind=lua_int)         ) then
+          ErrCode = ibSet(ErrCode, aoterr_WrongType)
+          ErrCode = ibSet(ErrCode, aoterr_Fatal)
+          not_retrievable = .true.
+        else
+          val = int(intval, kind=int_k)
+        end if
       else
         ErrCode = ibSet(ErrCode, aoterr_WrongType)
         ErrCode = ibSet(ErrCode, aoterr_Fatal)
@@ -235,7 +245,7 @@ contains
       not_retrievable = .true.
     else
       if (flu_isNumber(L, -1)) then
-        val = int(flu_toDouble(L, -1),kind=long_k)
+        val = int(flu_tointeger(L, -1), kind=long_k)
       else
         ErrCode = ibSet(ErrCode, aoterr_WrongType)
         ErrCode = ibSet(ErrCode, aoterr_Fatal)
