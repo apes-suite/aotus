@@ -163,7 +163,9 @@ contains
   subroutine flu_close(L)
     type(flu_State) :: L !! Handle to the Lua state to close.
 
-    call lua_close(L%state)
+    if (c_associated(L%state)) then
+      call lua_close(L%state)
+    end if
     L%state = c_null_ptr
     L%opened_libs = .false.
   end subroutine flu_close
@@ -583,9 +585,14 @@ contains
 
     c_index = index
     c_string = lua_tolstring(L%state, c_index, c_len)
-    len = int(c_len,kind=kind(len))
-    string_shape(1) = len
-    call c_f_pointer(c_string, string, string_shape)
+    if (c_associated(c_string)) then
+      len = int(c_len, kind=kind(len))
+      string_shape(1) = len
+      call c_f_pointer(c_string, string, string_shape)
+    else
+      len = 0
+      nullify(string)
+    end if
   end function flu_tolstring
 
 
@@ -763,7 +770,7 @@ contains
     character(len=*), optional :: bufName
     integer :: errcode
 
-    character(len=33) :: label
+    character(len=:), allocatable :: label
     character(len=3) :: c_mode
     integer(kind=c_int) :: c_errcode
     integer(kind=c_size_t) :: nChars
@@ -893,14 +900,20 @@ contains
     integer(kind=c_int) :: length_c
     integer(kind=c_int) :: iErr
 
+    buf%ptr = c_null_ptr
+    nullify(buf%buffer)
+    length = 0
+
     string_c = dump_lua_toBuf(L%state, length_c, iErr)
     iError = int(iErr)
     if (iError == 0) then
       length = int(length_c)
       buf%ptr = string_c
-      call c_f_pointer(string_c, buf%buffer, [length])
+      if (c_associated(string_c)) then
+        call c_f_pointer(string_c, buf%buffer, [length])
+      end if
     else
-      length = 0
+      if (c_associated(string_c)) call c_free(string_c)
     end if
   end subroutine flu_dump_toBuf
 
@@ -913,7 +926,8 @@ contains
   subroutine flu_free_cbuf(buf)
     type(cbuf_type) :: buf
 
-    call c_free(buf%ptr)
+    if (c_associated(buf%ptr)) call c_free(buf%ptr)
+    buf%ptr = c_null_ptr
     nullify(buf%buffer)
   end subroutine flu_free_cbuf
 

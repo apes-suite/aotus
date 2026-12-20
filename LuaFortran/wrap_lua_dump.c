@@ -1,8 +1,7 @@
-// Copyright (c) 2012-2013, 2015 Harald Klimach <harald@klimachs.de>
+// Copyright (c) 2012-2013, 2015, 2026 Harald Klimach <harald@klimachs.de>
 //
-// Parts of this file were written by Harald Klimach for
-// German Research School of Simulation Sciences and University of
-// Siegen.
+// Parts of this file were written by Harald Klimach for German Research School
+// of Simulation Sciences and University of Siegen.
 //
 // Permission is hereby granted, free of charge, to any person obtaining a copy
 // of this software and associated documentation files (the "Software"), to deal
@@ -23,13 +22,15 @@
 // OR OTHER DEALINGS IN THE SOFTWARE.
 // *************************************************************************** !
 
+#include <limits.h>
 #include <stdlib.h>
+#include <string.h>
 #include "lua.h"
 
 typedef struct
 {
-  int length;
-  int space;
+  size_t length;
+  size_t space;
   char *container;
 } charbuf;
 
@@ -38,24 +39,36 @@ static int buf_writer(lua_State *L, const void* p, size_t sz, void* ud)
 {
   charbuf *dat;
   const char *buf;
-  int i;
+  size_t new_space;
+  char *new_container;
 
-  dat = ud;
-  buf = p;
+  (void)L;
+  dat = (charbuf *)ud;
+  if (dat == NULL) return -10;
+  if (sz == 0) return 0;  /* end-of-dump signal; p may be NULL */
+  if (p == NULL) return -10;
+  if (sz > (size_t)-1 - dat->length) return -11;
+
+  buf = (const char *)p;
 
   if ( sz + dat->length > dat->space ) {
-    // Increase the size of the buffer, if needed.
-    dat->space = ((dat->space*2) > (sz + dat->length))
-               ? (dat->space*2) : (sz + dat->length);
-    dat->container = realloc(dat->container, dat->space);
-    if (!dat->container) return -10;
+    new_space = dat->space;
+    while (new_space < sz + dat->length) {
+      if (new_space > ((size_t)-1) / 2) {
+        new_space = sz + dat->length;
+        break;
+      }
+      new_space *= 2;
+    }
+    new_container = (char *)realloc(dat->container, new_space);
+    if (new_container == NULL) return -10;
+    dat->container = new_container;
+    dat->space = new_space;
   }
 
   // Append the data to write into the buffer.
-  for (i=0; i<sz; i++) {
-    dat->container[dat->length + i] = buf[i];
-  }
-  dat->length = dat->length + sz;
+  memcpy(dat->container + dat->length, buf, sz);
+  dat->length += sz;
   return 0;
 }
 
@@ -66,23 +79,42 @@ const char* dump_lua_toBuf(lua_State *L, int *length, int *ierr)
 {
   charbuf dat;
   char *buf;
-  int i;
   int errcode;
-  size_t sz;
+
+  if (length != NULL) *length = 0;
+  if (ierr != NULL) *ierr = 0;
 
   dat.length = 0;
   dat.space = 1024;
-  dat.container = malloc(dat.space);
+  dat.container = (char *)malloc(dat.space);
+  if (dat.container == NULL) {
+    if (ierr != NULL) *ierr = -10;
+    return NULL;
+  }
 
   errcode = lua_dump(L, buf_writer, &dat, 0);
-
-  (*ierr) = errcode;
-  (*length) = dat.length;
-  sz = dat.length;
-  buf = malloc(dat.length);
-  for (i=0; i<dat.length; i++) {
-    buf[i] = dat.container[i];
+  if (errcode != 0) {
+    free(dat.container);
+    if (ierr != NULL) *ierr = errcode;
+    return NULL;
   }
+
+  if (dat.length > (size_t)INT_MAX) {
+    free(dat.container);
+    if (ierr != NULL) *ierr = -12;
+    return NULL;
+  }
+
+  buf = (char *)malloc(dat.length > 0 ? dat.length : 1);
+  if (buf == NULL) {
+    free(dat.container);
+    if (ierr != NULL) *ierr = -10;
+    return NULL;
+  }
+  if (dat.length > 0) {
+    memcpy(buf, dat.container, dat.length);
+  }
+  if (length != NULL) *length = (int)dat.length;
   free(dat.container);
   return buf;
 }
