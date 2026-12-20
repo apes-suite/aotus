@@ -96,6 +96,7 @@ contains
     integer, intent(out), optional :: ErrCode
 
     logical :: stop_on_error
+    logical :: has_string
     character, pointer, dimension(:) :: string
     integer :: str_len
     integer :: i
@@ -111,17 +112,33 @@ contains
     end if
 
     if (err .ne. 0) then
+      has_string = flu_isString(L, -1)
 
-      string => flu_tolstring(L, -1, str_len)
       if (present(ErrString)) then
-        do i=1,min(str_len, len(ErrString))
-          ErrString(i:i) = string(i)
-        end do
+        if (has_string) then
+          string => flu_tolstring(L, -1, str_len)
+          do i=1,min(str_len, len(ErrString))
+            ErrString(i:i) = string(i)
+          end do
+        else
+          ErrString = 'non-string Lua error object'
+        end if
       end if
 
       if (stop_on_error) then
-        write(*,*) msg, string
-        STOP
+        if (has_string) then
+          string => flu_tolstring(L, -1, str_len)
+          write(*,*) msg, string
+        else
+          write(*,*) msg, 'non-string Lua error object'
+        end if
+      end if
+
+      ! Remove the error object from the Lua stack.
+      call flu_pop(L)
+
+      if (stop_on_error) then
+        STOP 1
       end if
 
     end if
