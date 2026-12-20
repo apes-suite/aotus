@@ -90,6 +90,8 @@ program aot_ref_test
   call check(nint(res) == 4, 'function evaluation result is 4')
 
   call aot_fun_close(L = conf, fun=luafun)
+  call aot_fun_do(L = conf, fun = luafun, nresults = 1, ErrCode = iError)
+  call check(iError == -1, 'executing closed function reports error')
 
   call close_config(conf)
 

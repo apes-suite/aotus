@@ -1,4 +1,4 @@
-! Copyright (c) 2011-2016 Harald Klimach <harald@klimachs.de>
+! Copyright (c) 2011-2016, 2026 Harald Klimach <harald@klimachs.de>
 ! Copyright (c) 2012, 2014 Kannan Masilamani <kannan.masilamani@uni-siegen.de>
 ! Copyright (c) 2012 Simon Zimny <s.zimny@grs-sim.de>
 ! Copyright (c) 2012 James Spencer <j.spencer@imperial.ac.uk>
@@ -164,7 +164,8 @@ contains
   !!
   !! You need to provide a NodeType (table or function),
   !! and either its position or key to identify it in the
-  !! parent object.
+  !! parent object. If neither position nor key is provided,
+  !! the node is ignored and the path is left unchanged.
   subroutine aot_path_addNode(me, NodeType, pos, key)
     !> Path to append the node to
     type(aot_path_type), intent(inout) :: me
@@ -174,6 +175,8 @@ contains
     integer, intent(in), optional :: pos
     !> Key within the parenting table
     character(len=*), intent(in), optional :: key
+
+    if (.not. present(pos) .and. .not. present(key)) return
 
     if (.not.associated(me%GlobalNode)) then
       ! New list without any nodes so far

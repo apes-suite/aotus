@@ -94,7 +94,7 @@ module flu_binding
   public :: flu_insert
   public :: flu_isFunction, flu_isNumber, flu_isTable, flu_isString
   public :: flu_isNone, flu_isNoneOrNil, flu_isNil
-  public :: flu_isBoolean, flu_islightuserdata
+  public :: flu_isBoolean, flu_islightuserdata, flu_isuserdata
   public :: flu_pcall
   public :: flu_rawgeti
   public :: flu_next
@@ -360,6 +360,18 @@ contains
     c_index = int(index, kind = c_int)
     is_lightuserdata = (lua_Type(L%state, c_index) .eq. LUA_TLIGHTUSERDATA)
   end function flu_islightuserdata
+
+
+  function flu_isuserdata(L, index) result(is_userdata)
+    type(flu_State) :: L
+    integer         :: index
+    logical         :: is_userdata
+
+    integer(kind=c_int) :: c_index
+
+    c_index = int(index, kind = c_int)
+    is_userdata = (lua_isuserdata(L%state, c_index) .eq. 1_c_int)
+  end function flu_isuserdata
 
 
   function flu_next(L, index) result(exists)

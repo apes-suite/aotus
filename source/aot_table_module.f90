@@ -541,7 +541,7 @@ contains
     integer, intent(in), optional :: thandle
 
     !> Value of the table entry if it exists.
-    character(len=*) :: val
+    character(len=*), intent(out) :: val
 
     !> Error code to indicate what kind of problem might have occured.
     integer, intent(out) :: ErrCode
@@ -565,6 +565,7 @@ contains
     logical :: valid_args
     integer :: toptype
 
+    val = ''
     valid_args = .true.
     if (present(thandle)) then
       call aot_table_push(L=L, thandle=thandle, &

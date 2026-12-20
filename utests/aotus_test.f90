@@ -1,4 +1,4 @@
-! Copyright (c) 2012-2013, 2016 Harald Klimach <harald@klimachs.de>
+! Copyright (c) 2012-2013, 2016, 2026 Harald Klimach <harald@klimachs.de>
 !
 ! Parts of this file were written by Harald Klimach for German Research School
 ! of Simulation Sciences and University of Siegen.
@@ -39,6 +39,7 @@ program aotus_test
   real :: glob_real
   logical :: glob_log
   character(len=20) :: glob_string
+  character(len=3) :: short_string
   character(len=80) :: ErrString
 
   call reset_checks()
@@ -134,6 +135,24 @@ program aotus_test
   call check(btest(iError, aoterr_Fatal), 'wrong type is fatal')
   call check(btest(iError, aoterr_WrongType), 'wrong type sets WrongType')
 
+  ! Missing string should clear the output variable.
+  glob_string = 'old'
+  call aot_get_val(L = conf, key = 'nonexist', &
+    &                 val = glob_string, ErrCode = iError)
+  call check(btest(iError, aoterr_Fatal), 'missing string is fatal')
+  call check(btest(iError, aoterr_NonExistent), &
+    &        'missing string sets NonExistent')
+  call check(glob_string == '', 'missing string clears output')
+
+  ! A Lua string longer than the Fortran variable should be flagged.
+  short_string = 'xyz'
+  call aot_get_val(L = conf, key = 'long_string_test', &
+    &                 val = short_string, ErrCode = iError)
+  call check(btest(iError, aoterr_Fatal), 'too long string is fatal')
+  call check(btest(iError, aoterr_WrongType), &
+    &        'too long string sets WrongType')
+  call check(short_string == '', 'too long string clears output')
+
   call close_config(conf)
 
   call check_summary()
@@ -151,6 +170,7 @@ contains
     write(22,*) 'real_test = 0.5'
     write(22,*) 'log_test = true'
     write(22,*) "string_test = 'last words'"
+    write(22,*) "long_string_test = 'abcdefghij'"
     close(22)
   end subroutine create_script
 

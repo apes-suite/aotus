@@ -85,8 +85,10 @@ program aot_path_test
   call aot_path_addNode( me = path, NodeType = 'table', key = 'old' )
   call aot_init_path(path)
   call aot_path_addNode( me = path, NodeType = 'table', key = 'new' )
+  call aot_path_addNode( me = path, NodeType = 'table' )
   call aot_path_toString( path, buffer )
   call check(buffer == 'new', 'reinitialization clears previous path')
+  call check(buffer == 'new', 'node without pos/key is ignored')
 
   ! Copy and self-assignment behavior
   call aot_path_addNode( me = path, NodeType = 'table', key = 'child' )
