@@ -100,7 +100,7 @@ module flu_binding
   public :: flu_next
   public :: flu_setTop
   public :: flu_setTable, flu_setField
-  public :: flu_todouble
+  public :: flu_todouble, flu_tointeger
   public :: flu_tolstring, flu_tonumber, flu_toboolean, flu_touserdata
   public :: flu_topointer
   public :: flu_type
@@ -614,6 +614,26 @@ contains
     number = real(lua_tonumberx(L%state, c_index, isnum), &
       &           kind=kind(number))
   end function flu_tonumber
+
+
+  !> Interpret the value at index as a Lua integer.
+  !!
+  !! Uses lua_tointegerx to preserve the full 64-bit Lua integer value. For
+  !! non-integral Lua numbers, falls back to truncating the Lua number.
+  function flu_tointeger(L, index) result(number)
+    type(flu_State) :: L
+    integer :: index
+    integer(kind=lua_int) :: number
+
+    integer(kind=c_int) :: c_index
+    integer(kind=c_int) :: isnum
+
+    c_index = index
+    number = lua_tointegerx(L%state, c_index, isnum)
+    if (isnum == 0_c_int) then
+      number = int(lua_tonumberx(L%state, c_index, isnum), kind=lua_int)
+    end if
+  end function flu_tointeger
 
 
   function flu_toBoolean(L, index) result(bool)

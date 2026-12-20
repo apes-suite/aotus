@@ -103,7 +103,7 @@ program aot_table_test
   call check(iError == 0, 'long key read error code')
   call check(readlong == longval, 'long key roundtrip')
 
-  longval = 6000000000_long_k
+  longval = 9007199254740993_long_k
   call aot_table_set_val(val = longval, L = conf, thandle = setthandle, &
     &                   pos = 1)
   call aot_table_get_val(L = conf, thandle = setthandle, pos = 1, &

@@ -122,6 +122,19 @@ program flu_binding_test
   call flu_pushinteger(L, longval)
   call check(flu_todouble(L, -1) == 5000000000.0_c_double, &
     &        'pushinteger long_k overload'                 )
+  call check(int(flu_tointeger(L, -1), kind=long_k) == longval, &
+    &        'flu_tointeger long_k value')
+  call flu_pop(L)
+
+  longval = 9007199254740993_long_k
+  call flu_pushinteger(L, longval)
+  call check(int(flu_tointeger(L, -1), kind=long_k) == longval, &
+    &        'flu_tointeger preserves integers above 2^53')
+  call flu_pop(L)
+
+  call flu_pushnumber(L, 3.5_c_double)
+  call check(int(flu_tointeger(L, -1), kind=long_k) == 3_long_k, &
+    &        'flu_tointeger truncates fractional numbers')
   call flu_pop(L)
 
   realval = 1.5
