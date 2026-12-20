@@ -1,4 +1,4 @@
-! Copyright (c) 2012-2013, 2016 Harald Klimach <harald@klimachs.de>
+! Copyright (c) 2012-2013, 2016, 2026 Harald Klimach <harald@klimachs.de>
 ! Copyright (c) 2018 Nick Papior <nickpapior@gmail.com>
 !
 ! Parts of this file were written by Harald Klimach for
@@ -149,7 +149,7 @@ contains
     else
       if (present(key)) then
         toptype = flu_getglobal(L, key)
-      else
+      else if (present(pos)) then
         valid_args = .false.
       end if
     end if

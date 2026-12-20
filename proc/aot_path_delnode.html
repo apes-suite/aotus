@@ -96,7 +96,7 @@
 
             <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
               <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
-                 title=" 0.1% of total for procedures.">29 statements</a>
+                 title=" 0.1% of total for procedures.">32 statements</a>
             </li>
 
             <li class="list-inline-item" id="source-file">
@@ -406,11 +406,16 @@ implementation in a submodule of an interface in a parent module.
 <span class="w">    </span><span class="n">emptyList</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">true</span><span class="p">.</span>
 
 <span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nb">associated</span><span class="p">(</span><span class="n">me</span><span class="p">%</span><span class="n">GlobalNode</span><span class="p">))</span><span class="w"> </span><span class="k">then</span>
-<span class="k">      </span><span class="n">curNode</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">me</span><span class="p">%</span><span class="n">GlobalNode</span>
-
-<span class="w">      </span><span class="k">do</span>
-<span class="k">        if</span><span class="w"> </span><span class="p">(</span><span class="nb">associated</span><span class="p">(</span><span class="n">curNode</span><span class="p">%</span><span class="n">child</span><span class="p">))</span><span class="w"> </span><span class="k">then</span>
-<span class="k">          if</span><span class="w"> </span><span class="p">(</span><span class="nb">associated</span><span class="p">(</span><span class="n">curNode</span><span class="p">%</span><span class="n">child</span><span class="p">,</span><span class="w"> </span><span class="n">me</span><span class="p">%</span><span class="n">head</span><span class="p">))</span><span class="w"> </span><span class="k">then</span>
+<span class="k">      if</span><span class="w"> </span><span class="p">(</span><span class="nb">associated</span><span class="p">(</span><span class="n">me</span><span class="p">%</span><span class="n">GlobalNode</span><span class="p">,</span><span class="w"> </span><span class="n">me</span><span class="p">%</span><span class="n">head</span><span class="p">))</span><span class="w"> </span><span class="k">then</span>
+<span class="w">        </span><span class="c">! There is just the global node, no children yet.</span>
+<span class="w">        </span><span class="n">curNode</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">me</span><span class="p">%</span><span class="n">head</span>
+<span class="w">        </span><span class="k">nullify</span><span class="p">(</span><span class="n">me</span><span class="p">%</span><span class="n">GlobalNode</span><span class="p">)</span>
+<span class="w">        </span><span class="k">nullify</span><span class="p">(</span><span class="n">me</span><span class="p">%</span><span class="n">head</span><span class="p">)</span>
+<span class="w">        </span><span class="k">deallocate</span><span class="p">(</span><span class="n">curNode</span><span class="p">)</span>
+<span class="w">      </span><span class="k">else</span>
+<span class="k">        </span><span class="n">curNode</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">me</span><span class="p">%</span><span class="n">GlobalNode</span>
+<span class="w">        </span><span class="k">do while</span><span class="w"> </span><span class="p">(</span><span class="nb">associated</span><span class="p">(</span><span class="n">curNode</span><span class="p">%</span><span class="n">child</span><span class="p">))</span>
+<span class="w">          </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nb">associated</span><span class="p">(</span><span class="n">curNode</span><span class="p">%</span><span class="n">child</span><span class="p">,</span><span class="w"> </span><span class="n">me</span><span class="p">%</span><span class="n">head</span><span class="p">))</span><span class="w"> </span><span class="k">then</span>
 <span class="w">            </span><span class="c">! Found second Last Node (its child is the head)</span>
 <span class="w">            </span><span class="k">nullify</span><span class="p">(</span><span class="n">curNode</span><span class="p">%</span><span class="n">child</span><span class="p">)</span>
 <span class="w">            </span><span class="k">deallocate</span><span class="p">(</span><span class="n">me</span><span class="p">%</span><span class="n">head</span><span class="p">)</span>
@@ -418,20 +423,14 @@ implementation in a submodule of an interface in a parent module.
 <span class="w">            </span><span class="c">! The list is not empty, there is at least one</span>
 <span class="w">            </span><span class="c">! node remaining.</span>
 <span class="w">            </span><span class="n">emptyList</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">false</span><span class="p">.</span>
-<span class="w">            </span><span class="c">! Leave the loop</span>
 <span class="w">            </span><span class="k">exit</span>
 <span class="k">          end if</span>
-<span class="k">        else</span>
-<span class="w">          </span><span class="c">! There is just the global node, no childs yet</span>
-<span class="w">          </span><span class="k">nullify</span><span class="p">(</span><span class="n">me</span><span class="p">%</span><span class="n">globalNode</span><span class="p">)</span>
-<span class="w">          </span><span class="k">deallocate</span><span class="p">(</span><span class="n">me</span><span class="p">%</span><span class="n">head</span><span class="p">)</span>
-<span class="w">          </span><span class="c">! Leave the loop</span>
-<span class="w">          </span><span class="k">exit</span>
-<span class="k">        end if</span>
-<span class="k">        </span><span class="n">curNode</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">curNode</span><span class="p">%</span><span class="n">child</span>
-<span class="w">      </span><span class="k">end do</span>
-
-<span class="k">    end if</span>
+<span class="k">          </span><span class="n">curNode</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">curNode</span><span class="p">%</span><span class="n">child</span>
+<span class="w">        </span><span class="k">end do</span>
+<span class="k">      end if</span>
+<span class="k">    else</span>
+<span class="k">      nullify</span><span class="p">(</span><span class="n">me</span><span class="p">%</span><span class="n">head</span><span class="p">)</span>
+<span class="w">    </span><span class="k">end if</span>
 
 <span class="k">    if</span><span class="w"> </span><span class="p">(</span><span class="nb">present</span><span class="p">(</span><span class="n">isEmpty</span><span class="p">))</span><span class="w"> </span><span class="k">then</span>
 <span class="k">      </span><span class="n">isEmpty</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">emptyList</span>
@@ -455,13 +454,13 @@ implementation in a submodule of an interface in a parent module.
             <p>
               Aotus
  was developed by APES Team<br>              &copy; 2026 <a rel="license" href="https://opensource.org/licenses/MIT">MIT</a>
-<br /><small>19736cacfb58</small></p>
+<br /><small>11f1b74f1188</small></p>
           </div>
           <div class="col">
             <p class="text-end">
               Documentation generated by
               <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
- on 2026-12-20T13:08:02.300204+0000             </p>
+ on 2026-12-20T13:13:19.988017+0000             </p>
           </div>
         </div>
         <br>

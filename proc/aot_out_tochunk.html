@@ -96,7 +96,7 @@
 
             <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
               <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
-                 title=" 0.1% of total for procedures.">57 statements</a>
+                 title=" 0.1% of total for procedures.">70 statements</a>
             </li>
 
             <li class="list-inline-item" id="source-file">
@@ -198,7 +198,7 @@
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-chunk"></span>
+              <span class="anchor" id="variable-chunk~2"></span>
               character(len=*),
             </td>
 <td>intent(out)</td>
@@ -213,7 +213,7 @@
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-errcode~41"></span>
+              <span class="anchor" id="variable-errcode~57"></span>
               integer,
             </td>
 <td>intent(out),</td>
@@ -231,7 +231,7 @@ stop the program execution and print the error message</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-errstring~3"></span>
+              <span class="anchor" id="variable-errstring~7"></span>
               character(len=*),
             </td>
 <td>intent(out),</td>
@@ -287,8 +287,9 @@ this subroutine will print the error message and stop program execution.</p>
 <span class="w">    </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=*</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">out</span><span class="p">),</span><span class="w"> </span><span class="k">optional</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">ErrString</span>
 
 <span class="w">    </span><span class="kt">logical</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">stop_on_error</span>
+<span class="w">    </span><span class="kt">logical</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">first_line</span>
 <span class="w">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">error</span>
-<span class="w">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">chunk_len</span><span class="p">,</span><span class="w"> </span><span class="n">chunk_left</span><span class="p">,</span><span class="w"> </span><span class="n">read_len</span>
+<span class="w">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">chunk_len</span><span class="p">,</span><span class="w"> </span><span class="n">chunk_left</span><span class="p">,</span><span class="w"> </span><span class="n">read_len</span><span class="p">,</span><span class="w"> </span><span class="n">needed</span>
 <span class="w">    </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=</span><span class="mi">320</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">err_string</span>
 <span class="w">    </span><span class="kt">logical</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">unitOpened</span>
 <span class="w">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">read_stat</span>
@@ -305,10 +306,14 @@ this subroutine will print the error message and stop program execution.</p>
 <span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">unitOpened</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
 <span class="k">      </span><span class="n">chunk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">''</span>
 <span class="w">      </span><span class="n">chunk_left</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">chunk_len</span>
-<span class="w">      </span><span class="k">rewind</span><span class="p">(</span><span class="n">out_conf</span><span class="p">%</span><span class="n">outunit</span><span class="p">)</span>
-<span class="w">      </span><span class="k">do</span>
-<span class="k">        read</span><span class="p">(</span><span class="n">out_conf</span><span class="p">%</span><span class="n">outunit</span><span class="p">,</span><span class="s1">'(a)'</span><span class="p">,</span><span class="w"> </span><span class="n">iostat</span><span class="o">=</span><span class="n">read_stat</span><span class="p">)</span><span class="w"> </span><span class="n">chunk_line</span>
-<span class="w">        </span><span class="n">read_len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">len</span><span class="p">(</span><span class="nb">trim</span><span class="p">(</span><span class="n">chunk_line</span><span class="p">))</span>
+<span class="w">      </span><span class="n">first_line</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">true</span><span class="p">.</span>
+<span class="w">      </span><span class="k">rewind</span><span class="p">(</span><span class="n">out_conf</span><span class="p">%</span><span class="n">outunit</span><span class="p">,</span><span class="w"> </span><span class="n">iostat</span><span class="o">=</span><span class="n">read_stat</span><span class="p">)</span>
+<span class="w">      </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">read_stat</span><span class="w"> </span><span class="o">/=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+<span class="k">        </span><span class="n">error</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">read_stat</span>
+<span class="w">        </span><span class="n">err_string</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'Error rewinding out conf unit'</span>
+<span class="w">      </span><span class="k">end if</span>
+<span class="k">      do while</span><span class="w"> </span><span class="p">(</span><span class="n">error</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span>
+<span class="w">        </span><span class="k">read</span><span class="p">(</span><span class="n">out_conf</span><span class="p">%</span><span class="n">outunit</span><span class="p">,</span><span class="s1">'(a)'</span><span class="p">,</span><span class="w"> </span><span class="n">iostat</span><span class="o">=</span><span class="n">read_stat</span><span class="p">)</span><span class="w"> </span><span class="n">chunk_line</span>
 <span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">read_stat</span><span class="w"> </span><span class="o">/=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
 <span class="k">          if</span><span class="w"> </span><span class="p">(</span><span class="n">read_stat</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
 <span class="k">            </span><span class="n">error</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">read_stat</span>
@@ -316,9 +321,17 @@ this subroutine will print the error message and stop program execution.</p>
 <span class="w">          </span><span class="k">end if</span>
 <span class="k">          exit</span><span class="w"> </span><span class="c">! exit reading</span>
 <span class="w">        </span><span class="k">end if</span>
-<span class="k">        if</span><span class="w"> </span><span class="p">(</span><span class="n">chunk_left</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">read_len</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
-<span class="k">          </span><span class="n">chunk_left</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">chunk_left</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nb">len</span><span class="p">(</span><span class="nb">trim</span><span class="p">(</span><span class="n">chunk</span><span class="p">))</span>
-<span class="w">          </span><span class="n">chunk</span><span class="w"> </span><span class="o">=</span><span class="w">  </span><span class="nb">trim</span><span class="p">(</span><span class="n">chunk</span><span class="p">)</span><span class="o">//</span><span class="nb">new_line</span><span class="p">(</span><span class="s1">'x'</span><span class="p">)</span><span class="o">//</span><span class="nb">trim</span><span class="p">(</span><span class="n">chunk_line</span><span class="p">)</span>
+<span class="k">        </span><span class="n">read_len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">len</span><span class="p">(</span><span class="nb">trim</span><span class="p">(</span><span class="n">chunk_line</span><span class="p">))</span>
+<span class="w">        </span><span class="n">needed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">read_len</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(.</span><span class="nb">not</span><span class="p">.</span><span class="w"> </span><span class="n">first_line</span><span class="p">)</span><span class="w"> </span><span class="n">needed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">needed</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nb">len</span><span class="p">(</span><span class="nb">new_line</span><span class="p">(</span><span class="s1">'x'</span><span class="p">))</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">chunk_left</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">needed</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+<span class="k">          if</span><span class="w"> </span><span class="p">(</span><span class="n">first_line</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+<span class="k">            </span><span class="n">chunk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">trim</span><span class="p">(</span><span class="n">chunk_line</span><span class="p">)</span>
+<span class="w">            </span><span class="n">first_line</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">false</span><span class="p">.</span>
+<span class="w">          </span><span class="k">else</span>
+<span class="k">            </span><span class="n">chunk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">trim</span><span class="p">(</span><span class="n">chunk</span><span class="p">)</span><span class="o">//</span><span class="nb">new_line</span><span class="p">(</span><span class="s1">'x'</span><span class="p">)</span><span class="o">//</span><span class="nb">trim</span><span class="p">(</span><span class="n">chunk_line</span><span class="p">)</span>
+<span class="w">          </span><span class="k">end if</span>
+<span class="k">          </span><span class="n">chunk_left</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">chunk_left</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">needed</span>
 <span class="w">        </span><span class="k">else</span>
 <span class="k">          </span><span class="n">error</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span>
 <span class="w">          </span><span class="n">err_string</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'Reached limit of output string length'</span>
@@ -341,8 +354,8 @@ this subroutine will print the error message and stop program execution.</p>
 <span class="k">    if</span><span class="w"> </span><span class="p">(</span><span class="n">error</span><span class="w"> </span><span class="o">/=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
 <span class="k">      if</span><span class="w"> </span><span class="p">(</span><span class="n">stop_on_error</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
 <span class="k">        write</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="s1">'From aot_out_toChunk: '</span><span class="o">//</span><span class="nb">trim</span><span class="p">(</span><span class="n">err_string</span><span class="p">)</span>
-<span class="w">        </span><span class="k">STOP</span>
-<span class="k">      end if</span>
+<span class="w">        </span><span class="k">STOP </span><span class="mi">1</span>
+<span class="w">      </span><span class="k">end if</span>
 <span class="k">    end if</span>
 <span class="k">  end subroutine </span><span class="n">aot_out_toChunk</span>
 </pre></div>
@@ -362,13 +375,13 @@ this subroutine will print the error message and stop program execution.</p>
             <p>
               Aotus
  was developed by APES Team<br>              &copy; 2026 <a rel="license" href="https://opensource.org/licenses/MIT">MIT</a>
-<br /><small>19736cacfb58</small></p>
+<br /><small>11f1b74f1188</small></p>
           </div>
           <div class="col">
             <p class="text-end">
               Documentation generated by
               <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
- on 2026-12-20T13:08:02.300204+0000             </p>
+ on 2026-12-20T13:13:19.988017+0000             </p>
           </div>
         </div>
         <br>

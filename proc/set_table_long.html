@@ -183,7 +183,7 @@
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-val~75"></span>
+              <span class="anchor" id="variable-val~15"></span>
               integer(kind=long_k),
             </td>
 <td>intent(in)</td>
@@ -198,7 +198,7 @@
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-l~269"></span>
+              <span class="anchor" id="variable-l~71"></span>
               type(<a href='../type/flu_state.html'>flu_State</a>)
             </td>
 <td></td>
@@ -213,7 +213,7 @@
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-thandle~47"></span>
+              <span class="anchor" id="variable-thandle~14"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -228,7 +228,7 @@
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-key~39"></span>
+              <span class="anchor" id="variable-key~15"></span>
               character(len=*),
             </td>
 <td>intent(in),</td>
@@ -246,7 +246,7 @@ The key takes precedence over the pos if both are given.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-pos~39"></span>
+              <span class="anchor" id="variable-pos~15"></span>
               integer,
             </td>
 <td>intent(in),</td>
@@ -515,18 +515,18 @@ implementation in a submodule of an interface in a parent module.
 <polygon fill="none" stroke="black" points="227.04,-24.27 139.02,-24.27 139.02,0 227.04,0 227.04,-24.27"/>
 <text xml:space="preserve" text-anchor="middle" x="183.03" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50">set_table_long</text>
 </g>
-<!-- interface~aot_table_set_val~3 -->
+<!-- interface~aot_table_set_val -->
 <g id="proc~~set_table_long~~CalledByGraph_node2" class="node">
-<title>interface~aot_table_set_val~3</title>
-<g id="a_proc~~set_table_long~~CalledByGraph_node2"><a xlink:href="../interface/aot_table_set_val~3.html" xlink:title="aot_table_set_val">
+<title>interface~aot_table_set_val</title>
+<g id="a_proc~~set_table_long~~CalledByGraph_node2"><a xlink:href="../interface/aot_table_set_val.html" xlink:title="aot_table_set_val">
 <polygon fill="#a7506f" stroke="#a7506f" points="103.02,-24.27 0,-24.27 0,0 103.02,0 103.02,-24.27"/>
 <text xml:space="preserve" text-anchor="middle" x="51.51" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">aot_table_set_val</text>
 </a>
 </g>
 </g>
-<!-- interface~aot_table_set_val~3&#45;&gt;proc~set_table_long -->
+<!-- interface~aot_table_set_val&#45;&gt;proc~set_table_long -->
 <g id="proc~~set_table_long~~CalledByGraph_edge1" class="edge">
-<title>interface~aot_table_set_val~3&#45;&gt;proc~set_table_long</title>
+<title>interface~aot_table_set_val&#45;&gt;proc~set_table_long</title>
 <path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M103.33,-12.13C111.23,-12.13 119.43,-12.13 127.41,-12.13"/>
 <polygon fill="#000000" stroke="#000000" points="127.39,-15.64 137.39,-12.14 127.39,-8.64 127.39,-15.64"/>
 </g>
@@ -650,7 +650,7 @@ implementation in a submodule of an interface in a parent module.
 <span class="k">      if</span><span class="w"> </span><span class="p">(</span><span class="nb">present</span><span class="p">(</span><span class="n">key</span><span class="p">))</span><span class="w"> </span><span class="k">then</span>
 <span class="w">        </span><span class="c">! If there is a key, use that.</span>
 <span class="w">        </span><span class="c">! First put the value on the top of the stack</span>
-<span class="w">        </span><span class="k">call </span><span class="n">flu_pushInteger</span><span class="p">(</span><span class="n">L</span><span class="p">,</span><span class="w"> </span><span class="nb">int</span><span class="p">(</span><span class="n">val</span><span class="p">))</span>
+<span class="w">        </span><span class="k">call </span><span class="n">flu_pushInteger</span><span class="p">(</span><span class="n">L</span><span class="p">,</span><span class="w"> </span><span class="n">val</span><span class="p">)</span>
 <span class="w">        </span><span class="c">! Now put it into the table</span>
 <span class="w">        </span><span class="k">call </span><span class="n">flu_setField</span><span class="p">(</span><span class="n">L</span><span class="p">,</span><span class="w"> </span><span class="n">thandle</span><span class="p">,</span><span class="w"> </span><span class="nb">trim</span><span class="p">(</span><span class="n">key</span><span class="p">))</span>
 <span class="w">      </span><span class="k">else</span>
@@ -660,7 +660,7 @@ implementation in a submodule of an interface in a parent module.
 <span class="w">          </span><span class="c">! stack.</span>
 <span class="w">          </span><span class="k">call </span><span class="n">flu_pushInteger</span><span class="p">(</span><span class="n">L</span><span class="p">,</span><span class="w"> </span><span class="n">pos</span><span class="p">)</span>
 <span class="w">          </span><span class="c">! Now put the actual value on the top of the stack.</span>
-<span class="w">          </span><span class="k">call </span><span class="n">flu_pushInteger</span><span class="p">(</span><span class="n">L</span><span class="p">,</span><span class="w"> </span><span class="nb">int</span><span class="p">(</span><span class="n">val</span><span class="p">))</span>
+<span class="w">          </span><span class="k">call </span><span class="n">flu_pushInteger</span><span class="p">(</span><span class="n">L</span><span class="p">,</span><span class="w"> </span><span class="n">val</span><span class="p">)</span>
 <span class="w">          </span><span class="c">! Get the two entries from the stack into the table.</span>
 <span class="w">          </span><span class="k">call </span><span class="n">flu_setTable</span><span class="p">(</span><span class="n">L</span><span class="p">,</span><span class="w"> </span><span class="n">thandle</span><span class="p">)</span>
 <span class="w">        </span><span class="k">end if</span>
@@ -685,13 +685,13 @@ implementation in a submodule of an interface in a parent module.
             <p>
               Aotus
  was developed by APES Team<br>              &copy; 2026 <a rel="license" href="https://opensource.org/licenses/MIT">MIT</a>
-<br /><small>19736cacfb58</small></p>
+<br /><small>11f1b74f1188</small></p>
           </div>
           <div class="col">
             <p class="text-end">
               Documentation generated by
               <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
- on 2026-12-20T13:08:02.300204+0000             </p>
+ on 2026-12-20T13:13:19.988017+0000             </p>
           </div>
         </div>
         <br>

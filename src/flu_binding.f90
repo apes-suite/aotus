@@ -94,13 +94,13 @@ module flu_binding
   public :: flu_insert
   public :: flu_isFunction, flu_isNumber, flu_isTable, flu_isString
   public :: flu_isNone, flu_isNoneOrNil, flu_isNil
-  public :: flu_isBoolean, flu_islightuserdata
+  public :: flu_isBoolean, flu_islightuserdata, flu_isuserdata
   public :: flu_pcall
   public :: flu_rawgeti
   public :: flu_next
   public :: flu_setTop
   public :: flu_setTable, flu_setField
-  public :: flu_todouble
+  public :: flu_todouble, flu_tointeger
   public :: flu_tolstring, flu_tonumber, flu_toboolean, flu_touserdata
   public :: flu_topointer
   public :: flu_type
@@ -163,7 +163,9 @@ contains
   subroutine flu_close(L)
     type(flu_State) :: L !! Handle to the Lua state to close.
 
-    call lua_close(L%state)
+    if (c_associated(L%state)) then
+      call lua_close(L%state)
+    end if
     L%state = c_null_ptr
     L%opened_libs = .false.
   end subroutine flu_close
@@ -358,6 +360,18 @@ contains
     c_index = int(index, kind = c_int)
     is_lightuserdata = (lua_Type(L%state, c_index) .eq. LUA_TLIGHTUSERDATA)
   end function flu_islightuserdata
+
+
+  function flu_isuserdata(L, index) result(is_userdata)
+    type(flu_State) :: L
+    integer         :: index
+    logical         :: is_userdata
+
+    integer(kind=c_int) :: c_index
+
+    c_index = int(index, kind = c_int)
+    is_userdata = (lua_isuserdata(L%state, c_index) .eq. 1_c_int)
+  end function flu_isuserdata
 
 
   function flu_next(L, index) result(exists)
@@ -583,9 +597,14 @@ contains
 
     c_index = index
     c_string = lua_tolstring(L%state, c_index, c_len)
-    len = int(c_len,kind=kind(len))
-    string_shape(1) = len
-    call c_f_pointer(c_string, string, string_shape)
+    if (c_associated(c_string)) then
+      len = int(c_len, kind=kind(len))
+      string_shape(1) = len
+      call c_f_pointer(c_string, string, string_shape)
+    else
+      len = 0
+      nullify(string)
+    end if
   end function flu_tolstring
 
 
@@ -614,6 +633,26 @@ contains
     number = real(lua_tonumberx(L%state, c_index, isnum), &
       &           kind=kind(number))
   end function flu_tonumber
+
+
+  !> Interpret the value at index as a Lua integer.
+  !!
+  !! Uses lua_tointegerx to preserve the full 64-bit Lua integer value. For
+  !! non-integral Lua numbers, falls back to truncating the Lua number.
+  function flu_tointeger(L, index) result(number)
+    type(flu_State) :: L
+    integer :: index
+    integer(kind=lua_int) :: number
+
+    integer(kind=c_int) :: c_index
+    integer(kind=c_int) :: isnum
+
+    c_index = index
+    number = lua_tointegerx(L%state, c_index, isnum)
+    if (isnum == 0_c_int) then
+      number = int(lua_tonumberx(L%state, c_index, isnum), kind=lua_int)
+    end if
+  end function flu_tointeger
 
 
   function flu_toBoolean(L, index) result(bool)
@@ -743,7 +782,7 @@ contains
     character(len=*), optional :: bufName
     integer :: errcode
 
-    character(len=33) :: label
+    character(len=:), allocatable :: label
     character(len=3) :: c_mode
     integer(kind=c_int) :: c_errcode
     integer(kind=c_size_t) :: nChars
@@ -873,14 +912,20 @@ contains
     integer(kind=c_int) :: length_c
     integer(kind=c_int) :: iErr
 
+    buf%ptr = c_null_ptr
+    nullify(buf%buffer)
+    length = 0
+
     string_c = dump_lua_toBuf(L%state, length_c, iErr)
     iError = int(iErr)
     if (iError == 0) then
       length = int(length_c)
       buf%ptr = string_c
-      call c_f_pointer(string_c, buf%buffer, [length])
+      if (c_associated(string_c)) then
+        call c_f_pointer(string_c, buf%buffer, [length])
+      end if
     else
-      length = 0
+      if (c_associated(string_c)) call c_free(string_c)
     end if
   end subroutine flu_dump_toBuf
 
@@ -893,7 +938,8 @@ contains
   subroutine flu_free_cbuf(buf)
     type(cbuf_type) :: buf
 
-    call c_free(buf%ptr)
+    if (c_associated(buf%ptr)) call c_free(buf%ptr)
+    buf%ptr = c_null_ptr
     nullify(buf%buffer)
   end subroutine flu_free_cbuf
 

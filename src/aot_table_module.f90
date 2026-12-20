@@ -1,4 +1,4 @@
-! Copyright (c) 2011-2016, 2018-2019 Harald Klimach <harald@klimachs.de>
+! Copyright (c) 2011-2016, 2018-2019, 2026 Harald Klimach <harald@klimachs.de>
 ! Copyright (c) 2012 Manuel Hasert <m.hasert@grs-sim.de>
 ! Copyright (c) 2013 James Spencer <j.spencer@imperial.ac.uk>
 ! Copyright (c) 2014 Kannan Masilamani <kannan.masilamani@uni-siegen.de>
@@ -189,12 +189,10 @@ contains
 
     logical :: exists
 
-    logical :: valid_args
     integer :: toptype
 
     exists = .false.
 
-    valid_args = .false.
     toptype = FLU_TNONE
     call aot_table_push( L       = L,       &
       &                  thandle = thandle, &
@@ -543,7 +541,7 @@ contains
     integer, intent(in), optional :: thandle
 
     !> Value of the table entry if it exists.
-    character(len=*) :: val
+    character(len=*), intent(out) :: val
 
     !> Error code to indicate what kind of problem might have occured.
     integer, intent(out) :: ErrCode
@@ -567,6 +565,7 @@ contains
     logical :: valid_args
     integer :: toptype
 
+    val = ''
     valid_args = .true.
     if (present(thandle)) then
       call aot_table_push(L=L, thandle=thandle, &
@@ -807,7 +806,7 @@ contains
       if (present(key)) then
         ! If there is a key, use that.
         ! First put the value on the top of the stack
-        call flu_pushInteger(L, int(val))
+        call flu_pushInteger(L, val)
         ! Now put it into the table
         call flu_setField(L, thandle, trim(key))
       else
@@ -817,7 +816,7 @@ contains
           ! stack.
           call flu_pushInteger(L, pos)
           ! Now put the actual value on the top of the stack.
-          call flu_pushInteger(L, int(val))
+          call flu_pushInteger(L, val)
           ! Get the two entries from the stack into the table.
           call flu_setTable(L, thandle)
         end if

@@ -1,4 +1,4 @@
-! Copyright (c) 2012-2016, 2019 Harald Klimach <harald@klimachs.de>
+! Copyright (c) 2012-2016, 2019, 2026 Harald Klimach <harald@klimachs.de>
 ! Copyright (c) 2016 Kannan Masilamani <kannan.masilamani@uni-siegen.de>
 !
 ! Parts of this file were written by Harald Klimach for
@@ -87,9 +87,13 @@ contains
       put_conf%in_step = 4
     end if
 
+    iError = 0
+    put_conf%outunit = -1
+    put_conf%externalOpen = .true.
+
     if (present(filename)) then
       put_conf%outunit = newunit()
-      open(unit = put_conf%outunit, file = trim(filename), action = 'write', &
+      open(unit = put_conf%outunit, file = trim(filename), action = 'readwrite', &
         &  status='replace', recl = 360, iostat=iError)
       put_conf%externalOpen = .false.
     else if (present(outUnit)) then
@@ -101,6 +105,9 @@ contains
       end if
       put_conf%externalOpen = .true.
       put_conf%outunit = outUnit
+    else
+      ! Neither filename nor outUnit was provided.
+      iError = -20
     end if
 
     if (present(outstat)) outstat = iError
@@ -122,7 +129,12 @@ contains
     !------------------------------------------------------------------------
     type(aot_out_type), intent(inout)  :: put_conf
     !------------------------------------------------------------------------
-    if ( .not. put_conf%externalOpen ) close( put_conf%outunit )
+    logical :: isOpen
+
+    if (.not. put_conf%externalOpen) then
+      inquire(unit=put_conf%outunit, opened=isOpen)
+      if (isOpen) close( put_conf%outunit )
+    end if
   end subroutine aot_out_close
 ! **************************************************************************** !
 
@@ -279,8 +291,9 @@ contains
     character(len=*), intent(out), optional :: ErrString
 
     logical :: stop_on_error
+    logical :: first_line
     integer :: error
-    integer :: chunk_len, chunk_left, read_len
+    integer :: chunk_len, chunk_left, read_len, needed
     character(len=320) :: err_string
     logical :: unitOpened
     integer :: read_stat
@@ -297,10 +310,14 @@ contains
     if (unitOpened) then
       chunk = ''
       chunk_left = chunk_len
-      rewind(out_conf%outunit)
-      do
+      first_line = .true.
+      rewind(out_conf%outunit, iostat=read_stat)
+      if (read_stat /= 0) then
+        error = read_stat
+        err_string = 'Error rewinding out conf unit'
+      end if
+      do while (error == 0)
         read(out_conf%outunit,'(a)', iostat=read_stat) chunk_line
-        read_len = len(trim(chunk_line))
         if (read_stat /= 0) then
           if (read_stat > 0) then
             error = read_stat
@@ -308,9 +325,17 @@ contains
           end if
           exit ! exit reading
         end if
-        if (chunk_left >= read_len) then
-          chunk_left = chunk_left - len(trim(chunk))
-          chunk =  trim(chunk)//new_line('x')//trim(chunk_line)
+        read_len = len(trim(chunk_line))
+        needed = read_len
+        if (.not. first_line) needed = needed + len(new_line('x'))
+        if (chunk_left >= needed) then
+          if (first_line) then
+            chunk = trim(chunk_line)
+            first_line = .false.
+          else
+            chunk = trim(chunk)//new_line('x')//trim(chunk_line)
+          end if
+          chunk_left = chunk_left - needed
         else
           error = 2
           err_string = 'Reached limit of output string length'
@@ -333,7 +358,7 @@ contains
     if (error /= 0) then
       if (stop_on_error) then
         write(*,*) 'From aot_out_toChunk: '//trim(err_string)
-        STOP
+        STOP 1
       end if
     end if
   end subroutine aot_out_toChunk

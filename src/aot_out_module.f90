@@ -1,4 +1,4 @@
-! Copyright (c) 2012-2014, 2016-2018 Harald Klimach <harald@klimachs.de>
+! Copyright (c) 2012-2014, 2016-2018, 2026 Harald Klimach <harald@klimachs.de>
 ! Copyright (c) 2012 Manuel Hasert <m.hasert@grs-sim.de>
 ! Copyright (c) 2012 Kartik Jain <k.jain@grs-sim.de>
 ! Copyright (c) 2012 Simon Zimny <s.zimny@grs-sim.de>
@@ -92,6 +92,52 @@ module aot_out_module
   private
 
 contains
+
+  !> Escape a string for inclusion in a single-quoted Lua string literal.
+  function escape_lua_string(input) result(escaped)
+    character(len=*), intent(in) :: input
+    character(len=:), allocatable :: escaped
+    character(len=1) :: c
+    integer :: i
+    integer :: pos
+    integer :: n
+
+    n = 0
+    do i=1,len(input)
+      c = input(i:i)
+      if (c == "'" .or. c == achar(92) .or. c == new_line('x') .or. &
+        & c == achar(13) .or. c == achar(9)) then
+        n = n + 2
+      else
+        n = n + 1
+      end if
+    end do
+
+    allocate(character(len=n) :: escaped)
+    pos = 1
+    do i=1,len(input)
+      c = input(i:i)
+      if (c == "'") then
+        escaped(pos:pos+1) = achar(92) // "'"
+        pos = pos + 2
+      else if (c == achar(92)) then
+        escaped(pos:pos+1) = achar(92) // achar(92)
+        pos = pos + 2
+      else if (c == new_line('x')) then
+        escaped(pos:pos+1) = achar(92) // 'n'
+        pos = pos + 2
+      else if (c == achar(13)) then
+        escaped(pos:pos+1) = achar(92) // 'r'
+        pos = pos + 2
+      else if (c == achar(9)) then
+        escaped(pos:pos+1) = achar(92) // 't'
+        pos = pos + 2
+      else
+        escaped(pos:pos) = c
+        pos = pos + 1
+      end if
+    end do
+  end function escape_lua_string
 
 ! *****************************************************************************!
   !>  Put integer variables into the Lua script.
@@ -194,7 +240,7 @@ contains
     call aot_out_breakline(put_conf, advance_previous)
 
     if (present(vname)) then
-      write(put_conf%outunit, fmt="(a,f16.7)", advance=adv_string) &
+      write(put_conf%outunit, fmt="(a,EN16.7)", advance=adv_string) &
         & trim(vname)//" = ", val
     else
       write(put_conf%outunit, fmt="(EN16.7)", advance=adv_string) val
@@ -299,6 +345,7 @@ contains
     logical, optional, intent(in) :: advance_previous
     !------------------------------------------------------------------------
     character(len=3) :: adv_string
+    character(len=:), allocatable :: escaped
     !------------------------------------------------------------------------
 
     if (put_conf%level > 0) then
@@ -311,12 +358,13 @@ contains
 
     call aot_out_breakline(put_conf, advance_previous)
 
+    escaped = escape_lua_string(trim(val))
     if (present(vname)) then
       write(put_conf%outunit, fmt="(a)", advance=adv_string) &
-        & trim(vname)//" = '"//trim(val)//"'"
+        & trim(vname)//" = '"//escaped//"'"
     else
       write(put_conf%outunit, fmt="(a)", advance=adv_string) &
-        &  "'"//trim(val)//"'"
+        &  "'"//escaped//"'"
     end if
 
   end subroutine aot_out_val_string
@@ -358,10 +406,9 @@ contains
     logical :: bline
     !------------------------------------------------------------------------
 
+    mpl = 8
     if (present(max_per_line)) then
-      mpl = max_per_line
-    else
-      mpl = 8
+      if (max_per_line > 0) mpl = max_per_line
     end if
 
     ! Opening the table(subtable for array actually)
@@ -422,10 +469,9 @@ contains
     logical :: bline
     !------------------------------------------------------------------------
 
+    mpl = 8
     if (present(max_per_line)) then
-      mpl = max_per_line
-    else
-      mpl = 8
+      if (max_per_line > 0) mpl = max_per_line
     end if
 
     ! Opening the table(subtable for array actually)
@@ -486,10 +532,9 @@ contains
     logical :: bline
     !------------------------------------------------------------------------
 
+    mpl = 5
     if (present(max_per_line)) then
-      mpl = max_per_line
-    else
-      mpl = 5
+      if (max_per_line > 0) mpl = max_per_line
     end if
 
     ! Opening the table(subtable for array actually)
@@ -550,10 +595,9 @@ contains
     logical :: bline
     !------------------------------------------------------------------------
 
+    mpl = 3
     if (present(max_per_line)) then
-      mpl = max_per_line
-    else
-      mpl = 3
+      if (max_per_line > 0) mpl = max_per_line
     end if
 
     ! Opening the table(subtable for array actually)
@@ -614,10 +658,9 @@ contains
     logical :: bline
     !------------------------------------------------------------------------
 
+    mpl = 10
     if (present(max_per_line)) then
-      mpl = max_per_line
-    else
-      mpl = 10
+      if (max_per_line > 0) mpl = max_per_line
     end if
 
     ! Opening the table(subtable for array actually)
@@ -678,10 +721,9 @@ contains
     logical :: bline
     !------------------------------------------------------------------------
 
+    mpl = 1
     if (present(max_per_line)) then
-      mpl = max_per_line
-    else
-      mpl = 1
+      if (max_per_line > 0) mpl = max_per_line
     end if
 
     ! Opening the table(subtable for array actually)

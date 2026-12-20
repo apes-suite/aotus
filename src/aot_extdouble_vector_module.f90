@@ -1,4 +1,4 @@
-! Copyright (c) 2012-2013, 2015-2016 Harald Klimach <harald@klimachs.de>
+! Copyright (c) 2012-2013, 2015-2016, 2026 Harald Klimach <harald@klimachs.de>
 ! Copyright (c) 2013 James Spencer <j.spencer@imperial.ac.uk>
 ! Copyright (c) 2018 Nick Papior <nickpapior@gmail.com>
 !
@@ -136,7 +136,7 @@ contains
       if (present(key)) then
         ! Get the requeseted global variable
         toptype = flu_getglobal(L, key)
-      else
+      else if (present(pos)) then
         valid_args = .false.
       end if
     end if
@@ -198,7 +198,7 @@ contains
       if (present(key)) then
         ! Get the requeseted global variable
         toptype = flu_getglobal(L, key)
-      else
+      else if (present(pos)) then
         valid_args = .false.
       end if
     end if
@@ -234,56 +234,58 @@ contains
 
     integer :: vect_handle
     integer :: table_len, vect_len, def_len
-    integer :: vect_lb
     integer :: iComp
+    logical :: has_entries
 
     ! Try to interpret the top entry on the stack as a table
     vect_handle = aot_table_top(L=L)
     table_len = aot_table_length(L=L, thandle=vect_handle)
 
     ! The size of the vector is limited by maxlength.
-    vect_len = min(maxlength, table_len)
+    if (maxlength > 0) then
+      vect_len = min(maxlength, table_len)
+    else
+      vect_len = 0
+    end if
 
     ! Find the length of the default value, if it is not provided, its 0.
     def_len = 0
     if (present(default)) def_len = size(default)
 
     ! Now parse the table with the vector entries.
-    if (aot_table_first(L, vect_handle)) then
+    has_entries = .false.
+    if (vect_len > 0) has_entries = aot_table_first(L, vect_handle)
+    if (has_entries) then
       allocate(val(vect_len))
       allocate(errCode(vect_len))
 
       ErrCode = 0
 
-      ! Only if the vector table actually exists, and has at least one entry,
-      ! this parsing has to be done.
-      if (present(default).and.(def_len > 0)) then
-        call aot_top_get_val(val(1), ErrCode(1), L, default(1))
-      else
-        call aot_top_get_val(val(1), ErrCode(1), L)
-      end if
-
-      ! Up to the length of the default value, provide the default settings.
-      do iComp=2,def_len
-        if (.not. flu_next(L, vect_handle)) exit
-        call aot_top_get_val(val(iComp), ErrCode(iComp), L, &
-          &                  default(iComp))
-      end do
-
-      vect_lb = max(2, def_len+1)
-      ! After def_len entries no default values for the components are
-      ! available anymore, proceed without a default setting for the rest.
-      do iComp=vect_lb,vect_len
-        if (.not. flu_next(L, vect_handle)) exit
-        call aot_top_get_val(val(iComp), ErrCode(iComp), L)
+      do iComp=1,vect_len
+        if (iComp <= def_len) then
+          call aot_top_get_val(val(iComp), ErrCode(iComp), L, &
+            &                  default(iComp))
+        else
+          call aot_top_get_val(val(iComp), ErrCode(iComp), L)
+        end if
+        if (iComp < vect_len) then
+          if (.not. flu_next(L, vect_handle)) exit
+        end if
       end do
     else
       ! No vector definition found in the Lua script, use the default.
       if (present(default)) then
-        allocate(val(def_len))
+        if (maxlength > 0) then
+          vect_len = min(maxlength, def_len)
+        else
+          vect_len = 0
+        end if
+        allocate(val(vect_len))
         allocate(errCode(vect_len))
-        val(:) = default
-        ErrCode = ibSet(0, aoterr_NonExistent)
+        if (vect_len > 0) then
+          val(:) = default(:vect_len)
+          ErrCode = ibSet(0, aoterr_NonExistent)
+        end if
       else
         ! No vector definition in the Lua script and no default provided,
         ! return an empty array.
@@ -312,8 +314,8 @@ contains
 
     integer :: vect_handle
     integer :: table_len, vect_len, def_len, val_len
-    integer :: vect_lb
     integer :: iComp
+    logical :: has_entries
 
     ErrCode = 0
 
@@ -326,32 +328,23 @@ contains
 
     ! Find the length of the default value, if it is not provided, its 0.
     def_len = 0
-    if (present(default)) def_len = size(default)
+    if (present(default)) def_len = min(size(default), val_len)
 
     ! Now parse the table with the vector entries.
-    if (aot_table_first(L, vect_handle).and.(vect_len > 0)) then
+    has_entries = .false.
+    if (vect_len > 0) has_entries = aot_table_first(L, vect_handle)
+    if (has_entries) then
 
-      ! Only if the vector table actually exists, and has at least one entry,
-      ! this parsing has to be done.
-      if (present(default).and.(def_len > 0)) then
-        call aot_top_get_val(val(1), ErrCode(1), L, default(1))
-      else
-        call aot_top_get_val(val(1), ErrCode(1), L)
-      end if
-
-      ! Up to the length of the default value, provide the default settings.
-      do iComp=2,def_len
-        if (.not. flu_next(L, vect_handle)) exit
-        call aot_top_get_val(val(iComp), ErrCode(iComp), L, &
-          &                  default(iComp))
-      end do
-
-      vect_lb = max(2, def_len+1)
-      ! After def_len entries no default values for the components are
-      ! available anymore, proceed without a default setting for the rest.
-      do iComp=vect_lb,vect_len
-        if (.not. flu_next(L, vect_handle)) exit
-        call aot_top_get_val(val(iComp), ErrCode(iComp), L)
+      do iComp=1,vect_len
+        if (iComp <= def_len) then
+          call aot_top_get_val(val(iComp), ErrCode(iComp), L, &
+            &                  default(iComp))
+        else
+          call aot_top_get_val(val(iComp), ErrCode(iComp), L)
+        end if
+        if (iComp < vect_len) then
+          if (.not. flu_next(L, vect_handle)) exit
+        end if
       end do
 
       ! If the table in the Lua script is not long enough, fill the remaining
@@ -360,15 +353,14 @@ contains
         ErrCode(iComp) = ibSet(ErrCode(iComp), aoterr_NonExistent)
         val(iComp) = default(iComp)
       end do
-      vect_lb = max(vect_len+1, def_len)
-      do iComp=vect_lb,val_len
+      do iComp=max(vect_len+1, def_len+1),val_len
         ErrCode(iComp) = ibSet(ErrCode(iComp), aoterr_Fatal)
       end do
     else
       ! No vector definition found in the Lua script, use the default.
       ErrCode = ibSet(ErrCode, aoterr_NonExistent)
       if (present(default)) then
-        val(:def_len) = default(:def_len)
+        if (def_len > 0) val(:def_len) = default(:def_len)
         if (def_len < val_len) then
           ErrCode(def_len+1:) = ibSet(ErrCode(def_len+1:), aoterr_Fatal)
         end if
