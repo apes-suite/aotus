@@ -17,16 +17,6 @@ source: true
 externalize: true
 author: APES Team
 github: https://github.com/apes-suite
-exclude: dummy_extdouble_fun_module.f90
-exclude: dummy_extdouble_out_module.f90
-exclude: dummy_extdouble_table_module.f90
-exclude: dummy_extdouble_top_module.f90
-exclude: dummy_extdouble_vector_module.f90
-exclude: dummy_quadruple_fun_module.f90
-exclude: dummy_quadruple_out_module.f90
-exclude: dummy_quadruple_table_module.f90
-exclude: dummy_quadruple_top_module.f90
-exclude: dummy_quadruple_vector_module.f90
 
 Advanced Options and Tables in Universal Scripting
 ==================================================
@@ -46,7 +36,7 @@ Aotus is part of the [APES suite](https://apes-suite.org/).
 How To Build
 ------------
 
-[Waf](http://waf.io/) is used as build system.
+[Waf](http://waf.io/) is the primary build and test system.
 
 Run:
 
@@ -93,62 +83,31 @@ You can get a list of available options by running
 ~~~~~~~~~~~
 
 
-### Build with the smeka system
+### Build with FPM
 
-The Aotus library can also be built by using the provided `Makefile.smeka`,
-which utilizes the [smeka](https://github.com/zerothi/smeka) build system.
+As an alternative to waf, the Aotus library can be built and installed with
+[FPM](https://fpm.fortran-lang.org/). Waf remains the primary build and test
+system; the FPM manifest covers library build and installation only.
 
-This build system requires the compilation in a subdirectory.
-A minimal compilation (defaulting to the GNU compiler suite,
-`gfortran`/`gcc`) is achieved by running:
+To build the library:
 
 ~~~~~{.sh}
-mkdir build
-cd build
-{
-echo 'TOP_DIR = ..'
-echo 'include $(TOP_DIR)/Makefile.smeka'
-} > Makefile
-make
+fpm build
 ~~~~~
 
-and the resulting *libaotus.a* will be put in that directory.
-To control the compiler flags you may create a file `setup.make`,
-which can define the usual `FC`, `FFLAGS`, `CC`, `CFLAGS`, `INCLUDES`
-and `LIBS` variables which are used for compilation, and linking.
-For instance, to compile with just the `-g` flag, you can use:
+To install the library and its module files:
+
 ~~~~~{.sh}
-{
-echo FFLAGS = -g
-echo CFLAGS = -g
-} > setup.make
+fpm install --prefix $HOME/aotus
 ~~~~~
 
-Note that the default compiler is still the GNU suite.
+FPM builds the bundled Lua library and the LuaFortran bindings through local
+dependency packages. The Fortran compiler must support the real kinds used by
+the quadruple and extended-double convenience modules. The complete unit test
+suite is run with waf.
 
-Aotus may be built with two variations of extended precisions. They may
-individually be turned on by setting these variables:
-~~~~~{makefile}
-EXTDOUBLE = 1 # defaults to 0 == do not build with extended double
-QUADRUPLE = 1 # defaults to 0 == do not build with quadruple double
-~~~~~
-
-To install the library together with the modules in a given directory,
-you can run:
-~~~~~{.sh}
-make install PREFIX=$HOME/aotus
-~~~~~
-This will create `bin/`, `include/` and `lib/` directories within the
-`PREFIX` path with the typical libraries and modules.
-
-
-_NOTE_: Currently `liblua.a` is not added to the archive, this may easily be
-achieved by performing this shell command (after having run `make`)
-~~~~~{.sh}
-rm libaotus.a
-ar -ru libaotus.a *.o
-ranlib libaotus.a
-~~~~~
+If you use FPM and waf in the same checkout, you can keep their build trees
+separate by passing `--build-dir build_fpm` to FPM or setting `FPM_BUILD_DIR`.
 
 
 What is Built

@@ -1,6 +1,6 @@
 #! /usr/bin/env python
 # encoding: utf-8
-# Copyright (c) 2011-2013, 2015-2022 Harald Klimach <harald@klimachs.de>
+# Copyright (c) 2011-2013,2015-2022,2026 Harald Klimach <harald@klimachs.de>
 # Copyright (c) 2011 Konstantin Kleinheinz <k.kleinheinz@grs-sim.de>
 # Copyright (c) 2011 Manuel Hasert <m.hasert@grs-sim.de>
 # Copyright (c) 2011 Jens Zudrop <j.zudrop@grs-sim.de>
@@ -35,7 +35,7 @@
 import os
 
 APPNAME = 'aotus'
-VERSION = '1'
+VERSION = '1.1.0'
 
 top = '.'
 out = 'build'
@@ -268,11 +268,11 @@ def build(bld):
         aotus_sources += ['source/quadruple/aot_quadruple_out_module.f90']
         aotus_sources += ['source/quadruple/aot_quadruple_vector_module.f90']
     else:
-        aotus_sources += ['source/quadruple/dummy_quadruple_fun_module.f90']
-        aotus_sources += ['source/quadruple/dummy_quadruple_table_module.f90']
-        aotus_sources += ['source/quadruple/dummy_quadruple_top_module.f90']
-        aotus_sources += ['source/quadruple/dummy_quadruple_out_module.f90']
-        aotus_sources += ['source/quadruple/dummy_quadruple_vector_module.f90']
+        aotus_sources += ['dummy_modules/quadruple/dummy_quadruple_fun_module.f90']
+        aotus_sources += ['dummy_modules/quadruple/dummy_quadruple_table_module.f90']
+        aotus_sources += ['dummy_modules/quadruple/dummy_quadruple_top_module.f90']
+        aotus_sources += ['dummy_modules/quadruple/dummy_quadruple_out_module.f90']
+        aotus_sources += ['dummy_modules/quadruple/dummy_quadruple_vector_module.f90']
 
     if bld.env['fortsupp_xdble_kind'] > 0:
         aotus_sources += ['source/extdouble/aot_extdouble_fun_module.f90']
@@ -281,11 +281,11 @@ def build(bld):
         aotus_sources += ['source/extdouble/aot_extdouble_out_module.f90']
         aotus_sources += ['source/extdouble/aot_extdouble_vector_module.f90']
     else:
-        aotus_sources += ['source/extdouble/dummy_extdouble_fun_module.f90']
-        aotus_sources += ['source/extdouble/dummy_extdouble_table_module.f90']
-        aotus_sources += ['source/extdouble/dummy_extdouble_top_module.f90']
-        aotus_sources += ['source/extdouble/dummy_extdouble_out_module.f90']
-        aotus_sources += ['source/extdouble/dummy_extdouble_vector_module.f90']
+        aotus_sources += ['dummy_modules/extdouble/dummy_extdouble_fun_module.f90']
+        aotus_sources += ['dummy_modules/extdouble/dummy_extdouble_table_module.f90']
+        aotus_sources += ['dummy_modules/extdouble/dummy_extdouble_top_module.f90']
+        aotus_sources += ['dummy_modules/extdouble/dummy_extdouble_out_module.f90']
+        aotus_sources += ['dummy_modules/extdouble/dummy_extdouble_vector_module.f90']
 
     if bld.cmd == 'docu':
         from waflib.extras.make_fordoc import gendoc
