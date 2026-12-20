@@ -29,8 +29,7 @@
 ! **************************************************************************** !
 
 !> This module provides a direct translation of some
-!! Lua 5.5.1
-!! C-Interfaces to Fortran 2003 interfaces using the
+!! Lua 5.5.1 C-Interfaces to Fortran 2003 interfaces using the
 !! ISO_C_BINDING facilities.
 module lua_fif
   use, intrinsic :: iso_c_binding
@@ -262,6 +261,368 @@ module lua_fif
       integer(c_int) :: lua_getmetatable
     end function lua_getmetatable
 
+    function lua_absindex(L, idx) bind(c, name="lua_absindex")
+      use, intrinsic :: iso_c_binding
+      type(c_ptr), value :: L
+      integer(kind=c_int), value :: idx
+      integer(kind=c_int) :: lua_absindex
+    end function lua_absindex
+
+    subroutine lua_arith(L, op) bind(c, name="lua_arith")
+      use, intrinsic :: iso_c_binding
+      type(c_ptr), value :: L
+      integer(kind=c_int), value :: op
+    end subroutine lua_arith
+
+    function lua_checkstack(L, n) bind(c, name="lua_checkstack")
+      use, intrinsic :: iso_c_binding
+      type(c_ptr), value :: L
+      integer(kind=c_int), value :: n
+      integer(kind=c_int) :: lua_checkstack
+    end function lua_checkstack
+
+    subroutine lua_closeslot(L, idx) bind(c, name="lua_closeslot")
+      use, intrinsic :: iso_c_binding
+      type(c_ptr), value :: L
+      integer(kind=c_int), value :: idx
+    end subroutine lua_closeslot
+
+    function lua_closethread(L, from) bind(c, name="lua_closethread")
+      use, intrinsic :: iso_c_binding
+      type(c_ptr), value :: L
+      type(c_ptr), value :: from
+      integer(kind=c_int) :: lua_closethread
+    end function lua_closethread
+
+    function lua_compare(L, idx1, idx2, op) bind(c, name="lua_compare")
+      use, intrinsic :: iso_c_binding
+      type(c_ptr), value :: L
+      integer(kind=c_int), value :: idx1
+      integer(kind=c_int), value :: idx2
+      integer(kind=c_int), value :: op
+      integer(kind=c_int) :: lua_compare
+    end function lua_compare
+
+    subroutine lua_concat(L, n) bind(c, name="lua_concat")
+      use, intrinsic :: iso_c_binding
+      type(c_ptr), value :: L
+      integer(kind=c_int), value :: n
+    end subroutine lua_concat
+
+    subroutine lua_copy(L, fromidx, toidx) bind(c, name="lua_copy")
+      use, intrinsic :: iso_c_binding
+      type(c_ptr), value :: L
+      integer(kind=c_int), value :: fromidx
+      integer(kind=c_int), value :: toidx
+    end subroutine lua_copy
+
+    function lua_error(L) bind(c, name="lua_error")
+      use, intrinsic :: iso_c_binding
+      type(c_ptr), value :: L
+      integer(kind=c_int) :: lua_error
+    end function lua_error
+
+    function lua_gethookcount(L) bind(c, name="lua_gethookcount")
+      use, intrinsic :: iso_c_binding
+      type(c_ptr), value :: L
+      integer(kind=c_int) :: lua_gethookcount
+    end function lua_gethookcount
+
+    function lua_gethookmask(L) bind(c, name="lua_gethookmask")
+      use, intrinsic :: iso_c_binding
+      type(c_ptr), value :: L
+      integer(kind=c_int) :: lua_gethookmask
+    end function lua_gethookmask
+
+    function lua_geti(L, idx, n) bind(c, name="lua_geti")
+      use, intrinsic :: iso_c_binding
+      use lua_parameters, only: lua_int
+      type(c_ptr), value :: L
+      integer(kind=c_int), value :: idx
+      integer(kind=lua_int), value :: n
+      integer(kind=c_int) :: lua_geti
+    end function lua_geti
+
+    function lua_getiuservalue(L, idx, n) bind(c, name="lua_getiuservalue")
+      use, intrinsic :: iso_c_binding
+      type(c_ptr), value :: L
+      integer(kind=c_int), value :: idx
+      integer(kind=c_int), value :: n
+      integer(kind=c_int) :: lua_getiuservalue
+    end function lua_getiuservalue
+
+    function lua_getupvalue(L, funcindex, n) bind(c, name="lua_getupvalue")
+      use, intrinsic :: iso_c_binding
+      type(c_ptr), value :: L
+      integer(kind=c_int), value :: funcindex
+      integer(kind=c_int), value :: n
+      type(c_ptr) :: lua_getupvalue
+    end function lua_getupvalue
+
+    function lua_iscfunction(L, idx) bind(c, name="lua_iscfunction")
+      use, intrinsic :: iso_c_binding
+      type(c_ptr), value :: L
+      integer(kind=c_int), value :: idx
+      integer(kind=c_int) :: lua_iscfunction
+    end function lua_iscfunction
+
+    function lua_isinteger(L, idx) bind(c, name="lua_isinteger")
+      use, intrinsic :: iso_c_binding
+      type(c_ptr), value :: L
+      integer(kind=c_int), value :: idx
+      integer(kind=c_int) :: lua_isinteger
+    end function lua_isinteger
+
+    function lua_isuserdata(L, idx) bind(c, name="lua_isuserdata")
+      use, intrinsic :: iso_c_binding
+      type(c_ptr), value :: L
+      integer(kind=c_int), value :: idx
+      integer(kind=c_int) :: lua_isuserdata
+    end function lua_isuserdata
+
+    function lua_isyieldable(L) bind(c, name="lua_isyieldable")
+      use, intrinsic :: iso_c_binding
+      type(c_ptr), value :: L
+      integer(kind=c_int) :: lua_isyieldable
+    end function lua_isyieldable
+
+    subroutine lua_len(L, idx) bind(c, name="lua_len")
+      use, intrinsic :: iso_c_binding
+      type(c_ptr), value :: L
+      integer(kind=c_int), value :: idx
+    end subroutine lua_len
+
+    function lua_newstate(f, ud, seed) bind(c, name="lua_newstate")
+      use, intrinsic :: iso_c_binding
+      type(c_funptr), value :: f
+      type(c_ptr), value :: ud
+      integer(kind=c_int), value :: seed
+      type(c_ptr) :: lua_newstate
+    end function lua_newstate
+
+    function lua_newthread(L) bind(c, name="lua_newthread")
+      use, intrinsic :: iso_c_binding
+      type(c_ptr), value :: L
+      type(c_ptr) :: lua_newthread
+    end function lua_newthread
+
+    function lua_newuserdatauv(L, sz, nuvalue) &
+      &          bind(c, name="lua_newuserdatauv")
+      use, intrinsic :: iso_c_binding
+      type(c_ptr), value :: L
+      integer(kind=c_size_t), value :: sz
+      integer(kind=c_int), value :: nuvalue
+      type(c_ptr) :: lua_newuserdatauv
+    end function lua_newuserdatauv
+
+    function lua_numbertocstring(L, idx, buff) &
+      &          bind(c, name="lua_numbertocstring")
+      use, intrinsic :: iso_c_binding
+      type(c_ptr), value :: L
+      integer(kind=c_int), value :: idx
+      character(kind=c_char), dimension(*) :: buff
+      integer(kind=c_int) :: lua_numbertocstring
+    end function lua_numbertocstring
+
+    function lua_pushstring(L, s) bind(c, name="lua_pushstring")
+      use, intrinsic :: iso_c_binding
+      type(c_ptr), value :: L
+      character(kind=c_char), dimension(*) :: s
+      type(c_ptr) :: lua_pushstring
+    end function lua_pushstring
+
+    !> Variant of lua_pushstring that can pass c_ptr, include C_NULL_PTR to push nil.
+    function lua_pushstring_ptr(L, s) bind(c, name="lua_pushstring")
+      use, intrinsic :: iso_c_binding
+      type(c_ptr), value :: L
+      type(c_ptr), value :: s
+      type(c_ptr) :: lua_pushstring_ptr
+    end function lua_pushstring_ptr
+
+    function lua_pushthread(L) bind(c, name="lua_pushthread")
+      use, intrinsic :: iso_c_binding
+      type(c_ptr), value :: L
+      integer(kind=c_int) :: lua_pushthread
+    end function lua_pushthread
+
+    function lua_rawequal(L, idx1, idx2) bind(c, name="lua_rawequal")
+      use, intrinsic :: iso_c_binding
+      type(c_ptr), value :: L
+      integer(kind=c_int), value :: idx1
+      integer(kind=c_int), value :: idx2
+      integer(kind=c_int) :: lua_rawequal
+    end function lua_rawequal
+
+    function lua_rawget(L, idx) bind(c, name="lua_rawget")
+      use, intrinsic :: iso_c_binding
+      type(c_ptr), value :: L
+      integer(kind=c_int), value :: idx
+      integer(kind=c_int) :: lua_rawget
+    end function lua_rawget
+
+    function lua_rawgetp(L, idx, p) bind(c, name="lua_rawgetp")
+      use, intrinsic :: iso_c_binding
+      type(c_ptr), value :: L
+      integer(kind=c_int), value :: idx
+      type(c_ptr), value :: p
+      integer(kind=c_int) :: lua_rawgetp
+    end function lua_rawgetp
+
+    function lua_rawlen(L, idx) bind(c, name="lua_rawlen")
+      use, intrinsic :: iso_c_binding
+      use lua_parameters, only: lua_int
+      type(c_ptr), value :: L
+      integer(kind=c_int), value :: idx
+      integer(kind=lua_int) :: lua_rawlen
+    end function lua_rawlen
+
+    subroutine lua_rawset(L, idx) bind(c, name="lua_rawset")
+      use, intrinsic :: iso_c_binding
+      type(c_ptr), value :: L
+      integer(kind=c_int), value :: idx
+    end subroutine lua_rawset
+
+    subroutine lua_rawseti(L, idx, n) bind(c, name="lua_rawseti")
+      use, intrinsic :: iso_c_binding
+      use lua_parameters, only: lua_int
+      type(c_ptr), value :: L
+      integer(kind=c_int), value :: idx
+      integer(kind=lua_int), value :: n
+    end subroutine lua_rawseti
+
+    subroutine lua_rawsetp(L, idx, p) bind(c, name="lua_rawsetp")
+      use, intrinsic :: iso_c_binding
+      type(c_ptr), value :: L
+      integer(kind=c_int), value :: idx
+      type(c_ptr), value :: p
+    end subroutine lua_rawsetp
+
+    subroutine lua_setallocf(L, f, ud) bind(c, name="lua_setallocf")
+      use, intrinsic :: iso_c_binding
+      type(c_ptr), value :: L
+      type(c_funptr), value :: f
+      type(c_ptr), value :: ud
+    end subroutine lua_setallocf
+
+    subroutine lua_seti(L, idx, n) bind(c, name="lua_seti")
+      use, intrinsic :: iso_c_binding
+      use lua_parameters, only: lua_int
+      type(c_ptr), value :: L
+      integer(kind=c_int), value :: idx
+      integer(kind=lua_int), value :: n
+    end subroutine lua_seti
+
+    function lua_setiuservalue(L, idx, n) bind(c, name="lua_setiuservalue")
+      use, intrinsic :: iso_c_binding
+      type(c_ptr), value :: L
+      integer(kind=c_int), value :: idx
+      integer(kind=c_int), value :: n
+      integer(kind=c_int) :: lua_setiuservalue
+    end function lua_setiuservalue
+
+    function lua_setmetatable(L, objindex) bind(c, name="lua_setmetatable")
+      use, intrinsic :: iso_c_binding
+      type(c_ptr), value :: L
+      integer(kind=c_int), value :: objindex
+      integer(kind=c_int) :: lua_setmetatable
+    end function lua_setmetatable
+
+    function lua_setupvalue(L, funcindex, n) bind(c, name="lua_setupvalue")
+      use, intrinsic :: iso_c_binding
+      type(c_ptr), value :: L
+      integer(kind=c_int), value :: funcindex
+      integer(kind=c_int), value :: n
+      type(c_ptr) :: lua_setupvalue
+    end function lua_setupvalue
+
+    function lua_status(L) bind(c, name="lua_status")
+      use, intrinsic :: iso_c_binding
+      type(c_ptr), value :: L
+      integer(kind=c_int) :: lua_status
+    end function lua_status
+
+    function lua_stringtonumber(L, s) bind(c, name="lua_stringtonumber")
+      use, intrinsic :: iso_c_binding
+      type(c_ptr), value :: L
+      character(kind=c_char), dimension(*) :: s
+      integer(kind=c_size_t) :: lua_stringtonumber
+    end function lua_stringtonumber
+
+    function lua_tocfunction(L, idx) bind(c, name="lua_tocfunction")
+      use, intrinsic :: iso_c_binding
+      type(c_ptr), value :: L
+      integer(kind=c_int), value :: idx
+      type(c_funptr) :: lua_tocfunction
+    end function lua_tocfunction
+
+    subroutine lua_toclose(L, idx) bind(c, name="lua_toclose")
+      use, intrinsic :: iso_c_binding
+      type(c_ptr), value :: L
+      integer(kind=c_int), value :: idx
+    end subroutine lua_toclose
+
+    function lua_tointegerx(L, idx, isnum) bind(c, name="lua_tointegerx")
+      use, intrinsic :: iso_c_binding
+      use lua_parameters, only: lua_int
+      type(c_ptr), value :: L
+      integer(kind=c_int), value :: idx
+      integer(kind=c_int) :: isnum
+      integer(kind=lua_int) :: lua_tointegerx
+    end function lua_tointegerx
+
+    function lua_tothread(L, idx) bind(c, name="lua_tothread")
+      use, intrinsic :: iso_c_binding
+      type(c_ptr), value :: L
+      integer(kind=c_int), value :: idx
+      type(c_ptr) :: lua_tothread
+    end function lua_tothread
+
+    function lua_typename(L, tp) bind(c, name="lua_typename")
+      use, intrinsic :: iso_c_binding
+      type(c_ptr), value :: L
+      integer(kind=c_int), value :: tp
+      type(c_ptr) :: lua_typename
+    end function lua_typename
+
+    function lua_upvalueid(L, fidx, n) bind(c, name="lua_upvalueid")
+      use, intrinsic :: iso_c_binding
+      type(c_ptr), value :: L
+      integer(kind=c_int), value :: fidx
+      integer(kind=c_int), value :: n
+      type(c_ptr) :: lua_upvalueid
+    end function lua_upvalueid
+
+    subroutine lua_upvaluejoin(L, fidx1, n1, fidx2, n2) &
+      &          bind(c, name="lua_upvaluejoin")
+      use, intrinsic :: iso_c_binding
+      type(c_ptr), value :: L
+      integer(kind=c_int), value :: fidx1
+      integer(kind=c_int), value :: n1
+      integer(kind=c_int), value :: fidx2
+      integer(kind=c_int), value :: n2
+    end subroutine lua_upvaluejoin
+
+    function lua_version(L) bind(c, name="lua_version")
+      use, intrinsic :: iso_c_binding
+      use lua_parameters, only: lua_num
+      type(c_ptr), value :: L
+      real(kind=lua_num) :: lua_version
+    end function lua_version
+
+    subroutine lua_warning(L, msg, tocont) bind(c, name="lua_warning")
+      use, intrinsic :: iso_c_binding
+      type(c_ptr), value :: L
+      character(kind=c_char), dimension(*) :: msg
+      integer(kind=c_int), value :: tocont
+    end subroutine lua_warning
+
+    subroutine lua_xmove(from, to, n) bind(c, name="lua_xmove")
+      use, intrinsic :: iso_c_binding
+      type(c_ptr), value :: from
+      type(c_ptr), value :: to
+      integer(kind=c_int), value :: n
+    end subroutine lua_xmove
+
   end interface
   ! !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! !
   ! !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! !
@@ -352,6 +713,310 @@ module lua_fif
       integer(kind=c_int), value :: t
       integer(kind=c_int) :: luaL_ref
     end function luaL_ref
+
+    function luaL_alloc(ud, ptr, osize, nsize) bind(c, name="luaL_alloc")
+      use, intrinsic :: iso_c_binding
+      type(c_ptr), value :: ud
+      type(c_ptr), value :: ptr
+      integer(kind=c_size_t), value :: osize
+      integer(kind=c_size_t), value :: nsize
+      type(c_ptr) :: luaL_alloc
+    end function luaL_alloc
+
+    function luaL_argerror(L, arg, extramsg) bind(c, name="luaL_argerror")
+      use, intrinsic :: iso_c_binding
+      type(c_ptr), value :: L
+      integer(kind=c_int), value :: arg
+      character(kind=c_char), dimension(*) :: extramsg
+      integer(kind=c_int) :: luaL_argerror
+    end function luaL_argerror
+
+    function luaL_callmeta(L, obj, e) bind(c, name="luaL_callmeta")
+      use, intrinsic :: iso_c_binding
+      type(c_ptr), value :: L
+      integer(kind=c_int), value :: obj
+      character(kind=c_char), dimension(*) :: e
+      integer(kind=c_int) :: luaL_callmeta
+    end function luaL_callmeta
+
+    subroutine luaL_checkany(L, arg) bind(c, name="luaL_checkany")
+      use, intrinsic :: iso_c_binding
+      type(c_ptr), value :: L
+      integer(kind=c_int), value :: arg
+    end subroutine luaL_checkany
+
+    function luaL_checkinteger(L, arg) bind(c, name="luaL_checkinteger")
+      use, intrinsic :: iso_c_binding
+      use lua_parameters, only: lua_int
+      type(c_ptr), value :: L
+      integer(kind=c_int), value :: arg
+      integer(kind=lua_int) :: luaL_checkinteger
+    end function luaL_checkinteger
+
+    function luaL_checklstring(L, arg, length) bind(c, name="luaL_checklstring")
+      use, intrinsic :: iso_c_binding
+      type(c_ptr), value :: L
+      integer(kind=c_int), value :: arg
+      integer(kind=c_size_t) :: length
+      type(c_ptr) :: luaL_checklstring
+    end function luaL_checklstring
+
+    function luaL_checknumber(L, arg) bind(c, name="luaL_checknumber")
+      use, intrinsic :: iso_c_binding
+      use lua_parameters, only: lua_num
+      type(c_ptr), value :: L
+      integer(kind=c_int), value :: arg
+      real(kind=lua_num) :: luaL_checknumber
+    end function luaL_checknumber
+
+    subroutine luaL_checkstack(L, sz, msg) bind(c, name="luaL_checkstack")
+      use, intrinsic :: iso_c_binding
+      type(c_ptr), value :: L
+      integer(kind=c_int), value :: sz
+      character(kind=c_char), dimension(*) :: msg
+    end subroutine luaL_checkstack
+
+    !> Variant of luaL_checkstack that can pass c_ptr, include C_NULL_PTR
+    !! for msg.
+    subroutine luaL_checkstack_ptr(L, sz, msg) bind(c, name="luaL_checkstack")
+      use, intrinsic :: iso_c_binding
+      type(c_ptr), value :: L
+      integer(kind=c_int), value :: sz
+      type(c_ptr), value :: msg
+    end subroutine luaL_checkstack_ptr
+
+    subroutine luaL_checktype(L, arg, t) bind(c, name="luaL_checktype")
+      use, intrinsic :: iso_c_binding
+      type(c_ptr), value :: L
+      integer(kind=c_int), value :: arg
+      integer(kind=c_int), value :: t
+    end subroutine luaL_checktype
+
+    function luaL_checkudata(L, ud, tname) bind(c, name="luaL_checkudata")
+      use, intrinsic :: iso_c_binding
+      type(c_ptr), value :: L
+      integer(kind=c_int), value :: ud
+      character(kind=c_char), dimension(*) :: tname
+      type(c_ptr) :: luaL_checkudata
+    end function luaL_checkudata
+
+    subroutine luaL_checkversion_(L, ver, sz) bind(c, name="luaL_checkversion_")
+      use, intrinsic :: iso_c_binding
+      use lua_parameters, only: lua_num
+      type(c_ptr), value :: L
+      real(kind=lua_num), value :: ver
+      integer(kind=c_size_t), value :: sz
+    end subroutine luaL_checkversion_
+
+    function luaL_execresult(L, stat) bind(c, name="luaL_execresult")
+      use, intrinsic :: iso_c_binding
+      type(c_ptr), value :: L
+      integer(kind=c_int), value :: stat
+      integer(kind=c_int) :: luaL_execresult
+    end function luaL_execresult
+
+    function luaL_fileresult(L, stat, fname) bind(c, name="luaL_fileresult")
+      use, intrinsic :: iso_c_binding
+      type(c_ptr), value :: L
+      integer(kind=c_int), value :: stat
+      character(kind=c_char), dimension(*) :: fname
+      integer(kind=c_int) :: luaL_fileresult
+    end function luaL_fileresult
+
+    !> Variant of luaL_fileresult that can pass c_ptr, including C_NULL_PTR for
+    !! fname.
+    function luaL_fileresult_ptr(L, stat, fname) &
+      &        bind(c, name="luaL_fileresult")
+      use, intrinsic :: iso_c_binding
+      type(c_ptr), value :: L
+      integer(kind=c_int), value :: stat
+      type(c_ptr), value :: fname
+      integer(kind=c_int) :: luaL_fileresult_ptr
+    end function luaL_fileresult_ptr
+
+    function luaL_getmetafield(L, obj, e) bind(c, name="luaL_getmetafield")
+      use, intrinsic :: iso_c_binding
+      type(c_ptr), value :: L
+      integer(kind=c_int), value :: obj
+      character(kind=c_char), dimension(*) :: e
+      integer(kind=c_int) :: luaL_getmetafield
+    end function luaL_getmetafield
+
+    function luaL_getsubtable(L, idx, fname) bind(c, name="luaL_getsubtable")
+      use, intrinsic :: iso_c_binding
+      type(c_ptr), value :: L
+      integer(kind=c_int), value :: idx
+      character(kind=c_char), dimension(*) :: fname
+      integer(kind=c_int) :: luaL_getsubtable
+    end function luaL_getsubtable
+
+    function luaL_gsub(L, s, p, r) bind(c, name="luaL_gsub")
+      use, intrinsic :: iso_c_binding
+      type(c_ptr), value :: L
+      character(kind=c_char), dimension(*) :: s
+      character(kind=c_char), dimension(*) :: p
+      character(kind=c_char), dimension(*) :: r
+      type(c_ptr) :: luaL_gsub
+    end function luaL_gsub
+
+    function luaL_len(L, idx) bind(c, name="luaL_len")
+      use, intrinsic :: iso_c_binding
+      use lua_parameters, only: lua_int
+      type(c_ptr), value :: L
+      integer(kind=c_int), value :: idx
+      integer(kind=lua_int) :: luaL_len
+    end function luaL_len
+
+    function luaL_makeseed(L) bind(c, name="luaL_makeseed")
+      use, intrinsic :: iso_c_binding
+      type(c_ptr), value :: L
+      integer(kind=c_int) :: luaL_makeseed
+    end function luaL_makeseed
+
+    function luaL_optinteger(L, arg, def) bind(c, name="luaL_optinteger")
+      use, intrinsic :: iso_c_binding
+      use lua_parameters, only: lua_int
+      type(c_ptr), value :: L
+      integer(kind=c_int), value :: arg
+      integer(kind=lua_int), value :: def
+      integer(kind=lua_int) :: luaL_optinteger
+    end function luaL_optinteger
+
+    function luaL_optnumber(L, arg, def) bind(c, name="luaL_optnumber")
+      use, intrinsic :: iso_c_binding
+      use lua_parameters, only: lua_num
+      type(c_ptr), value :: L
+      integer(kind=c_int), value :: arg
+      real(kind=lua_num), value :: def
+      real(kind=lua_num) :: luaL_optnumber
+    end function luaL_optnumber
+
+    function luaL_testudata(L, ud, tname) bind(c, name="luaL_testudata")
+      use, intrinsic :: iso_c_binding
+      type(c_ptr), value :: L
+      integer(kind=c_int), value :: ud
+      character(kind=c_char), dimension(*) :: tname
+      type(c_ptr) :: luaL_testudata
+    end function luaL_testudata
+
+    function luaL_tolstring(L, idx, len) bind(c, name="luaL_tolstring")
+      use, intrinsic :: iso_c_binding
+      type(c_ptr), value :: L
+      integer(kind=c_int), value :: idx
+      integer(kind=c_size_t) :: len
+      type(c_ptr) :: luaL_tolstring
+    end function luaL_tolstring
+
+    subroutine luaL_traceback(L, L1, msg, level) bind(c, name="luaL_traceback")
+      use, intrinsic :: iso_c_binding
+      type(c_ptr), value :: L
+      type(c_ptr), value :: L1
+      character(kind=c_char), dimension(*) :: msg
+      integer(kind=c_int), value :: level
+    end subroutine luaL_traceback
+
+    !> Variant of luaL_traceback that can pass c_ptr, including C_NULL_PTR for
+    !! msg.
+    subroutine luaL_traceback_ptr(L, L1, msg, level) &
+      &          bind(c, name="luaL_traceback")
+      use, intrinsic :: iso_c_binding
+      type(c_ptr), value :: L
+      type(c_ptr), value :: L1
+      type(c_ptr), value :: msg
+      integer(kind=c_int), value :: level
+    end subroutine luaL_traceback_ptr
+
+    function luaL_typeerror(L, arg, tname) bind(c, name="luaL_typeerror")
+      use, intrinsic :: iso_c_binding
+      type(c_ptr), value :: L
+      integer(kind=c_int), value :: arg
+      character(kind=c_char), dimension(*) :: tname
+      integer(kind=c_int) :: luaL_typeerror
+    end function luaL_typeerror
+
+    subroutine luaL_unref(L, t, ref) bind(c, name="luaL_unref")
+      use, intrinsic :: iso_c_binding
+      type(c_ptr), value :: L
+      integer(kind=c_int), value :: t
+      integer(kind=c_int), value :: ref
+    end subroutine luaL_unref
+
+    subroutine luaL_where(L, lvl) bind(c, name="luaL_where")
+      use, intrinsic :: iso_c_binding
+      type(c_ptr), value :: L
+      integer(kind=c_int), value :: lvl
+    end subroutine luaL_where
+
+  end interface
+  ! !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! !
+  ! !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! !
+
+
+
+  ! !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! !
+  ! Lua standard library opening interfaces
+  ! !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! !
+  interface
+
+    function luaopen_base(L) bind(c, name="luaopen_base")
+      use, intrinsic :: iso_c_binding
+      type(c_ptr), value :: L
+      integer(kind=c_int) :: luaopen_base
+    end function luaopen_base
+
+    function luaopen_package(L) bind(c, name="luaopen_package")
+      use, intrinsic :: iso_c_binding
+      type(c_ptr), value :: L
+      integer(kind=c_int) :: luaopen_package
+    end function luaopen_package
+
+    function luaopen_coroutine(L) bind(c, name="luaopen_coroutine")
+      use, intrinsic :: iso_c_binding
+      type(c_ptr), value :: L
+      integer(kind=c_int) :: luaopen_coroutine
+    end function luaopen_coroutine
+
+    function luaopen_debug(L) bind(c, name="luaopen_debug")
+      use, intrinsic :: iso_c_binding
+      type(c_ptr), value :: L
+      integer(kind=c_int) :: luaopen_debug
+    end function luaopen_debug
+
+    function luaopen_io(L) bind(c, name="luaopen_io")
+      use, intrinsic :: iso_c_binding
+      type(c_ptr), value :: L
+      integer(kind=c_int) :: luaopen_io
+    end function luaopen_io
+
+    function luaopen_math(L) bind(c, name="luaopen_math")
+      use, intrinsic :: iso_c_binding
+      type(c_ptr), value :: L
+      integer(kind=c_int) :: luaopen_math
+    end function luaopen_math
+
+    function luaopen_os(L) bind(c, name="luaopen_os")
+      use, intrinsic :: iso_c_binding
+      type(c_ptr), value :: L
+      integer(kind=c_int) :: luaopen_os
+    end function luaopen_os
+
+    function luaopen_string(L) bind(c, name="luaopen_string")
+      use, intrinsic :: iso_c_binding
+      type(c_ptr), value :: L
+      integer(kind=c_int) :: luaopen_string
+    end function luaopen_string
+
+    function luaopen_table(L) bind(c, name="luaopen_table")
+      use, intrinsic :: iso_c_binding
+      type(c_ptr), value :: L
+      integer(kind=c_int) :: luaopen_table
+    end function luaopen_table
+
+    function luaopen_utf8(L) bind(c, name="luaopen_utf8")
+      use, intrinsic :: iso_c_binding
+      type(c_ptr), value :: L
+      integer(kind=c_int) :: luaopen_utf8
+    end function luaopen_utf8
 
   end interface
   ! !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! !

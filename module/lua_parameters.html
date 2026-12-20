@@ -96,7 +96,7 @@
 
             <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
               <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
-                 title=" 2.0% of total for modules and submodules.">92 statements</a>
+                 title=" 1.9% of total for modules and submodules.">98 statements</a>
             </li>
 
             <li class="list-inline-item" id="source-file">
@@ -140,6 +140,12 @@
             <a class="list-group-item" href="../module/lua_parameters.html#variable-lua_int">lua_int</a>
             <a class="list-group-item" href="../module/lua_parameters.html#variable-lua_num">lua_num</a>
             <a class="list-group-item" href="../module/lua_parameters.html#variable-lua_kcontext">lua_kcontext</a>
+            <a class="list-group-item" href="../module/lua_parameters.html#variable-lua_version_major_n">LUA_VERSION_MAJOR_N</a>
+            <a class="list-group-item" href="../module/lua_parameters.html#variable-lua_version_minor_n">LUA_VERSION_MINOR_N</a>
+            <a class="list-group-item" href="../module/lua_parameters.html#variable-lua_version_release_n">LUA_VERSION_RELEASE_N</a>
+            <a class="list-group-item" href="../module/lua_parameters.html#variable-lua_version_num">LUA_VERSION_NUM</a>
+            <a class="list-group-item" href="../module/lua_parameters.html#variable-lua_version_release_num">LUA_VERSION_RELEASE_NUM</a>
+            <a class="list-group-item" href="../module/lua_parameters.html#variable-lual_numsizes">LUAL_NUMSIZES</a>
             <a class="list-group-item" href="../module/lua_parameters.html#variable-lua_tnone">LUA_TNONE</a>
             <a class="list-group-item" href="../module/lua_parameters.html#variable-lua_tnil">LUA_TNIL</a>
             <a class="list-group-item" href="../module/lua_parameters.html#variable-lua_tboolean">LUA_TBOOLEAN</a>
@@ -1181,6 +1187,108 @@ parameter
             <td><strong>lua_kcontext</strong></td>
 <td> =</td>
                 <td>c_intptr_t</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-lua_version_major_n"></span>
+              integer(kind=c_int),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>LUA_VERSION_MAJOR_N</strong></td>
+<td> =</td>
+                <td>5</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-lua_version_minor_n"></span>
+              integer(kind=c_int),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>LUA_VERSION_MINOR_N</strong></td>
+<td> =</td>
+                <td>5</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-lua_version_release_n"></span>
+              integer(kind=c_int),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>LUA_VERSION_RELEASE_N</strong></td>
+<td> =</td>
+                <td>1</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-lua_version_num"></span>
+              integer(kind=c_int),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>LUA_VERSION_NUM</strong></td>
+<td> =</td>
+                <td>505</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-lua_version_release_num"></span>
+              integer(kind=c_int),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>LUA_VERSION_RELEASE_NUM</strong></td>
+<td> =</td>
+                <td>50501</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-lual_numsizes"></span>
+              integer(kind=c_size_t),
+            </td>
+              <td>public,</td>
+            <td>
+parameter               
+            </td>
+            <td>::</td>
+            <td><strong>LUAL_NUMSIZES</strong></td>
+<td> =</td>
+                <td>16_c_size_t*int(storage_size(0_lua_int)/8, c_size_t)+int(storage_size(0.0_lua_num)/8, c_size_t)</td>
             <td>
                 
             </td>
@@ -2656,13 +2764,13 @@ parameter
             <p>
               Aotus
  was developed by APES Team<br>              &copy; 2026 <a rel="license" href="https://opensource.org/licenses/MIT">MIT</a>
-<br /><small>0ac7788c9eba</small></p>
+<br /><small>19736cacfb58</small></p>
           </div>
           <div class="col">
             <p class="text-end">
               Documentation generated by
               <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
- on 2026-12-19T15:35:12.518077+0000             </p>
+ on 2026-12-20T13:08:02.300204+0000             </p>
           </div>
         </div>
         <br>

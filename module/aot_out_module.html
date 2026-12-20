@@ -96,7 +96,7 @@
 
             <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
               <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
-                 title=" 6.5% of total for modules and submodules.">300 statements</a>
+                 title=" 5.8% of total for modules and submodules.">300 statements</a>
             </li>
 
             <li class="list-inline-item" id="source-file">
@@ -144,7 +144,7 @@
       </a>
       <div id="inters-0" class="collapse">
         <div class="list-group list-group-flush">
-            <a class="list-group-item" href="../module/aot_out_module.html#interface-aot_out_val">aot_out_val</a>
+            <a class="list-group-item" href="../module/aot_out_module.html#interface-aot_out_val~2">aot_out_val</a>
         </div>
       </div>
     </div>
@@ -204,9 +204,9 @@ flu_kinds_module without the Lua library.</p>
             <li class="list-group-item">
               <ul class="list-inline">
                   <li class="list-inline-item"><a href='aot_out_general_module.html'>aot_out_general_module</a></li>
-                  <li class="list-inline-item"><a href='aot_quadruple_out_module.html'>aot_quadruple_out_module</a></li>
                   <li class="list-inline-item"><a href='flu_kinds_module.html'>flu_kinds_module</a></li>
                   <li class="list-inline-item"><a href='aot_extdouble_out_module.html'>aot_extdouble_out_module</a></li>
+                  <li class="list-inline-item"><a href='aot_quadruple_out_module.html'>aot_quadruple_out_module</a></li>
               </ul>
             </li>
             <li class="list-group-item">
@@ -559,8 +559,8 @@ modules which it uses.
           <h2>Interfaces</h2>
               <div class="card">
     <div class="card-header bg-light codesum">
-      <span class="anchor" id="interface-aot_out_val"></span>
-      <h3>public        interface <a href='../interface/aot_out_val.html'>aot_out_val</a> 
+      <span class="anchor" id="interface-aot_out_val~2"></span>
+      <h3>public        interface <a href='../interface/aot_out_val~2.html'>aot_out_val</a> 
       </h3>
     </div>
       <div class="card-body">
@@ -601,180 +601,6 @@ previous entry, you have to set advance_previous=.false.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-put_conf"></span>
-              type(<a href='../type/aot_out_type.html'>aot_out_type</a>),
-            </td>
-<td>intent(inout)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>put_conf</strong></td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-val"></span>
-              integer(kind=int_k),
-            </td>
-<td>intent(in)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>val</strong></td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-vname"></span>
-              character(len=*),
-            </td>
-<td>intent(in),</td>
-              <td>optional</td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>vname</strong></td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-advance_previous"></span>
-              logical,
-            </td>
-<td>intent(in),</td>
-              <td>optional</td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>advance_previous</strong></td>
-            <td>
-
-            </td>
-        </tr>
-    </tbody>
-  </table>
-
-
-          </li>
-          <li class="list-group-item">
-                <h3>
-    private  subroutine <a href='../proc/aot_out_val_long.html'>aot_out_val_long</a>(put_conf, val, vname, advance_previous)  
-
-    </h3>
-    
-  <p>Put long variables into the Lua script.</p>
-<p>The value is passed in with val, optionally you can assign a name to it
-with the vname argument. If it should be put on the same line as the
-previous entry, you have to set advance_previous=.false.</p>
-
-  <h4>Arguments</h4>
-      <table class="table table-striped varlist">
-    <thead>
-      <tr>
-        <th scope="col">Type</th>
-<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
-        <th scope="col"></th>
-        <th scope="col">Name</th>
-        <th scope="col"></th>
-    </thead>
-    <tbody>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-put_conf~2"></span>
-              type(<a href='../type/aot_out_type.html'>aot_out_type</a>),
-            </td>
-<td>intent(inout)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>put_conf</strong></td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-val~2"></span>
-              integer(kind=long_k),
-            </td>
-<td>intent(in)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>val</strong></td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-vname~2"></span>
-              character(len=*),
-            </td>
-<td>intent(in),</td>
-              <td>optional</td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>vname</strong></td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-advance_previous~2"></span>
-              logical,
-            </td>
-<td>intent(in),</td>
-              <td>optional</td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>advance_previous</strong></td>
-            <td>
-
-            </td>
-        </tr>
-    </tbody>
-  </table>
-
-
-          </li>
-          <li class="list-group-item">
-                <h3>
-    private  subroutine <a href='../proc/aot_out_val_real.html'>aot_out_val_real</a>(put_conf, val, vname, advance_previous)  
-
-    </h3>
-    
-  <p>Put real variables into the Lua script.</p>
-<p>The value is passed in with val, optionally you can assign a name to it
-with the vname argument. If it should be put on the same line as the
-previous entry, you have to set advance_previous=.false.</p>
-
-  <h4>Arguments</h4>
-      <table class="table table-striped varlist">
-    <thead>
-      <tr>
-        <th scope="col">Type</th>
-<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
-        <th scope="col"></th>
-        <th scope="col">Name</th>
-        <th scope="col"></th>
-    </thead>
-    <tbody>
-        <tr>
-            <td>
               <span class="anchor" id="variable-put_conf~3"></span>
               type(<a href='../type/aot_out_type.html'>aot_out_type</a>),
             </td>
@@ -790,8 +616,8 @@ previous entry, you have to set advance_previous=.false.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-val~3"></span>
-              real(kind=single_k),
+              <span class="anchor" id="variable-val~43"></span>
+              integer(kind=int_k),
             </td>
 <td>intent(in)</td>
               <td></td>            <td>
@@ -840,11 +666,11 @@ previous entry, you have to set advance_previous=.false.</p>
           </li>
           <li class="list-group-item">
                 <h3>
-    private  subroutine <a href='../proc/aot_out_val_double.html'>aot_out_val_double</a>(put_conf, val, vname, advance_previous)  
+    private  subroutine <a href='../proc/aot_out_val_long.html'>aot_out_val_long</a>(put_conf, val, vname, advance_previous)  
 
     </h3>
     
-  <p>Put double variables into the Lua script.</p>
+  <p>Put long variables into the Lua script.</p>
 <p>The value is passed in with val, optionally you can assign a name to it
 with the vname argument. If it should be put on the same line as the
 previous entry, you have to set advance_previous=.false.</p>
@@ -877,8 +703,8 @@ previous entry, you have to set advance_previous=.false.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-val~4"></span>
-              real(kind=double_k),
+              <span class="anchor" id="variable-val~44"></span>
+              integer(kind=long_k),
             </td>
 <td>intent(in)</td>
               <td></td>            <td>
@@ -927,11 +753,11 @@ previous entry, you have to set advance_previous=.false.</p>
           </li>
           <li class="list-group-item">
                 <h3>
-    private  subroutine <a href='../proc/aot_out_val_logical.html'>aot_out_val_logical</a>(put_conf, val, vname, advance_previous)  
+    private  subroutine <a href='../proc/aot_out_val_real.html'>aot_out_val_real</a>(put_conf, val, vname, advance_previous)  
 
     </h3>
     
-  <p>Put logical variables into the Lua script.</p>
+  <p>Put real variables into the Lua script.</p>
 <p>The value is passed in with val, optionally you can assign a name to it
 with the vname argument. If it should be put on the same line as the
 previous entry, you have to set advance_previous=.false.</p>
@@ -964,8 +790,8 @@ previous entry, you have to set advance_previous=.false.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-val~5"></span>
-              logical,
+              <span class="anchor" id="variable-val~45"></span>
+              real(kind=single_k),
             </td>
 <td>intent(in)</td>
               <td></td>            <td>
@@ -1014,11 +840,11 @@ previous entry, you have to set advance_previous=.false.</p>
           </li>
           <li class="list-group-item">
                 <h3>
-    private  subroutine <a href='../proc/aot_out_val_string.html'>aot_out_val_string</a>(put_conf, val, vname, advance_previous)  
+    private  subroutine <a href='../proc/aot_out_val_double.html'>aot_out_val_double</a>(put_conf, val, vname, advance_previous)  
 
     </h3>
     
-  <p>Put string variables into the Lua script.</p>
+  <p>Put double variables into the Lua script.</p>
 <p>The value is passed in with val, optionally you can assign a name to it
 with the vname argument. If it should be put on the same line as the
 previous entry, you have to set advance_previous=.false.</p>
@@ -1051,8 +877,8 @@ previous entry, you have to set advance_previous=.false.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-val~6"></span>
-              character(len=*),
+              <span class="anchor" id="variable-val~46"></span>
+              real(kind=double_k),
             </td>
 <td>intent(in)</td>
               <td></td>            <td>
@@ -1101,6 +927,180 @@ previous entry, you have to set advance_previous=.false.</p>
           </li>
           <li class="list-group-item">
                 <h3>
+    private  subroutine <a href='../proc/aot_out_val_logical.html'>aot_out_val_logical</a>(put_conf, val, vname, advance_previous)  
+
+    </h3>
+    
+  <p>Put logical variables into the Lua script.</p>
+<p>The value is passed in with val, optionally you can assign a name to it
+with the vname argument. If it should be put on the same line as the
+previous entry, you have to set advance_previous=.false.</p>
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-put_conf~7"></span>
+              type(<a href='../type/aot_out_type.html'>aot_out_type</a>),
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>put_conf</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-val~47"></span>
+              logical,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>val</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-vname~7"></span>
+              character(len=*),
+            </td>
+<td>intent(in),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>vname</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-advance_previous~7"></span>
+              logical,
+            </td>
+<td>intent(in),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>advance_previous</strong></td>
+            <td>
+
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+          </li>
+          <li class="list-group-item">
+                <h3>
+    private  subroutine <a href='../proc/aot_out_val_string.html'>aot_out_val_string</a>(put_conf, val, vname, advance_previous)  
+
+    </h3>
+    
+  <p>Put string variables into the Lua script.</p>
+<p>The value is passed in with val, optionally you can assign a name to it
+with the vname argument. If it should be put on the same line as the
+previous entry, you have to set advance_previous=.false.</p>
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-put_conf~8"></span>
+              type(<a href='../type/aot_out_type.html'>aot_out_type</a>),
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>put_conf</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-val~48"></span>
+              character(len=*),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>val</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-vname~8"></span>
+              character(len=*),
+            </td>
+<td>intent(in),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>vname</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-advance_previous~8"></span>
+              logical,
+            </td>
+<td>intent(in),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>advance_previous</strong></td>
+            <td>
+
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+          </li>
+          <li class="list-group-item">
+                <h3>
     private  subroutine <a href='../proc/aot_out_val_arr_int.html'>aot_out_val_arr_int</a>(put_conf, val, vname, advance_previous, max_per_line)  
 
     </h3>
@@ -1126,7 +1126,7 @@ the closing brace will be put on the same line, as the last entry.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-put_conf~7"></span>
+              <span class="anchor" id="variable-put_conf~9"></span>
               type(<a href='../type/aot_out_type.html'>aot_out_type</a>),
             </td>
 <td>intent(inout)</td>
@@ -1141,7 +1141,7 @@ the closing brace will be put on the same line, as the last entry.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-val~7"></span>
+              <span class="anchor" id="variable-val~49"></span>
               integer(kind=int_k),
             </td>
 <td>intent(in)</td>
@@ -1156,7 +1156,7 @@ the closing brace will be put on the same line, as the last entry.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-vname~7"></span>
+              <span class="anchor" id="variable-vname~9"></span>
               character(len=*),
             </td>
 <td>intent(in),</td>
@@ -1171,7 +1171,7 @@ the closing brace will be put on the same line, as the last entry.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-advance_previous~7"></span>
+              <span class="anchor" id="variable-advance_previous~9"></span>
               logical,
             </td>
 <td>intent(in),</td>
@@ -1187,7 +1187,7 @@ the parent table.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-max_per_line"></span>
+              <span class="anchor" id="variable-max_per_line~2"></span>
               integer,
             </td>
 <td>intent(in),</td>
@@ -1233,7 +1233,7 @@ the closing brace will be put on the same line, as the last entry.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-put_conf~8"></span>
+              <span class="anchor" id="variable-put_conf~10"></span>
               type(<a href='../type/aot_out_type.html'>aot_out_type</a>),
             </td>
 <td>intent(inout)</td>
@@ -1248,7 +1248,7 @@ the closing brace will be put on the same line, as the last entry.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-val~8"></span>
+              <span class="anchor" id="variable-val~50"></span>
               integer(kind=long_k),
             </td>
 <td>intent(in)</td>
@@ -1263,7 +1263,7 @@ the closing brace will be put on the same line, as the last entry.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-vname~8"></span>
+              <span class="anchor" id="variable-vname~10"></span>
               character(len=*),
             </td>
 <td>intent(in),</td>
@@ -1278,7 +1278,7 @@ the closing brace will be put on the same line, as the last entry.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-advance_previous~8"></span>
+              <span class="anchor" id="variable-advance_previous~10"></span>
               logical,
             </td>
 <td>intent(in),</td>
@@ -1294,7 +1294,7 @@ the parent table.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-max_per_line~2"></span>
+              <span class="anchor" id="variable-max_per_line~3"></span>
               integer,
             </td>
 <td>intent(in),</td>
@@ -1340,7 +1340,7 @@ the closing brace will be put on the same line, as the last entry.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-put_conf~9"></span>
+              <span class="anchor" id="variable-put_conf~11"></span>
               type(<a href='../type/aot_out_type.html'>aot_out_type</a>),
             </td>
 <td>intent(inout)</td>
@@ -1355,7 +1355,7 @@ the closing brace will be put on the same line, as the last entry.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-val~9"></span>
+              <span class="anchor" id="variable-val~51"></span>
               real(kind=single_k),
             </td>
 <td>intent(in)</td>
@@ -1370,7 +1370,7 @@ the closing brace will be put on the same line, as the last entry.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-vname~9"></span>
+              <span class="anchor" id="variable-vname~11"></span>
               character(len=*),
             </td>
 <td>intent(in),</td>
@@ -1385,7 +1385,7 @@ the closing brace will be put on the same line, as the last entry.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-advance_previous~9"></span>
+              <span class="anchor" id="variable-advance_previous~11"></span>
               logical,
             </td>
 <td>intent(in),</td>
@@ -1401,7 +1401,7 @@ the parent table.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-max_per_line~3"></span>
+              <span class="anchor" id="variable-max_per_line~4"></span>
               integer,
             </td>
 <td>intent(in),</td>
@@ -1447,7 +1447,7 @@ the closing brace will be put on the same line, as the last entry.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-put_conf~10"></span>
+              <span class="anchor" id="variable-put_conf~12"></span>
               type(<a href='../type/aot_out_type.html'>aot_out_type</a>),
             </td>
 <td>intent(inout)</td>
@@ -1462,7 +1462,7 @@ the closing brace will be put on the same line, as the last entry.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-val~10"></span>
+              <span class="anchor" id="variable-val~52"></span>
               real(kind=double_k),
             </td>
 <td>intent(in)</td>
@@ -1477,7 +1477,7 @@ the closing brace will be put on the same line, as the last entry.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-vname~10"></span>
+              <span class="anchor" id="variable-vname~12"></span>
               character(len=*),
             </td>
 <td>intent(in),</td>
@@ -1492,7 +1492,7 @@ the closing brace will be put on the same line, as the last entry.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-advance_previous~10"></span>
+              <span class="anchor" id="variable-advance_previous~12"></span>
               logical,
             </td>
 <td>intent(in),</td>
@@ -1508,7 +1508,7 @@ the parent table.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-max_per_line~4"></span>
+              <span class="anchor" id="variable-max_per_line~5"></span>
               integer,
             </td>
 <td>intent(in),</td>
@@ -1554,7 +1554,7 @@ the closing brace will be put on the same line, as the last entry.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-put_conf~11"></span>
+              <span class="anchor" id="variable-put_conf~13"></span>
               type(<a href='../type/aot_out_type.html'>aot_out_type</a>),
             </td>
 <td>intent(inout)</td>
@@ -1569,7 +1569,7 @@ the closing brace will be put on the same line, as the last entry.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-val~11"></span>
+              <span class="anchor" id="variable-val~53"></span>
               logical,
             </td>
 <td>intent(in)</td>
@@ -1584,7 +1584,7 @@ the closing brace will be put on the same line, as the last entry.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-vname~11"></span>
+              <span class="anchor" id="variable-vname~13"></span>
               character(len=*),
             </td>
 <td>intent(in),</td>
@@ -1599,7 +1599,7 @@ the closing brace will be put on the same line, as the last entry.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-advance_previous~11"></span>
+              <span class="anchor" id="variable-advance_previous~13"></span>
               logical,
             </td>
 <td>intent(in),</td>
@@ -1615,7 +1615,7 @@ the parent table.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-max_per_line~5"></span>
+              <span class="anchor" id="variable-max_per_line~6"></span>
               integer,
             </td>
 <td>intent(in),</td>
@@ -1661,7 +1661,7 @@ the closing brace will be put on the same line, as the last entry.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-put_conf~12"></span>
+              <span class="anchor" id="variable-put_conf~14"></span>
               type(<a href='../type/aot_out_type.html'>aot_out_type</a>),
             </td>
 <td>intent(inout)</td>
@@ -1676,7 +1676,7 @@ the closing brace will be put on the same line, as the last entry.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-val~12"></span>
+              <span class="anchor" id="variable-val~54"></span>
               character(len=*),
             </td>
 <td>intent(in)</td>
@@ -1691,7 +1691,7 @@ the closing brace will be put on the same line, as the last entry.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-vname~12"></span>
+              <span class="anchor" id="variable-vname~14"></span>
               character(len=*),
             </td>
 <td>intent(in),</td>
@@ -1706,7 +1706,7 @@ the closing brace will be put on the same line, as the last entry.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-advance_previous~12"></span>
+              <span class="anchor" id="variable-advance_previous~14"></span>
               logical,
             </td>
 <td>intent(in),</td>
@@ -1722,7 +1722,7 @@ the parent table.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-max_per_line~6"></span>
+              <span class="anchor" id="variable-max_per_line~7"></span>
               integer,
             </td>
 <td>intent(in),</td>
@@ -1772,176 +1772,6 @@ Defaults to 1.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-put_conf"></span>
-              type(<a href='../type/aot_out_type.html'>aot_out_type</a>),
-            </td>
-<td>intent(inout)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>put_conf</strong></td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-val"></span>
-              integer(kind=int_k),
-            </td>
-<td>intent(in)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>val</strong></td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-vname"></span>
-              character(len=*),
-            </td>
-<td>intent(in),</td>
-              <td>optional</td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>vname</strong></td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-advance_previous"></span>
-              logical,
-            </td>
-<td>intent(in),</td>
-              <td>optional</td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>advance_previous</strong></td>
-            <td>
-
-            </td>
-        </tr>
-    </tbody>
-  </table>
-
-
-    </div>
-  </div>
-
-              <div class="card">
-    <div class="card-header codesum"><span class="anchor" id="proc-aot_out_val_long"></span> <h3>private  subroutine <a href='../proc/aot_out_val_long.html'>aot_out_val_long</a>(put_conf, val, vname, advance_previous)  
-</h3></div>
-    <div class="card-body">
-          
-  <p>Put long variables into the Lua script.</p><a href="../proc/aot_out_val_long.html" class="pull-right"><emph>Read more&hellip;</emph></a>
-
-  <h4>Arguments</h4>
-      <table class="table table-striped varlist">
-    <thead>
-      <tr>
-        <th scope="col">Type</th>
-<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
-        <th scope="col"></th>
-        <th scope="col">Name</th>
-        <th scope="col"></th>
-    </thead>
-    <tbody>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-put_conf~2"></span>
-              type(<a href='../type/aot_out_type.html'>aot_out_type</a>),
-            </td>
-<td>intent(inout)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>put_conf</strong></td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-val~2"></span>
-              integer(kind=long_k),
-            </td>
-<td>intent(in)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>val</strong></td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-vname~2"></span>
-              character(len=*),
-            </td>
-<td>intent(in),</td>
-              <td>optional</td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>vname</strong></td>
-            <td>
-
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-advance_previous~2"></span>
-              logical,
-            </td>
-<td>intent(in),</td>
-              <td>optional</td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>advance_previous</strong></td>
-            <td>
-
-            </td>
-        </tr>
-    </tbody>
-  </table>
-
-
-    </div>
-  </div>
-
-              <div class="card">
-    <div class="card-header codesum"><span class="anchor" id="proc-aot_out_val_real"></span> <h3>private  subroutine <a href='../proc/aot_out_val_real.html'>aot_out_val_real</a>(put_conf, val, vname, advance_previous)  
-</h3></div>
-    <div class="card-body">
-          
-  <p>Put real variables into the Lua script.</p><a href="../proc/aot_out_val_real.html" class="pull-right"><emph>Read more&hellip;</emph></a>
-
-  <h4>Arguments</h4>
-      <table class="table table-striped varlist">
-    <thead>
-      <tr>
-        <th scope="col">Type</th>
-<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
-        <th scope="col"></th>
-        <th scope="col">Name</th>
-        <th scope="col"></th>
-    </thead>
-    <tbody>
-        <tr>
-            <td>
               <span class="anchor" id="variable-put_conf~3"></span>
               type(<a href='../type/aot_out_type.html'>aot_out_type</a>),
             </td>
@@ -1957,8 +1787,8 @@ Defaults to 1.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-val~3"></span>
-              real(kind=single_k),
+              <span class="anchor" id="variable-val~43"></span>
+              integer(kind=int_k),
             </td>
 <td>intent(in)</td>
               <td></td>            <td>
@@ -2008,11 +1838,11 @@ Defaults to 1.</p>
   </div>
 
               <div class="card">
-    <div class="card-header codesum"><span class="anchor" id="proc-aot_out_val_double"></span> <h3>private  subroutine <a href='../proc/aot_out_val_double.html'>aot_out_val_double</a>(put_conf, val, vname, advance_previous)  
+    <div class="card-header codesum"><span class="anchor" id="proc-aot_out_val_long"></span> <h3>private  subroutine <a href='../proc/aot_out_val_long.html'>aot_out_val_long</a>(put_conf, val, vname, advance_previous)  
 </h3></div>
     <div class="card-body">
           
-  <p>Put double variables into the Lua script.</p><a href="../proc/aot_out_val_double.html" class="pull-right"><emph>Read more&hellip;</emph></a>
+  <p>Put long variables into the Lua script.</p><a href="../proc/aot_out_val_long.html" class="pull-right"><emph>Read more&hellip;</emph></a>
 
   <h4>Arguments</h4>
       <table class="table table-striped varlist">
@@ -2042,8 +1872,8 @@ Defaults to 1.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-val~4"></span>
-              real(kind=double_k),
+              <span class="anchor" id="variable-val~44"></span>
+              integer(kind=long_k),
             </td>
 <td>intent(in)</td>
               <td></td>            <td>
@@ -2093,11 +1923,11 @@ Defaults to 1.</p>
   </div>
 
               <div class="card">
-    <div class="card-header codesum"><span class="anchor" id="proc-aot_out_val_logical"></span> <h3>private  subroutine <a href='../proc/aot_out_val_logical.html'>aot_out_val_logical</a>(put_conf, val, vname, advance_previous)  
+    <div class="card-header codesum"><span class="anchor" id="proc-aot_out_val_real"></span> <h3>private  subroutine <a href='../proc/aot_out_val_real.html'>aot_out_val_real</a>(put_conf, val, vname, advance_previous)  
 </h3></div>
     <div class="card-body">
           
-  <p>Put logical variables into the Lua script.</p><a href="../proc/aot_out_val_logical.html" class="pull-right"><emph>Read more&hellip;</emph></a>
+  <p>Put real variables into the Lua script.</p><a href="../proc/aot_out_val_real.html" class="pull-right"><emph>Read more&hellip;</emph></a>
 
   <h4>Arguments</h4>
       <table class="table table-striped varlist">
@@ -2127,8 +1957,8 @@ Defaults to 1.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-val~5"></span>
-              logical,
+              <span class="anchor" id="variable-val~45"></span>
+              real(kind=single_k),
             </td>
 <td>intent(in)</td>
               <td></td>            <td>
@@ -2178,11 +2008,11 @@ Defaults to 1.</p>
   </div>
 
               <div class="card">
-    <div class="card-header codesum"><span class="anchor" id="proc-aot_out_val_string"></span> <h3>private  subroutine <a href='../proc/aot_out_val_string.html'>aot_out_val_string</a>(put_conf, val, vname, advance_previous)  
+    <div class="card-header codesum"><span class="anchor" id="proc-aot_out_val_double"></span> <h3>private  subroutine <a href='../proc/aot_out_val_double.html'>aot_out_val_double</a>(put_conf, val, vname, advance_previous)  
 </h3></div>
     <div class="card-body">
           
-  <p>Put string variables into the Lua script.</p><a href="../proc/aot_out_val_string.html" class="pull-right"><emph>Read more&hellip;</emph></a>
+  <p>Put double variables into the Lua script.</p><a href="../proc/aot_out_val_double.html" class="pull-right"><emph>Read more&hellip;</emph></a>
 
   <h4>Arguments</h4>
       <table class="table table-striped varlist">
@@ -2212,8 +2042,8 @@ Defaults to 1.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-val~6"></span>
-              character(len=*),
+              <span class="anchor" id="variable-val~46"></span>
+              real(kind=double_k),
             </td>
 <td>intent(in)</td>
               <td></td>            <td>
@@ -2263,11 +2093,11 @@ Defaults to 1.</p>
   </div>
 
               <div class="card">
-    <div class="card-header codesum"><span class="anchor" id="proc-aot_out_val_arr_int"></span> <h3>private  subroutine <a href='../proc/aot_out_val_arr_int.html'>aot_out_val_arr_int</a>(put_conf, val, vname, advance_previous, max_per_line)  
+    <div class="card-header codesum"><span class="anchor" id="proc-aot_out_val_logical"></span> <h3>private  subroutine <a href='../proc/aot_out_val_logical.html'>aot_out_val_logical</a>(put_conf, val, vname, advance_previous)  
 </h3></div>
     <div class="card-body">
           
-  <p>This is a vectorized version of the value output.</p><a href="../proc/aot_out_val_arr_int.html" class="pull-right"><emph>Read more&hellip;</emph></a>
+  <p>Put logical variables into the Lua script.</p><a href="../proc/aot_out_val_logical.html" class="pull-right"><emph>Read more&hellip;</emph></a>
 
   <h4>Arguments</h4>
       <table class="table table-striped varlist">
@@ -2292,22 +2122,22 @@ Defaults to 1.</p>
             <td>::</td>
             <td><strong>put_conf</strong></td>
             <td>
-<p>Lua script to write the array into.</p>
+
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-val~7"></span>
-              integer(kind=int_k),
+              <span class="anchor" id="variable-val~47"></span>
+              logical,
             </td>
 <td>intent(in)</td>
               <td></td>            <td>
               
             </td>
             <td>::</td>
-            <td><strong>val</strong>(:)</td>
+            <td><strong>val</strong></td>
             <td>
-<p>Actual data to write into the script</p>
+
             </td>
         </tr>
         <tr>
@@ -2322,7 +2152,7 @@ Defaults to 1.</p>
             <td>::</td>
             <td><strong>vname</strong></td>
             <td>
-<p>Name for this array</p>
+
             </td>
         </tr>
         <tr>
@@ -2337,24 +2167,7 @@ Defaults to 1.</p>
             <td>::</td>
             <td><strong>advance_previous</strong></td>
             <td>
-<p>Flag if this array should be put on the same line as the last entry of
-the parent table.</p>
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-max_per_line"></span>
-              integer,
-            </td>
-<td>intent(in),</td>
-              <td>optional</td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>max_per_line</strong></td>
-            <td>
-<p>Maximal number of entries to put into a single line.
-Defaults to 8.</p>
+
             </td>
         </tr>
     </tbody>
@@ -2365,11 +2178,11 @@ Defaults to 8.</p>
   </div>
 
               <div class="card">
-    <div class="card-header codesum"><span class="anchor" id="proc-aot_out_val_arr_long"></span> <h3>private  subroutine <a href='../proc/aot_out_val_arr_long.html'>aot_out_val_arr_long</a>(put_conf, val, vname, advance_previous, max_per_line)  
+    <div class="card-header codesum"><span class="anchor" id="proc-aot_out_val_string"></span> <h3>private  subroutine <a href='../proc/aot_out_val_string.html'>aot_out_val_string</a>(put_conf, val, vname, advance_previous)  
 </h3></div>
     <div class="card-body">
           
-  <p>This is a vectorized version of the value output.</p><a href="../proc/aot_out_val_arr_long.html" class="pull-right"><emph>Read more&hellip;</emph></a>
+  <p>Put string variables into the Lua script.</p><a href="../proc/aot_out_val_string.html" class="pull-right"><emph>Read more&hellip;</emph></a>
 
   <h4>Arguments</h4>
       <table class="table table-striped varlist">
@@ -2394,22 +2207,22 @@ Defaults to 8.</p>
             <td>::</td>
             <td><strong>put_conf</strong></td>
             <td>
-<p>Lua script to write the array into.</p>
+
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-val~8"></span>
-              integer(kind=long_k),
+              <span class="anchor" id="variable-val~48"></span>
+              character(len=*),
             </td>
 <td>intent(in)</td>
               <td></td>            <td>
               
             </td>
             <td>::</td>
-            <td><strong>val</strong>(:)</td>
+            <td><strong>val</strong></td>
             <td>
-<p>Actual data to write into the script</p>
+
             </td>
         </tr>
         <tr>
@@ -2424,7 +2237,7 @@ Defaults to 8.</p>
             <td>::</td>
             <td><strong>vname</strong></td>
             <td>
-<p>Name for this array</p>
+
             </td>
         </tr>
         <tr>
@@ -2439,24 +2252,7 @@ Defaults to 8.</p>
             <td>::</td>
             <td><strong>advance_previous</strong></td>
             <td>
-<p>Flag if this array should be put on the same line as the last entry of
-the parent table.</p>
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-max_per_line~2"></span>
-              integer,
-            </td>
-<td>intent(in),</td>
-              <td>optional</td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>max_per_line</strong></td>
-            <td>
-<p>Maximal number of entries to put into a single line.
-Defaults to 8.</p>
+
             </td>
         </tr>
     </tbody>
@@ -2467,11 +2263,11 @@ Defaults to 8.</p>
   </div>
 
               <div class="card">
-    <div class="card-header codesum"><span class="anchor" id="proc-aot_out_val_arr_real"></span> <h3>private  subroutine <a href='../proc/aot_out_val_arr_real.html'>aot_out_val_arr_real</a>(put_conf, val, vname, advance_previous, max_per_line)  
+    <div class="card-header codesum"><span class="anchor" id="proc-aot_out_val_arr_int"></span> <h3>private  subroutine <a href='../proc/aot_out_val_arr_int.html'>aot_out_val_arr_int</a>(put_conf, val, vname, advance_previous, max_per_line)  
 </h3></div>
     <div class="card-body">
           
-  <p>This is a vectorized version of the value output.</p><a href="../proc/aot_out_val_arr_real.html" class="pull-right"><emph>Read more&hellip;</emph></a>
+  <p>This is a vectorized version of the value output.</p><a href="../proc/aot_out_val_arr_int.html" class="pull-right"><emph>Read more&hellip;</emph></a>
 
   <h4>Arguments</h4>
       <table class="table table-striped varlist">
@@ -2501,8 +2297,8 @@ Defaults to 8.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-val~9"></span>
-              real(kind=single_k),
+              <span class="anchor" id="variable-val~49"></span>
+              integer(kind=int_k),
             </td>
 <td>intent(in)</td>
               <td></td>            <td>
@@ -2547,7 +2343,7 @@ the parent table.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-max_per_line~3"></span>
+              <span class="anchor" id="variable-max_per_line~2"></span>
               integer,
             </td>
 <td>intent(in),</td>
@@ -2558,7 +2354,7 @@ the parent table.</p>
             <td><strong>max_per_line</strong></td>
             <td>
 <p>Maximal number of entries to put into a single line.
-Defaults to 5.</p>
+Defaults to 8.</p>
             </td>
         </tr>
     </tbody>
@@ -2569,11 +2365,11 @@ Defaults to 5.</p>
   </div>
 
               <div class="card">
-    <div class="card-header codesum"><span class="anchor" id="proc-aot_out_val_arr_double"></span> <h3>private  subroutine <a href='../proc/aot_out_val_arr_double.html'>aot_out_val_arr_double</a>(put_conf, val, vname, advance_previous, max_per_line)  
+    <div class="card-header codesum"><span class="anchor" id="proc-aot_out_val_arr_long"></span> <h3>private  subroutine <a href='../proc/aot_out_val_arr_long.html'>aot_out_val_arr_long</a>(put_conf, val, vname, advance_previous, max_per_line)  
 </h3></div>
     <div class="card-body">
           
-  <p>This is a vectorized version of the value output.</p><a href="../proc/aot_out_val_arr_double.html" class="pull-right"><emph>Read more&hellip;</emph></a>
+  <p>This is a vectorized version of the value output.</p><a href="../proc/aot_out_val_arr_long.html" class="pull-right"><emph>Read more&hellip;</emph></a>
 
   <h4>Arguments</h4>
       <table class="table table-striped varlist">
@@ -2603,8 +2399,8 @@ Defaults to 5.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-val~10"></span>
-              real(kind=double_k),
+              <span class="anchor" id="variable-val~50"></span>
+              integer(kind=long_k),
             </td>
 <td>intent(in)</td>
               <td></td>            <td>
@@ -2649,7 +2445,7 @@ the parent table.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-max_per_line~4"></span>
+              <span class="anchor" id="variable-max_per_line~3"></span>
               integer,
             </td>
 <td>intent(in),</td>
@@ -2660,7 +2456,7 @@ the parent table.</p>
             <td><strong>max_per_line</strong></td>
             <td>
 <p>Maximal number of entries to put into a single line.
-Defaults to 3.</p>
+Defaults to 8.</p>
             </td>
         </tr>
     </tbody>
@@ -2671,11 +2467,11 @@ Defaults to 3.</p>
   </div>
 
               <div class="card">
-    <div class="card-header codesum"><span class="anchor" id="proc-aot_out_val_arr_logical"></span> <h3>private  subroutine <a href='../proc/aot_out_val_arr_logical.html'>aot_out_val_arr_logical</a>(put_conf, val, vname, advance_previous, max_per_line)  
+    <div class="card-header codesum"><span class="anchor" id="proc-aot_out_val_arr_real"></span> <h3>private  subroutine <a href='../proc/aot_out_val_arr_real.html'>aot_out_val_arr_real</a>(put_conf, val, vname, advance_previous, max_per_line)  
 </h3></div>
     <div class="card-body">
           
-  <p>This is a vectorized version of the value output.</p><a href="../proc/aot_out_val_arr_logical.html" class="pull-right"><emph>Read more&hellip;</emph></a>
+  <p>This is a vectorized version of the value output.</p><a href="../proc/aot_out_val_arr_real.html" class="pull-right"><emph>Read more&hellip;</emph></a>
 
   <h4>Arguments</h4>
       <table class="table table-striped varlist">
@@ -2705,8 +2501,8 @@ Defaults to 3.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-val~11"></span>
-              logical,
+              <span class="anchor" id="variable-val~51"></span>
+              real(kind=single_k),
             </td>
 <td>intent(in)</td>
               <td></td>            <td>
@@ -2751,7 +2547,7 @@ the parent table.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-max_per_line~5"></span>
+              <span class="anchor" id="variable-max_per_line~4"></span>
               integer,
             </td>
 <td>intent(in),</td>
@@ -2762,7 +2558,7 @@ the parent table.</p>
             <td><strong>max_per_line</strong></td>
             <td>
 <p>Maximal number of entries to put into a single line.
-Defaults to 10.</p>
+Defaults to 5.</p>
             </td>
         </tr>
     </tbody>
@@ -2773,11 +2569,11 @@ Defaults to 10.</p>
   </div>
 
               <div class="card">
-    <div class="card-header codesum"><span class="anchor" id="proc-aot_out_val_arr_string"></span> <h3>private  subroutine <a href='../proc/aot_out_val_arr_string.html'>aot_out_val_arr_string</a>(put_conf, val, vname, advance_previous, max_per_line)  
+    <div class="card-header codesum"><span class="anchor" id="proc-aot_out_val_arr_double"></span> <h3>private  subroutine <a href='../proc/aot_out_val_arr_double.html'>aot_out_val_arr_double</a>(put_conf, val, vname, advance_previous, max_per_line)  
 </h3></div>
     <div class="card-body">
           
-  <p>This is a vectorized version of the value output.</p><a href="../proc/aot_out_val_arr_string.html" class="pull-right"><emph>Read more&hellip;</emph></a>
+  <p>This is a vectorized version of the value output.</p><a href="../proc/aot_out_val_arr_double.html" class="pull-right"><emph>Read more&hellip;</emph></a>
 
   <h4>Arguments</h4>
       <table class="table table-striped varlist">
@@ -2807,8 +2603,8 @@ Defaults to 10.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-val~12"></span>
-              character(len=*),
+              <span class="anchor" id="variable-val~52"></span>
+              real(kind=double_k),
             </td>
 <td>intent(in)</td>
               <td></td>            <td>
@@ -2853,7 +2649,211 @@ the parent table.</p>
         </tr>
         <tr>
             <td>
+              <span class="anchor" id="variable-max_per_line~5"></span>
+              integer,
+            </td>
+<td>intent(in),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>max_per_line</strong></td>
+            <td>
+<p>Maximal number of entries to put into a single line.
+Defaults to 3.</p>
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+    </div>
+  </div>
+
+              <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-aot_out_val_arr_logical"></span> <h3>private  subroutine <a href='../proc/aot_out_val_arr_logical.html'>aot_out_val_arr_logical</a>(put_conf, val, vname, advance_previous, max_per_line)  
+</h3></div>
+    <div class="card-body">
+          
+  <p>This is a vectorized version of the value output.</p><a href="../proc/aot_out_val_arr_logical.html" class="pull-right"><emph>Read more&hellip;</emph></a>
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-put_conf~13"></span>
+              type(<a href='../type/aot_out_type.html'>aot_out_type</a>),
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>put_conf</strong></td>
+            <td>
+<p>Lua script to write the array into.</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-val~53"></span>
+              logical,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>val</strong>(:)</td>
+            <td>
+<p>Actual data to write into the script</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-vname~13"></span>
+              character(len=*),
+            </td>
+<td>intent(in),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>vname</strong></td>
+            <td>
+<p>Name for this array</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-advance_previous~13"></span>
+              logical,
+            </td>
+<td>intent(in),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>advance_previous</strong></td>
+            <td>
+<p>Flag if this array should be put on the same line as the last entry of
+the parent table.</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
               <span class="anchor" id="variable-max_per_line~6"></span>
+              integer,
+            </td>
+<td>intent(in),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>max_per_line</strong></td>
+            <td>
+<p>Maximal number of entries to put into a single line.
+Defaults to 10.</p>
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+    </div>
+  </div>
+
+              <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-aot_out_val_arr_string"></span> <h3>private  subroutine <a href='../proc/aot_out_val_arr_string.html'>aot_out_val_arr_string</a>(put_conf, val, vname, advance_previous, max_per_line)  
+</h3></div>
+    <div class="card-body">
+          
+  <p>This is a vectorized version of the value output.</p><a href="../proc/aot_out_val_arr_string.html" class="pull-right"><emph>Read more&hellip;</emph></a>
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-put_conf~14"></span>
+              type(<a href='../type/aot_out_type.html'>aot_out_type</a>),
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>put_conf</strong></td>
+            <td>
+<p>Lua script to write the array into.</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-val~54"></span>
+              character(len=*),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>val</strong>(:)</td>
+            <td>
+<p>Actual data to write into the script</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-vname~14"></span>
+              character(len=*),
+            </td>
+<td>intent(in),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>vname</strong></td>
+            <td>
+<p>Name for this array</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-advance_previous~14"></span>
+              logical,
+            </td>
+<td>intent(in),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>advance_previous</strong></td>
+            <td>
+<p>Flag if this array should be put on the same line as the last entry of
+the parent table.</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-max_per_line~7"></span>
               integer,
             </td>
 <td>intent(in),</td>
@@ -2891,13 +2891,13 @@ Defaults to 1.</p>
             <p>
               Aotus
  was developed by APES Team<br>              &copy; 2026 <a rel="license" href="https://opensource.org/licenses/MIT">MIT</a>
-<br /><small>0ac7788c9eba</small></p>
+<br /><small>19736cacfb58</small></p>
           </div>
           <div class="col">
             <p class="text-end">
               Documentation generated by
               <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
- on 2026-12-19T15:35:12.518077+0000             </p>
+ on 2026-12-20T13:08:02.300204+0000             </p>
           </div>
         </div>
         <br>
