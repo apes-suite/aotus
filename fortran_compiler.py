@@ -1,6 +1,6 @@
 #! /usr/bin/env pyhton
 # encoding: utf-8
-# Copyright (c) 2016-2017, 2018 Harald Klimach <harald@klimachs.de>
+# Copyright (c) 2016-2017,2018,2026 Harald Klimach <harald@klimachs.de>
 # Copyright (c) 2016 Peter Vitt <peter.vitt2@uni-siegen.de>
 # Copyright (c) 2016 Nikhil Anand <nikhil.anand@uni-siegen.de>
 # Copyright (c) 2018 Raphael Haupt <Raphael.Haupt@student.uni-siegen.de>
@@ -49,7 +49,7 @@ fcopts = {}
 # The following sets of flags are provided for all compilers:
 # * warn:     activate compile-time warnings
 # * w2e:      turn warnings into errors
-# * standard: check for standard compliance (Fortran 2003)
+# * standard: check for standard compliance (Fortran 2008)
 # * double:   turn default reals into double precision
 # * debug:    activate debug symbols and runtime checks
 # * optimize: activate aggressive optimization
