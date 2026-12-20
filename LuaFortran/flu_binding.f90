@@ -41,8 +41,8 @@
 !! by `flu_`.
 !!
 !! @note Documentation of the actual C functions can be found by replacing
-!!       the `flu_` prefix here by `lua_` and refering to the
-!!       [Lua API documentation](http://www.lua.org/manual/5.3/manual.html#4.8).
+!!       the `flu_` prefix here by `lua_` and referring to the
+!!       [Lua 5.5 API documentation](https://www.lua.org/manual/5.5/manual.html).
 module flu_binding
   use, intrinsic :: iso_c_binding
   use lua_fif

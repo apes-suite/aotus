@@ -1,0 +1,18 @@
+name = "aotus"
+version = "1.1.0"
+license = "MIT"
+author = "APES Team"
+maintainer = "APES Team"
+copyright = "Copyright (c) APES Team"
+description = "A Fortran wrapper around the C-API of Lua, for usage as configuration."
+homepage = "https://apes-suite.org/pages/aotus"
+keywords = ["lua", "configuration", "scripting"]
+
+[library]
+source-dir = "source"
+
+[dependencies]
+aotus_luafortran = { path = "LuaFortran" }
+
+[install]
+library = true

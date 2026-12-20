@@ -1,9 +1,12 @@
-This LuaFortran code provides a direct Fortran interface to the Lua C-API.
+This LuaFortran code provides a direct Fortran interface to the Lua C-API
+for the bundled Lua 5.5.1 library.
 
 * lua_fif.f90 contains the ISO-C-Binding interface declarations for various
-              functions from the Lua C-API (still incomplete).
-* lua_parameters.f90 provides Lua constants as Fortran parameters (might need
-                     to be updated with changed Lua versions).
+              functions from the Lua C-API. The interfaces required by Aotus
+              and its tests are covered; the binding is not a complete
+              declaration of every Lua C-API function.
+* lua_parameters.f90 provides Lua constants as Fortran parameters, currently
+                     updated for Lua 5.5.1.
 * wrap_lua_dump.c provides a wrapper around Lua's dump routine to allow dumping
                   into a memory chunk from Fortran.
 * dump_lua_fif_module.f90 contains the ISO-C-Binding interface to the dumping

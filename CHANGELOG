@@ -1,6 +1,19 @@
 CHANGELOG
 =========
 
+1.1.0
+-----
+
+ * Update Lua to 5.5.1
+ * Improve Fortran bindings and Lua C wrapper robustness for Lua 5.5
+ * Fix integer conversion, table/vector error handling, bounds checks, and
+   quadruple/extended-double convenience interfaces
+ * Fix output file handling, read/write chunk conversion, string escaping, and
+   formatting behavior
+ * Add public API documentation and update user documentation
+ * Add FPM support for library build/install and in favor of Smeka build
+   files; waf remains the primary build system
+
 1.0.4
 -----
 

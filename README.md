@@ -15,7 +15,7 @@ for more information on its usage and details.
 How To Build
 ------------
 
-We are using [Waf](http://waf.io/) as build system.
+[Waf](http://waf.io/) is the primary build and test system.
 
 Installing `aotus` from the sources should be as simple as:
 
@@ -63,6 +63,24 @@ You can get a list of available options by running
 ~~~~~~~~~~~{.sh}
 ./configure --help
 ~~~~~~~~~~~
+
+
+### Build with FPM
+
+As an alternative to waf, the library can be built and installed with
+[FPM](https://fpm.fortran-lang.org/).
+FPM support covers library build and installation only.
+
+~~~~~~~~~~~{.sh}
+fpm build
+fpm install --prefix $HOME/aotus
+~~~~~~~~~~~
+
+FPM builds the bundled Lua library and LuaFortran bindings through local
+dependency packages. The Fortran compiler must support the real kinds used by
+the quadruple and extended-double convenience modules. Use waf to run the
+complete unit test suite. To keep separate build trees in the same checkout,
+pass `--build-dir build_fpm` to FPM or set `FPM_BUILD_DIR`.
 
 
 What is Built

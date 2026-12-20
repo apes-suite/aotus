@@ -1,0 +1,11 @@
+name = "aotus_lua"
+version = "5.5.1"
+license = "MIT"
+description = "Lua 5.5.1 C library bundled with Aotus."
+
+[library]
+source-dir = "../../external/lua-5.5.1/src"
+include-dir = "../../external/lua-5.5.1/src"
+
+[build]
+link = "m"
