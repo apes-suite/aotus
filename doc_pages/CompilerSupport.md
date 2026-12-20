@@ -1,26 +1,29 @@
 title: Compiler Support
 
-Aotus relies on the ISO-C-Binding of the Fortran 2003 standard, and therefore
-requires relatively new compiler versions.
-However a wide range of different compilers are known to compile the library.
+Aotus is written in Fortran 2008 and relies on C interoperability through
+`iso_c_binding`, deferred-length allocatable character strings, and Fortran
+2008 intrinsics such as `new_line` and `storage_size`. The bundled Lua 5.5.1
+library and the Lua dump wrapper also require a compatible C compiler.
 
-* **Cray**:
-Known to work with version 7.4.0 and newer.
+The waf configuration checks for `iso_c_binding` support and uses Fortran 2008
+standard-checking flags in its standard and debug configurations. Quadruple
+and extended-double precision interfaces are optional under waf: if the
+compiler provides `selected_real_kind(33)` or `selected_real_kind(18)`, the
+corresponding modules are built; otherwise dummy modules omit those interfaces.
+The FPM build compiles the precision modules directly and therefore requires
+compiler support for both kinds.
 
-* **GNU gfortran**:
-Known to work with version 4.4.5 and newer.
+Tested compilers
+----------------
 
-* **IBM**:
-Known to work with version 11.1.
+* **GNU gfortran 14.2** (with GCC 14.2) on Linux x86_64: all unit tests pass
+  with quadruple precision (kind 16) and extended double precision (kind 10)
+  available.
 
-* **Intel**:
-Known to work with version 12.0 and newer.
+Other compilers
+---------------
 
-* **NAG**:
-Known to work with version 5.2. and newer.
-
-* **NEC**:
-Known to work with the NEC Fortran 2003 Compiler Rev.003 2014/07/31.
-
-* **PGI**:
-Known to work with pgfortan version 15.7.
+Waf includes compiler flag configurations for additional Fortran compilers (see
+`fortran_compiler.py`). These configurations are not currently tested, but
+Aotus is expected to compile with any Fortran 2008 conforming compiler that
+provides the required C interoperability and intrinsics.
