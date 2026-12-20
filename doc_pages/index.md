@@ -97,12 +97,15 @@ The [[aot_get_val]] interface is provided by the [[aotus_module]] and
 generically looks like this:
 
     :::fortran
-    call aot_get_val(val, errCode, L, key, default)
+    call aot_get_val(val=val, ErrCode=errCode, L=L, key=key, default=default)
 
 Where:
 
-* **val**: is the variable the value should be stored in, all intrinsic
-  data types should be supported, reals with kind single and double precision
+* **val**: is the variable the value should be stored in. Supported scalar
+  types are integers of the default and long integer kinds, single- and
+  double-precision reals (plus optional extended-double and quadruple
+  convenience interfaces when available), logicals, strings, and
+  `type(c_ptr)` values for userdata. Complex numbers are not supported.
 * **errCode**: Returns an error code with various bits set for different errors,
   which might happen while retrieving the variable.
   They can be checked by btest, and the different error codes are encoded in
@@ -116,7 +119,8 @@ Where:
 * **L**: is the Lua context of type flu_state
 * **key**: is a string identifying the variable you want to retrieve
 * _optional_ **default**: A default value to put into the variable, if the
-  variable is not provided in the Lua script
+  variable is not provided in the Lua script or cannot be represented in the
+  requested type. Error bits from the failed read remain set.
 
 In general we get the following shape for the interface:
 
@@ -139,7 +143,7 @@ To work with a table, you first need to get a handle to identify the table.
 For globally defined tables this can be done by using
 
     :::fortran
-    call aot_table_open(L, thandle, key)
+    call aot_table_open(L=L, thandle=thandle, key=key)
 
 Where:
 
@@ -150,7 +154,8 @@ Where:
 For a table within an already opened table use:
 
     :::fortran
-    call aot_table_open(L, parent, thandle, key, pos)
+    call aot_table_open(L=L, parent=parent, thandle=thandle, &
+      &                 key=key, pos=pos)
 
 Where the additional arguments are:
 
@@ -214,7 +219,7 @@ into the function, then execute it and finally retrieve the results.
 To use a function, that is globally defined, open it with:
 
     :::fortran
-    call aot_fun_open(L, fun, key)
+    call aot_fun_open(L=L, fun=fun, key=key)
 
 Where:
 
@@ -225,7 +230,7 @@ Where:
 To access a function, which is within a table, use:
 
     :::fortran
-    call aot_fun_open(L, parent, fun, key, pos)
+    call aot_fun_open(L=L, parent=parent, fun=fun, key=key, pos=pos)
 
 Where the additional arguments are:
 
@@ -292,7 +297,7 @@ They follow the same interfaces, as the scalar routines, however the values,
 error codes and defaults have to be one-dimensional arrays.
 
     :::fortran
-    call aot_get_val(val, errCode, L, key, default)
+    call aot_get_val(val=val, ErrCode=errCode, L=L, key=key, default=default)
 
 Where:
 
