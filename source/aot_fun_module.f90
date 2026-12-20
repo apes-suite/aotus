@@ -1,4 +1,4 @@
-! Copyright (c) 2011-2016 Harald Klimach <harald@klimachs.de>
+! Copyright (c) 2011-2016, 2026 Harald Klimach <harald@klimachs.de>
 ! Copyright (c) 2012 James Spencer <j.spencer@imperial.ac.uk>
 ! Copyright (c) 2018 Raphael Haupt <Raphael.Haupt@student.uni-siegen.de>
 !
@@ -403,6 +403,9 @@ contains
       call aot_err_handler(L=L, err=err, msg="Failed aot_fun_do! ", &
         &                  ErrCode = ErrCode, ErrString = ErrString)
       fun%arg_count = -1
+    else
+      if (present(ErrCode)) ErrCode = -1
+      if (present(ErrString)) ErrString = 'Invalid Lua function handle'
     end if
   end subroutine aot_fun_do
 

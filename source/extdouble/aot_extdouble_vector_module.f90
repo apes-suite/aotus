@@ -1,4 +1,4 @@
-! Copyright (c) 2012-2013, 2015-2016 Harald Klimach <harald@klimachs.de>
+! Copyright (c) 2012-2013, 2015-2016, 2026 Harald Klimach <harald@klimachs.de>
 ! Copyright (c) 2013 James Spencer <j.spencer@imperial.ac.uk>
 ! Copyright (c) 2018 Nick Papior <nickpapior@gmail.com>
 !
@@ -136,7 +136,7 @@ contains
       if (present(key)) then
         ! Get the requeseted global variable
         toptype = flu_getglobal(L, key)
-      else
+      else if (present(pos)) then
         valid_args = .false.
       end if
     end if
@@ -198,7 +198,7 @@ contains
       if (present(key)) then
         ! Get the requeseted global variable
         toptype = flu_getglobal(L, key)
-      else
+      else if (present(pos)) then
         valid_args = .false.
       end if
     end if

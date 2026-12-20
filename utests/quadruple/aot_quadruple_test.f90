@@ -1,4 +1,4 @@
-! Copyright (c) 2012-2013 Harald Klimach <harald@klimachs.de>
+! Copyright (c) 2012-2013, 2026 Harald Klimach <harald@klimachs.de>
 !
 ! Parts of this file were written by Harald Klimach for German Research School
 ! of Simulation Sciences.
@@ -23,7 +23,7 @@
 ! **************************************************************************** !
 
 program quadruple_test
-  use flu_binding, only: flu_State
+  use flu_binding, only: flu_State, flu_pushinteger
 
   use aotus_module, only: open_config_file, close_config, aot_get_val
   use aot_top_module, only: aoterr_Fatal, aoterr_NonExistent, aoterr_WrongType
@@ -82,6 +82,13 @@ program quadruple_test
     &        'read table quadruple value')
 
   call aot_table_close(L = conf, thandle = thandle)
+
+  ! Reading without key/pos/thandle should consume the current stack top.
+  call flu_pushinteger(conf, 3)
+  call aot_get_val(L = conf, val = tab_quad, ErrCode = iError)
+  call check(iError == 0 .and. abs(tab_quad - 3.0_quad_k) <= &
+    &        epsilon(tab_quad), &
+    &        'quad aot_get_val without key reads stack top')
 
   ! Quadruple vector edge cases.
   call aot_get_val(val = qvec, ErrCode = qerr, maxlength = 3, L = conf, &

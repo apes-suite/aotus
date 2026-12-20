@@ -24,8 +24,9 @@ program flu_binding_test
   use, intrinsic :: iso_c_binding
   use flu_binding
   use flu_kinds_module, only: int_k, long_k
-  use lua_fif, only: luaL_newstate
+  use lua_fif, only: luaL_newstate, lua_newuserdatauv
   use lua_parameters, only: LUA_REFNIL, LUA_REGISTRYINDEX
+  use aot_top_module, only: aot_top_get_val
   use utest_utils_module, only: check, check_lstring, check_summary, &
     &                           ptr_eq, ptr_to_int, reset_checks
 
@@ -182,6 +183,7 @@ program flu_binding_test
   ptarget = c_loc(dummy_target)
   call flu_pushlightuserdata(L, ptarget)
   call check(flu_islightuserdata(L, -1), 'pushlightuserdata predicate')
+  call check(flu_isuserdata(L, -1), 'light userdata is userdata')
   call check(flu_type(L, -1) == FLU_TLIGHTUSERDATA, &
     &        'pushlightuserdata type'               )
   pgot = flu_touserdata(L, -1)
@@ -420,6 +422,21 @@ program flu_binding_test
   call check(flu_isopen(Lcopy), 'copyptr creates open wrapper')
   call flu_close(Lcopy)
   call check(.not. flu_isopen(Lcopy), 'close marks wrapper closed')
+
+  ! Full userdata is accepted by flu_isuserdata and the Aotus getter.
+  raw = luaL_newstate()
+  Lcopy = flu_copyptr(raw)
+  pgot = lua_newuserdatauv(raw, 8_c_size_t, 0_c_int)
+  call check(flu_isuserdata(Lcopy, -1), 'isuserdata on full userdata')
+  call check(.not. flu_islightuserdata(Lcopy, -1), &
+    &        'full userdata is not light userdata')
+  ptarget = c_null_ptr
+  call aot_top_get_val(L = Lcopy, val = ptarget, ErrCode = err)
+  call check(err == 0, 'top getter reads full userdata without error')
+  call check(ptr_eq(ptarget, pgot), &
+    &        'top getter returns full userdata pointer')
+  call check(flu_gettop(Lcopy) == 0, 'top getter pops full userdata')
+  call flu_close(Lcopy)
 
   call flu_close(L)
   call check(.not. flu_isopen(L), 'close marks main state closed')

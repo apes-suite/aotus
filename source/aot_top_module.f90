@@ -314,7 +314,7 @@ contains
     type(flu_State) :: L !! Handle to the Lua script
 
     !> Value of the Variable in the script
-    character(len=*) :: val
+    character(len=*), intent(out) :: val
 
     !> Error code to indicate what kind of problem might have occured.
     integer, intent(out) :: ErrCode
@@ -325,8 +325,9 @@ contains
 
     logical :: not_retrievable
     character, pointer :: cstring(:)
-    integer :: i, StrLen, StrLimit
+    integer :: i, StrLen
 
+    val = ''
     ErrCode = 0
     not_retrievable = .false.
 
@@ -336,11 +337,19 @@ contains
     else
       if (flu_isString(L, -1)) then
         cstring => flu_toLString(L, -1, StrLen)
-        StrLimit = min(StrLen, len(val))
-        val = ''
-        do i=1,StrLimit
-          val(i:i) = cstring(i)
-        end do
+        if (.not. associated(cstring)) then
+          ErrCode = ibSet(ErrCode, aoterr_WrongType)
+          ErrCode = ibSet(ErrCode, aoterr_Fatal)
+          not_retrievable = .true.
+        else if (StrLen > len(val)) then
+          ErrCode = ibSet(ErrCode, aoterr_WrongType)
+          ErrCode = ibSet(ErrCode, aoterr_Fatal)
+          not_retrievable = .true.
+        else
+          do i=1,StrLen
+            val(i:i) = cstring(i)
+          end do
+        end if
       else
         ErrCode = ibSet(ErrCode, aoterr_WrongType)
         ErrCode = ibSet(ErrCode, aoterr_Fatal)
@@ -384,7 +393,7 @@ contains
       ErrCode = ibSet(ErrCode, aoterr_NonExistent)
       not_retrievable = .true.
     else
-      if (flu_islightuserdata(L, -1)) then
+      if (flu_isuserdata(L, -1)) then
         val = flu_touserdata(L, -1)
       else
         ErrCode = ibSet(ErrCode, aoterr_WrongType)
