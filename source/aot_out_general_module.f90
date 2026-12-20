@@ -1,4 +1,4 @@
-! Copyright (c) 2012-2016, 2019 Harald Klimach <harald@klimachs.de>
+! Copyright (c) 2012-2016, 2019, 2026 Harald Klimach <harald@klimachs.de>
 ! Copyright (c) 2016 Kannan Masilamani <kannan.masilamani@uni-siegen.de>
 !
 ! Parts of this file were written by Harald Klimach for
@@ -358,7 +358,7 @@ contains
     if (error /= 0) then
       if (stop_on_error) then
         write(*,*) 'From aot_out_toChunk: '//trim(err_string)
-        STOP
+        STOP 1
       end if
     end if
   end subroutine aot_out_toChunk

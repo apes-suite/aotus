@@ -1,4 +1,4 @@
-! Copyright (c) 2012-2016, 2018 Harald Klimach <harald@klimachs.de>
+! Copyright (c) 2012-2016, 2018, 2026 Harald Klimach <harald@klimachs.de>
 ! Copyright (c) 2013 James Spencer <j.spencer@imperial.ac.uk>
 !
 ! Parts of this file were written by Harald Klimach for
@@ -221,7 +221,7 @@ contains
   end subroutine aot_top_get_integer
 
 
-  !> Interpret topmost entry on Lua stack as a single precision real.
+  !> Interpret topmost entry on Lua stack as a long integer.
   subroutine aot_top_get_long(val, ErrCode, L, default)
     type(flu_State) :: L !! Handle to the Lua script
 
@@ -265,7 +265,7 @@ contains
   end subroutine aot_top_get_long
 
 
-  !> Interpret topmost entry on Lua stack as a single precision real.
+  !> Interpret topmost entry on Lua stack as a logical.
   subroutine aot_top_get_logical(val, ErrCode, L, default)
     type(flu_State) :: L !! Handle to the Lua script
 
@@ -309,7 +309,7 @@ contains
   end subroutine aot_top_get_logical
 
 
-  !> Interpret topmost entry on Lua stack as a single precision real.
+  !> Interpret topmost entry on Lua stack as a string.
   subroutine aot_top_get_string(val, ErrCode, L, default)
     type(flu_State) :: L !! Handle to the Lua script
 

@@ -1,4 +1,4 @@
-! Copyright (c) 2011-2016, 2018-2019 Harald Klimach <harald@klimachs.de>
+! Copyright (c) 2011-2016, 2018-2019, 2026 Harald Klimach <harald@klimachs.de>
 ! Copyright (c) 2012 Manuel Hasert <m.hasert@grs-sim.de>
 ! Copyright (c) 2013 James Spencer <j.spencer@imperial.ac.uk>
 ! Copyright (c) 2014 Kannan Masilamani <kannan.masilamani@uni-siegen.de>
@@ -189,12 +189,10 @@ contains
 
     logical :: exists
 
-    logical :: valid_args
     integer :: toptype
 
     exists = .false.
 
-    valid_args = .false.
     toptype = FLU_TNONE
     call aot_table_push( L       = L,       &
       &                  thandle = thandle, &

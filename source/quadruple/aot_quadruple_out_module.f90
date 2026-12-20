@@ -1,4 +1,4 @@
-! Copyright (c) 2012-2013, 2016-2017 Harald Klimach <harald@klimachs.de>
+! Copyright (c) 2012-2013, 2016-2017, 2026 Harald Klimach <harald@klimachs.de>
 ! Copyright (c) 2012 Manuel Hasert  <m.hasert@grs-sim.de>
 !
 ! Parts of this file were written by Harald Klimach and Manuel Hasert for
@@ -136,10 +136,9 @@ contains
     logical :: bline
     !------------------------------------------------------------------------
 
+    mpl = 3
     if (present(max_per_line)) then
-      mpl = max_per_line
-    else
-      mpl = 3
+      if (max_per_line > 0) mpl = max_per_line
     end if
 
     ! Opening the table(subtable for array actually)

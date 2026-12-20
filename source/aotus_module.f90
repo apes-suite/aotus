@@ -1,4 +1,4 @@
-! Copyright (c) 2011-2016 Harald Klimach <harald@klimachs.de>
+! Copyright (c) 2011-2016, 2026 Harald Klimach <harald@klimachs.de>
 ! Copyright (c) 2011 Simon Zimny <s.zimny@grs-sim.de>
 ! Copyright (c) 2012 Manuel Hasert <m.hasert@grs-sim.de>
 ! Copyright (c) 2012 James Spencer <j.spencer@imperial.ac.uk>
@@ -279,7 +279,7 @@ contains
         else
           write(*,*) 'Error while dumping the Lua script into a buffer!'
           write(*,*) 'STOPPING'
-          STOP
+          STOP 1
         end if
       end if
 
