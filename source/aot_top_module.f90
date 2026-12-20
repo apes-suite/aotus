@@ -369,7 +369,7 @@ contains
   end subroutine aot_top_get_string
 
 
-  !> Interpret topmost entry on Lua stack as userdata.
+  !> Interpret topmost entry on Lua stack as userdata (light or full).
   subroutine aot_top_get_userdata(val, ErrCode, L, default)
     use, intrinsic :: iso_c_binding
     type(flu_State) :: L !! Handle to the Lua script

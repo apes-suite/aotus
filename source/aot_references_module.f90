@@ -64,7 +64,7 @@ contains
     !> Positional index of the object inside thandle to get the reference
     !! for. If thandle is not provided, this argument is ignored.
     !!
-    !! If a key is provided, that takes precedent over pos.
+    !! If a key is provided, that takes precedence over pos.
     integer, intent(in), optional :: pos
 
     integer :: toptype

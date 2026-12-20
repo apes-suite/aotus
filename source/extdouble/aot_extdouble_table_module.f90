@@ -23,6 +23,12 @@
 ! OR OTHER DEALINGS IN THE SOFTWARE.
 ! **************************************************************************** !
 
+!> Convenience interfaces for reading, writing, and creating extended double precision
+!! real values in Lua tables.
+!!
+!! Lua numbers are stored in double precision, so values are converted when
+!! read from or written to Lua; these interfaces only extend the Fortran-side
+!! representation.
 module aot_extdouble_table_module
   use flu_binding
   use flu_kinds_module, only: double_k
@@ -120,7 +126,7 @@ contains
     !> Value of the table entry if it exists.
     real(kind=xdble_k), intent(out) :: val
 
-    !> Error code to indicate what kind of problem might have occured.
+    !> Error code to indicate what kind of problem might have occurred.
     integer, intent(out) :: ErrCode
 
     !> Name of the entry to look for.

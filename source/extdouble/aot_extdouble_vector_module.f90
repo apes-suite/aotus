@@ -27,8 +27,9 @@
 !> This module provides some convenience functions to access complete vectors
 !! from a lua table at once.
 !!
-!! It provides two generic interfaces, one for vectors inside tables, and one
-!! for vectors defined as global variables (get_config_val).
+!! It provides generic interfaces for extended double precision vectors inside
+!! tables, as global variables, and on top of the Lua stack. Lua numbers are
+!! stored in double precision and converted on retrieval.
 !! Vectors might be accessed with a variable length, to be defined by the
 !! Lua table and allocated in the get_ routines or with a fixed length.
 !! For the variable length vectors, a maximal length has to be provided
@@ -56,10 +57,13 @@ module aot_extdouble_vector_module
     module procedure get_table_extdouble_vvect
   end interface
 
+  !> Get an allocatable extended double precision vector of unknown length from a table.
   interface aot_table_get_val
     module procedure get_table_extdouble_vvect
   end interface
 
+  !> Get an allocatable extended double precision vector of unknown length from the top
+  !! of the Lua stack.
   interface aot_top_get_val
     module procedure get_top_extdouble_vvect
   end interface
@@ -75,10 +79,13 @@ module aot_extdouble_vector_module
     module procedure get_table_extdouble_v
   end interface
 
+  !> Get a fixed-size extended double precision vector of known length from a table.
   interface aot_table_get_val
     module procedure get_table_extdouble_v
   end interface
 
+  !> Get a fixed-size extended double precision vector of known length from the top of
+  !! the Lua stack.
   interface aot_top_get_val
     module procedure get_top_extdouble_v
   end interface
@@ -212,6 +219,12 @@ contains
   end subroutine get_table_extdouble_v
 
 
+  !> Read a vector of unknown length from the top of the Lua stack.
+  !!
+  !! The top stack entry is interpreted as a Lua table and consumed from the
+  !! stack. The returned vector is allocated up to maxlength entries. Missing
+  !! entries are filled from default when provided. Lua numbers are converted
+  !! from double to extended double precision.
   subroutine get_top_extdouble_vvect(val, ErrCode, maxlength, L, default)
     type(flu_State) :: L !< Handle to the lua script
 
@@ -298,6 +311,13 @@ contains
   end subroutine get_top_extdouble_vvect
 
 
+  !> Read a vector of known length from the top of the Lua stack.
+  !!
+  !! The top stack entry is interpreted as a Lua table and consumed from the
+  !! stack. The provided val array keeps its length; entries missing from the
+  !! table are filled from default where available. Per-entry problems are
+  !! reported in ErrCode. Lua numbers are converted from double to extended double
+  !! precision.
   subroutine get_top_extdouble_v(val, ErrCode, L,  default)
     type(flu_State) :: L !< Handle to the lua script
 

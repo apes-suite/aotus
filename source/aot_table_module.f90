@@ -187,6 +187,7 @@ contains
     !! It allows the access to unnamed arrays in the Lua tables.
     integer, intent(in), optional :: pos
 
+    !> True if the entry exists and is not nil.
     logical :: exists
 
     integer :: toptype
@@ -216,7 +217,7 @@ contains
     !> Value of the table entry if it exists.
     real(kind=single_k), intent(out) :: val
 
-    !> Error code to indicate what kind of problem might have occured.
+    !> Error code to indicate what kind of problem might have occurred.
     integer, intent(out) :: ErrCode
 
     !> Name of the entry to look for.
@@ -270,7 +271,7 @@ contains
     !> Value of the table entry if it exists.
     real(kind=double_k), intent(out) :: val
 
-    !> Error code to indicate what kind of problem might have occured.
+    !> Error code to indicate what kind of problem might have occurred.
     integer, intent(out) :: ErrCode
 
     !> Name of the entry to look for.
@@ -324,7 +325,7 @@ contains
     !> Value of the table entry if it exists.
     integer(kind=int_k), intent(out) :: val
 
-    !> Error code to indicate what kind of problem might have occured.
+    !> Error code to indicate what kind of problem might have occurred.
     integer, intent(out) :: ErrCode
 
 
@@ -378,7 +379,7 @@ contains
     !> Value of the table entry if it exists.
     integer(kind=long_k), intent(out) :: val
 
-    !> Error code to indicate what kind of problem might have occured.
+    !> Error code to indicate what kind of problem might have occurred.
     integer, intent(out) :: ErrCode
 
     !> Name of the entry to look for.
@@ -432,7 +433,7 @@ contains
     !> Value of the table entry if it exists.
     logical, intent(out) :: val
 
-    !> Error code to indicate what kind of problem might have occured.
+    !> Error code to indicate what kind of problem might have occurred.
     integer, intent(out) :: ErrCode
 
     !> Name of the entry to look for.
@@ -489,7 +490,7 @@ contains
     !> Value of the table entry if it exists.
     type(c_ptr), intent(out) :: val
 
-    !> Error code to indicate what kind of problem might have occured.
+    !> Error code to indicate what kind of problem might have occurred.
     integer, intent(out) :: ErrCode
 
     !> Name of the entry to look for.
@@ -543,7 +544,7 @@ contains
     !> Value of the table entry if it exists.
     character(len=*), intent(out) :: val
 
-    !> Error code to indicate what kind of problem might have occured.
+    !> Error code to indicate what kind of problem might have occurred.
     integer, intent(out) :: ErrCode
 
     !> Name of the entry to look for.
@@ -590,23 +591,21 @@ contains
   !===========================================================================!
 
 
-  !> Put the top of the stack into a table.
+  !> Store the value on top of the Lua stack into a table.
+  !!
+  !! If key or pos is given and thandle refers to a valid table below the top
+  !! of the stack, the top value is stored and removed from the stack.
+  !! Otherwise the routine does nothing.
   subroutine aot_table_set_top(L, thandle, key, pos)
     type(flu_State) :: L !! Handle to the Lua script.
 
-    !> Handle to the table to look the value up in.
+    !> Handle to the table to write into.
     integer, intent(in) :: thandle
 
-    !> Name of the entry to look for.
-    !!
-    !! Key and pos are both optional, however at least one of them has to be
-    !! supplied.
-    !! The key takes precedence over the pos if both are given.
+    !> Name of the entry to set. If both key and pos are given, key is used.
     character(len=*), intent(in), optional :: key
 
-    !> Position of the entry to look for in the table.
-    !!
-    !! It allows the access to unnamed arrays in the Lua tables.
+    !> Position of the entry to set. Used when key is not provided.
     integer, intent(in), optional :: pos
 
     integer :: indpos
@@ -646,20 +645,20 @@ contains
   subroutine set_table_real(val, L, thandle, key, pos)
     type(flu_State) :: L !! Handle to the Lua script.
 
-    !> Handle to the table to look the value up in.
+    !> Handle to the table to write into.
     integer, intent(in) :: thandle
 
-    !> Value of the table entry if it exists.
+    !> Value to set in the table.
     real(kind=single_k), intent(in) :: val
 
-    !> Name of the entry to look for.
+    !> Name of the entry to set.
     !!
     !! Key and pos are both optional, however at least one of them has to be
     !! supplied.
     !! The key takes precedence over the pos if both are given.
     character(len=*), intent(in), optional :: key
 
-    !> Position of the entry to look for in the table.
+    !> Position of the entry to set in the table.
     !!
     !! It allows the access to unnamed arrays in the Lua tables.
     integer, intent(in), optional :: pos
@@ -692,20 +691,20 @@ contains
   subroutine set_table_double(val, L, thandle, key, pos)
     type(flu_State) :: L !! Handle to the Lua script.
 
-    !> Handle to the table to look the value up in.
+    !> Handle to the table to write into.
     integer, intent(in) :: thandle
 
-    !> Value of the table entry if it exists.
+    !> Value to set in the table.
     real(kind=double_k), intent(in) :: val
 
-    !> Name of the entry to look for.
+    !> Name of the entry to set.
     !!
     !! Key and pos are both optional, however at least one of them has to be
     !! supplied.
     !! The key takes precedence over the pos if both are given.
     character(len=*), intent(in), optional :: key
 
-    !> Position of the entry to look for in the table.
+    !> Position of the entry to set in the table.
     !!
     !! It allows the access to unnamed arrays in the Lua tables.
     integer, intent(in), optional :: pos
@@ -738,20 +737,20 @@ contains
   subroutine set_table_integer(val, L, thandle, key, pos)
     type(flu_State) :: L !! Handle to the Lua script.
 
-    !> Handle to the table to look the value up in.
+    !> Handle to the table to write into.
     integer, intent(in) :: thandle
 
-    !> Value of the table entry if it exists.
+    !> Value to set in the table.
     integer(kind=int_k), intent(in) :: val
 
-    !> Name of the entry to look for.
+    !> Name of the entry to set.
     !!
     !! Key and pos are both optional, however at least one of them has to be
     !! supplied.
     !! The key takes precedence over the pos if both are given.
     character(len=*), intent(in), optional :: key
 
-    !> Position of the entry to look for in the table.
+    !> Position of the entry to set in the table.
     !!
     !! It allows the access to unnamed arrays in the Lua tables.
     integer, intent(in), optional :: pos
@@ -784,20 +783,20 @@ contains
   subroutine set_table_long(val, L, thandle, key, pos)
     type(flu_State) :: L !! Handle to the Lua script.
 
-    !> Handle to the table to look the value up in.
+    !> Handle to the table to write into.
     integer, intent(in) :: thandle
 
-    !> Value of the table entry if it exists.
+    !> Value to set in the table.
     integer(kind=long_k), intent(in) :: val
 
-    !> Name of the entry to look for.
+    !> Name of the entry to set.
     !!
     !! Key and pos are both optional, however at least one of them has to be
     !! supplied.
     !! The key takes precedence over the pos if both are given.
     character(len=*), intent(in), optional :: key
 
-    !> Position of the entry to look for in the table.
+    !> Position of the entry to set in the table.
     !!
     !! It allows the access to unnamed arrays in the Lua tables.
     integer, intent(in), optional :: pos
@@ -923,7 +922,7 @@ contains
 
     type(flu_State) :: L !! Handle to the Lua script.
 
-    !> Handle to the table to look the value up in.
+    !> Handle to the table to write into.
     integer, intent(in) :: thandle
 
     !> Pointer to set in the table.

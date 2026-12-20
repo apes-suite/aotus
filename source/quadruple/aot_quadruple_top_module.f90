@@ -22,6 +22,10 @@
 ! OR OTHER DEALINGS IN THE SOFTWARE.
 ! **************************************************************************** !
 
+!> Top-of-stack retrieval for quadruple precision real values.
+!!
+!! Lua numbers are stored in double precision, so values are converted when
+!! read through this module.
 module aot_quadruple_top_module
   use flu_binding
   use aot_err_module, only: aoterr_Fatal, aoterr_NonExistent, &
@@ -33,10 +37,12 @@ module aot_quadruple_top_module
 
   public :: aot_top_get_val
 
+  !> Interpret the topmost Lua stack entry as a quadruple precision real.
   interface aot_top_get_val
     module procedure aot_top_get_quadruple
   end interface
 
+  !> Quadruple precision real kind.
   integer, parameter, public :: quad_k = selected_real_kind(33)
 
 contains
@@ -50,7 +56,7 @@ contains
     !> Value of the Variable in the script
     real(kind=quad_k), intent(out) :: val
 
-    !> Error code to indicate what kind of problem might have occured.
+    !> Error code to indicate what kind of problem might have occurred.
     integer, intent(out) :: ErrCode
 
     !> Some default value, that should be used, if the variable is not set in
