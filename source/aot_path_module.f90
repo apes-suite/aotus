@@ -66,7 +66,7 @@ module aot_path_module
 
     !> Link to possible child of this node
     type(aot_path_node_type), pointer :: child => NULL()
-  end type
+  end type aot_path_node_type
 
   !> This type is the main data structure of the module and describes the path.
   !!
@@ -85,7 +85,7 @@ module aot_path_module
 
     !> Moving head through the linked list of path nodes.
     type(aot_path_node_type), pointer :: head => NULL()
-  end type
+  end type aot_path_type
 
   !> Taking care of the linked list in a copying routine for the assignment of
   !! aot_path_type.

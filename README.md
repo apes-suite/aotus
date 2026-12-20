@@ -8,7 +8,7 @@ The AOTUS library provides a Fortran wrapper around the C-API of the
 scripts as configuration files in Fortran applications.
 
 Please visit the
-[FORD generated documentation](https://apes-suite.github.io/aotus/)
+[FORD generated documentation](https://apes-suite.org/aotus/)
 for more information on its usage and details.
 
 

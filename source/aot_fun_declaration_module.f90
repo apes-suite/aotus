@@ -38,7 +38,7 @@ module aot_fun_declaration_module
     integer :: handle = 0             !< Stack index of the function handle.
     integer :: arg_count = 0          !< Number of arguments currently pushed.
     integer(kind=long_k) :: id = 0    !< Unique pointer-based function id.
-  end type
+  end type aot_fun_type
 
   public :: aot_fun_type
 

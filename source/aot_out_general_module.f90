@@ -55,7 +55,7 @@ module aot_out_general_module
     logical :: externalOpen
     !> Number of spaces added per indentation level.
     integer :: in_step
-  end type
+  end type aot_out_type
 
 
 contains
