@@ -53,16 +53,16 @@ module aot_path_module
   type aot_path_node_type
     !> What type of node is this?
     !! Currently supported are function and table
-    character(len=16) :: NodeType
+    character(len=16) :: NodeType = ''
 
     !> How to look up this node, by key or position?
-    character(len=16) :: ID_kind
+    character(len=16) :: ID_kind = ''
 
     !> Identifying key
-    character(len=80) :: key
+    character(len=80) :: key = ''
 
     !> Identifying position
-    integer :: pos
+    integer :: pos = 0
 
     !> Link to possible child of this node
     type(aot_path_node_type), pointer :: child => NULL()
@@ -124,7 +124,7 @@ contains
   !! to look the path up in and emptying the path completely.
   subroutine aot_init_path(me, Filename)
     !> Path object to initialize
-    type(aot_path_type), intent(out) :: me
+    type(aot_path_type), intent(inout) :: me
     !> Filename of the Lua script, this path is located in
     character(len=*), optional, intent(in) :: Filename
 
@@ -152,6 +152,8 @@ contains
     do while (.not. emptied)
       call aot_path_delNode(me, emptied)
     end do
+    nullify(me%GlobalNode)
+    nullify(me%head)
     me%LuaFilename = ''
     me%rootHandle = 0
   end subroutine aot_fin_path
@@ -215,10 +217,15 @@ contains
     emptyList = .true.
 
     if (associated(me%GlobalNode)) then
-      curNode => me%GlobalNode
-
-      do
-        if (associated(curNode%child)) then
+      if (associated(me%GlobalNode, me%head)) then
+        ! There is just the global node, no children yet.
+        curNode => me%head
+        nullify(me%GlobalNode)
+        nullify(me%head)
+        deallocate(curNode)
+      else
+        curNode => me%GlobalNode
+        do while (associated(curNode%child))
           if (associated(curNode%child, me%head)) then
             ! Found second Last Node (its child is the head)
             nullify(curNode%child)
@@ -227,19 +234,13 @@ contains
             ! The list is not empty, there is at least one
             ! node remaining.
             emptyList = .false.
-            ! Leave the loop
             exit
           end if
-        else
-          ! There is just the global node, no childs yet
-          nullify(me%globalNode)
-          deallocate(me%head)
-          ! Leave the loop
-          exit
-        end if
-        curNode => curNode%child
-      end do
-
+          curNode => curNode%child
+        end do
+      end if
+    else
+      nullify(me%head)
     end if
 
     if (present(isEmpty)) then
@@ -259,7 +260,13 @@ contains
 
     type(aot_path_node_type), pointer :: curNode
 
+    if (associated(left%GlobalNode) .and. associated(right%GlobalNode)) then
+      if (associated(left%GlobalNode, right%GlobalNode)) return
+    end if
+
     call aot_fin_path(left)
+    nullify(left%GlobalNode)
+    nullify(left%head)
 
     left%LuaFilename = right%LuaFilename
     left%roothandle = right%roothandle
@@ -315,17 +322,21 @@ contains
     ! open the table until it reaches the final head node
     call aot_path_open_table( me, conf, myHandle, openLua )
 
-    if (me%head%NodeType == 'function') then
-      select case(me%head%ID_kind)
-      case('key')
-        if (associated(me%head, me%GlobalNode)) then
-          call aot_fun_open(L=conf, fun=fun, key=me%head%key)
-        else
-          call aot_fun_open(L=conf, parent=myHandle, fun=fun, key=me%head%key)
-        end if
-      case('position')
-        call aot_fun_open(L=conf, parent=myHandle, fun=fun, pos=me%head%pos)
-      end select
+    if (associated(me%head)) then
+      if (trim(me%head%NodeType) == 'function') then
+        select case(trim(me%head%ID_kind))
+        case('key')
+          if (associated(me%head, me%GlobalNode)) then
+            call aot_fun_open(L=conf, fun=fun, key=me%head%key)
+          else
+            call aot_fun_open(L=conf, parent=myHandle, fun=fun, &
+              &               key=me%head%key)
+          end if
+        case('position')
+          call aot_fun_open(L=conf, parent=myHandle, fun=fun, &
+            &               pos=me%head%pos)
+        end select
+      end if
     end if
 
   end subroutine aot_path_open_fun
@@ -366,32 +377,43 @@ contains
       call open_config_file(conf, me%LuaFilename)
     end if
 
+    thandle = 0
+    me%rootHandle = 0
     curNode => me%GlobalNode
+    if (.not. associated(curNode)) return
 
-    if (curNode%NodeType == 'table') then
-      select case(curNode%ID_kind)
-      case('key')
-        call aot_table_open(L=conf, thandle=me%roothandle, key=curNode%key)
-      end select
-      if (associated(curNode%child)) then
-        curNode => curNode%child
-        myHandle = me%rootHandle
-      end if
-    end if
+    if (trim(curNode%NodeType) /= 'table') return
 
-    do while(associated(curNode%child))
+    select case(trim(curNode%ID_kind))
+    case('key')
+      call aot_table_open(L=conf, thandle=me%rootHandle, key=curNode%key)
+    case default
+      return
+    end select
+
+    if (me%rootHandle == 0) return
+    myHandle = me%rootHandle
+    curNode => curNode%child
+
+    do while(associated(curNode))
+      if (trim(curNode%NodeType) /= 'table') exit
+
       prevHandle = myHandle
 
-      select case(curNode%ID_kind)
+      select case(trim(curNode%ID_kind))
       case('key')
         call aot_table_open(L=conf, thandle=myHandle, parent=prevHandle, &
           &                 key=curNode%key)
       case('position')
         call aot_table_open(L=conf, thandle=myHandle, parent=prevHandle, &
           &                 pos=curNode%pos)
+      case default
+        myHandle = 0
+        exit
       end select
-      curNode => curNode%child
 
+      if (myHandle == 0) exit
+      curNode => curNode%child
     end do
 
     thandle = myHandle
@@ -433,6 +455,7 @@ contains
 
     if (me%roothandle /= 0) then
       call aot_table_close(L=conf, thandle=me%roothandle)
+      me%rootHandle = 0
     end if
 
     if (present(closeLua)) then
@@ -468,17 +491,20 @@ contains
     if (associated(path%globalNode)) then
       current => path%globalNode
       do while(associated(current))
-        if (associated(current,path%globalNode)) then
-          ! Add the length of the first node
-          pathLength = len_trim(adjustl(current%key))
+        if (trim(current%ID_kind) == 'position') then
+          write(posstr,'(i0)') current%pos
+          if (associated(current, path%globalNode)) then
+            pathLength = len_trim(posstr) + 2
+          else
+            pathLength = pathLength + len_trim(posstr) + 2
+          end if
         else
-          if (trim(current%ID_kind) == 'key') then
+          if (associated(current, path%globalNode)) then
+            ! Add the length of the first node
+            pathLength = len_trim(adjustl(current%key))
+          else
             ! Add the length of a following node and the delimiter char
             pathLength = pathLength + len_trim(adjustl(current%key)) + 1
-          else
-            ! Length of the position number and 2 places for brackets.
-            write(posstr,'(i0)') current%pos
-            pathLength = pathLength + len_trim(posstr) + 2
           end if
         end if
         current => current%child
@@ -490,7 +516,12 @@ contains
       current => path%globalNode
       do while(associated(current))
         if (associated(current,path%globalNode)) then
-          pathAsString = trim(adjustl(current%key))
+          if (trim(current%ID_kind) == 'position') then
+            write(posstr,'(i0)') current%pos
+            pathAsString = '[' // trim(posstr) // ']'
+          else
+            pathAsString = trim(adjustl(current%key))
+          end if
         else
           if (trim(current%ID_kind) == 'key') then
             pathAsString = trim(pathAsString) // '.' &
