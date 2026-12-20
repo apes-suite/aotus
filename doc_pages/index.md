@@ -290,11 +290,22 @@ This should cover the most typical tasks for configurations.
 
 ### Vectors
 
-In addition to the scalar retrieval routines, there is an aot_vector_module
-provided, which provides interfaces with arrays of rank 1 to access vectorial
-data in form of tables.
-They follow the same interfaces, as the scalar routines, however the values,
-error codes and defaults have to be one-dimensional arrays.
+In addition to the scalar retrieval routines, the [[aot_vector_module]]
+provides generic interfaces for one-dimensional arrays. Supported element
+types are integers (`int_k` and `long_k`), single- and double-precision reals
+(with optional quadruple and extended-double convenience interfaces when
+available), logicals, and strings. Complex and userdata vectors are not
+supported.
+
+There are two forms of the vector interface: fixed-size arrays and allocatable
+arrays. Both follow the scalar interfaces for global variables and tables, so
+they accept the same optional `thandle`, `key`, and `pos` arguments. As with
+the scalar interfaces, keyword arguments should be used because the optional
+arguments occur before later positional arguments:
+
+#### Fixed-size vectors
+
+For a preallocated vector, use:
 
     :::fortran
     call aot_get_val(val=val, ErrCode=errCode, L=L, key=key, default=default)
@@ -302,37 +313,73 @@ error codes and defaults have to be one-dimensional arrays.
 Where:
 
 * **L**: is the Lua context of type flu_state
-* **key**: is a string identifying the variable you want to retrieve
-* **val(:)**: is the array the vector should be stored in
-* **errCode(:)**: Returns an error code with various bits set for different errors,
-  which might happen, while retrieving each component of the vector.
-  They can be checked by btest, and the different error codes are encoded in
-  parameters:
-    * **aoterr_fatal**: Something went irrecoverably wrong
-    * **aoterr_nonExistent**: The requested component is not set in the Lua script
-    * **aoterr_wrongType**: The requested component in the Lua script does not
-      meet the requested data type
-    * For example you can check for a fatal error by using
-      "btest(errCode(1), aoterr_fatal)"
-* _optional_ **default(:)**: A default vector to put into the variable, if the
-  variable is not provided in the Lua script, it also fills vectors, which are
-  only partially defined in the configuration script.
+* **key**: is a string identifying the variable to retrieve
+* **val(:)**: is the preallocated output array
+* **errCode(:)**: has the same length as `val` and receives an error code for
+  each component
+* _optional_ **default(:)**: supplies fallback values for missing components;
+  if it is longer than `val`, only the matching prefix is used
+* optional **thandle** and **pos** select a vector inside a table instead of a
+  global variable
 
-The interface for vectors within other tables is defined accordingly.
-In the interface described above, the conf_val vector has a given size and
-just the values need to be filled.
-However, it might be necessary to retrieve arrays, of which the size is not
-known beforehand, and should depend on the table definition in the configuration.
-For these cases there are additional routines defined, which take allocatable
-arrays as input.
-These are then allocated and filled according to the configuration or the
-provided default vector.
-In these interfaces you have to provide an additional parameter **maxlength**
-that limits the size of the vector to allocate.
-If the Lua variable in question is not a table but rather a scalar of the
-correct type, an array of length 1 will be created for this single value.
-For undefined vectors zero sized arrays are returned for the values and the
-error codes.
+For a table, entries are read up to `size(val)`. If the table is longer, extra
+entries are ignored. If the table is shorter, components that can be covered by
+`default` are filled from the default and marked `aoterr_NonExistent`; remaining
+components are marked `aoterr_Fatal`. If no table is found, the default fills
+the available components and the rest are marked as fatal/non-existent.
+
+#### Allocatable vectors
+
+For a vector whose size is determined by the Lua input, use allocatable output
+and error-code arrays and provide the required `maxlength` argument:
+
+    :::fortran
+    call aot_get_val(val=val, ErrCode=errCode, maxlength=maxlength, &
+      &              L=L, key=key, default=default)
+
+Where:
+
+* **val(:)**: is an allocatable array that is allocated by the routine
+* **errCode(:)**: is an allocatable array allocated to the same length as `val`
+* **maxlength**: is the required upper limit for the allocated length
+* _optional_ **default(:)**: supplies fallback values and is clipped to
+  `maxlength`
+* **key**, **thandle**, and **pos** identify the variable as in the scalar and
+  fixed-size interfaces
+
+The behavior for allocatable vectors is:
+
+* A Lua table is read up to `min(maxlength, table length)` entries. If the
+  table is longer than `maxlength`, only the first `maxlength` entries are
+  returned.
+* If the Lua variable is a scalar of the correct type and `maxlength > 0`, a
+  one-element array is allocated and filled. If `maxlength <= 0`, zero-sized
+  arrays are returned.
+* If the variable is missing, empty, or not a table and a `default` is
+  provided, the default is returned with length `min(maxlength, size(default))`
+  and components are marked `aoterr_NonExistent`. Without a default, zero-sized
+  value and error arrays are returned.
+* Defaults are used for the first `min(size(default), result length)` table
+  components when entries are missing or cannot be converted to the requested
+  type. Out-of-range table entries are not processed.
+
+Error codes for vector components use the same bits as scalar reads:
+
+* **aoterr_fatal**: something went irrecoverably wrong for this component
+* **aoterr_nonExistent**: the requested component is not set in the Lua script
+* **aoterr_wrongType**: the requested component in the Lua script does not
+  match the requested data type
+
+For example, a component can be checked with:
+
+    :::fortran
+    if (btest(errCode(i), aoterr_fatal)) then
+      ...
+    end if
+
+The vector interfaces are also available through [[aot_table_get_val]] for
+variables inside tables and through [[aot_top_get_val]] for vectors already on
+top of the Lua stack.
 
 Using Fortran Code in Lua Scripts
 ---------------------------------
