@@ -59,7 +59,10 @@ program flu_binding_test
   real :: realval
   real(kind=c_double) :: doubleval
   character(len=64) :: chunk
+  character(len=80) :: longname
   character(len=1) :: code_buf(64)
+  character, pointer :: str(:) => NULL()
+  integer :: strlen
 
   call reset_checks()
 
@@ -67,6 +70,8 @@ program flu_binding_test
   ! State lifecycle
   ! -------------------------------------------------------------------------
   call check(.not. flu_isopen(empty_state), 'fresh state is not open')
+  call flu_close(empty_state)
+  call check(.not. flu_isopen(empty_state), 'closing fresh state is safe')
   L = fluL_newstate()
   call check(flu_isopen(L), 'fluL_newstate returns open state')
   call check(flu_gettop(L) == 0, 'initial stack is empty')
@@ -160,6 +165,12 @@ program flu_binding_test
   call flu_pushstring(L, '123')
   call check(flu_isNumber(L, -1), 'numeric string isNumber')
   call check(flu_tonumber(L, -1) == 123.0, 'numeric string tonumber')
+  call flu_pop(L)
+
+  call flu_pushnil(L)
+  str => flu_tolstring(L, -1, strlen)
+  call check(.not. associated(str), 'tolstring on nil returns null pointer')
+  call check(strlen == 0, 'tolstring on nil returns zero length')
   call flu_pop(L)
 
   call flu_pushinteger(L, intval)
@@ -328,6 +339,16 @@ program flu_binding_test
   call check(flu_tonumber(L, -1) == 7.0, 'loadbuffer without name result')
   call flu_pop(L)
 
+  longname = repeat('x', len(longname))
+  call make_char_buffer('return 7+8', code_buf)
+  err = fluL_loadbuffer(L, code_buf, trim(longname))
+  call check(err == 0, 'loadbuffer with long name status')
+  err = flu_pcall(L, 0, 1, 0)
+  call check(err == 0, 'loadbuffer with long name pcall status')
+  call check(flu_tonumber(L, -1) == 15.0, &
+    &        'loadbuffer with long name result')
+  call flu_pop(L)
+
   open(unit=24, file='flu_binding_test_chunk.lua', action='write', &
     &  status='replace'                                            )
   write(24, '(a)') 'return 21*2'
@@ -350,6 +371,9 @@ program flu_binding_test
   call check(associated(buf%buffer), 'dump buffer associated')
   call flu_free_cbuf(buf)
   call check(.not. associated(buf%buffer), 'free_cbuf nullifies buffer')
+  call check(.not. c_associated(buf%ptr), 'free_cbuf clears pointer')
+  call flu_free_cbuf(buf)
+  call check(.not. c_associated(buf%ptr), 'double free_cbuf is safe')
   err = flu_pcall(L, 0, 1, 0)
   call check(err == 0, 'pcall dumped chunk status')
   call check(flu_tonumber(L, -1) == 42.0, 'pcall dumped chunk result')
@@ -399,6 +423,8 @@ program flu_binding_test
 
   call flu_close(L)
   call check(.not. flu_isopen(L), 'close marks main state closed')
+  call flu_close(L)
+  call check(.not. flu_isopen(L), 'double close is safe')
 
   call check_summary()
 
