@@ -68,9 +68,6 @@
                 <li class="nav-item">
                   <a class="nav-link" href="./lists/types.html">Derived Types</a>
                 </li>
-                <li class="nav-item">
-                  <a class="nav-link" href="./program/test.html">Program</a>
-                </li>
             </ul>
               <div class="d-flex align-items-end flex-grow-1">
                 <form action="./search.html" role="search" class="ms-auto">
@@ -92,7 +89,7 @@
         
         
         
-        <a class="btn btn-lg btn-primary" href="https://apes-suite.org/pages/aotus" role="button">The Web</a>
+        <a class="btn btn-lg btn-primary" href="https://apes-suite.org/aotus/" role="button">The Web</a>
       </p>
     </div>
 
@@ -108,7 +105,7 @@ scripts as configuration files in Fortran applications.</p>
  please have a look into the LICENSE file for details.</em></p>
 <p>Aotus is part of the <a href="https://apes-suite.org/">APES suite</a>.</p>
 <h2>How To Build</h2>
-<p><a href="http://waf.io/">Waf</a> is used as build system.</p>
+<p><a href="http://waf.io/">Waf</a> is the primary build and test system.</p>
 <p>Run:</p>
 <div class="codehilite"><pre><span></span><code>./waf<span class="w"> </span>configure<span class="w"> </span>build
 </code></pre></div>
@@ -142,53 +139,24 @@ make
 <div class="codehilite"><pre><span></span><code>./configure<span class="w"> </span>--help
 </code></pre></div>
 
-<h3>Build with the smeka system</h3>
-<p>The Aotus library can also be built by using the provided <code>Makefile.smeka</code>,
-which utilizes the <a href="https://github.com/zerothi/smeka">smeka</a> build system.</p>
-<p>This build system requires the compilation in a subdirectory.
-A minimal compilation (defaulting to the GNU compiler suite,
-<code>gfortran</code>/<code>gcc</code>) is achieved by running:</p>
-<div class="codehilite"><pre><span></span><code>mkdir<span class="w"> </span>build
-<span class="nb">cd</span><span class="w"> </span>build
-<span class="o">{</span>
-<span class="nb">echo</span><span class="w"> </span><span class="s1">'TOP_DIR = ..'</span>
-<span class="nb">echo</span><span class="w"> </span><span class="s1">'include $(TOP_DIR)/Makefile.smeka'</span>
-<span class="o">}</span><span class="w"> </span>&gt;<span class="w"> </span>Makefile
-make
+<h3>Build with FPM</h3>
+<p>As an alternative to waf, the Aotus library can be built and installed with
+<a href="https://fpm.fortran-lang.org/">FPM</a>. Waf remains the primary build and test
+system; the FPM manifest covers library build and installation only.</p>
+<p>To build the library:</p>
+<div class="codehilite"><pre><span></span><code>fpm<span class="w"> </span>build
 </code></pre></div>
 
-<p>and the resulting <em>libaotus.a</em> will be put in that directory.
-To control the compiler flags you may create a file <code>setup.make</code>,
-which can define the usual <code>FC</code>, <code>FFLAGS</code>, <code>CC</code>, <code>CFLAGS</code>, <code>INCLUDES</code>
-and <code>LIBS</code> variables which are used for compilation, and linking.
-For instance, to compile with just the <code>-g</code> flag, you can use:</p>
-<div class="codehilite"><pre><span></span><code><span class="o">{</span>
-<span class="nb">echo</span><span class="w"> </span><span class="nv">FFLAGS</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>-g
-<span class="nb">echo</span><span class="w"> </span><span class="nv">CFLAGS</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>-g
-<span class="o">}</span><span class="w"> </span>&gt;<span class="w"> </span>setup.make
+<p>To install the library and its module files:</p>
+<div class="codehilite"><pre><span></span><code>fpm<span class="w"> </span>install<span class="w"> </span>--prefix<span class="w"> </span><span class="nv">$HOME</span>/aotus
 </code></pre></div>
 
-<p>Note that the default compiler is still the GNU suite.</p>
-<p>Aotus may be built with two variations of extended precisions. They may
-individually be turned on by setting these variables:</p>
-<div class="codehilite"><pre><span></span><code><span class="nv">EXTDOUBLE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span>#<span class="w"> </span><span class="nv">defaults</span><span class="w"> </span><span class="nv">to</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="k">do</span><span class="w"> </span><span class="nv">not</span><span class="w"> </span><span class="nv">build</span><span class="w"> </span><span class="nv">with</span><span class="w"> </span><span class="nv">extended</span><span class="w"> </span><span class="nv">double</span>
-<span class="nv">QUADRUPLE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span>#<span class="w"> </span><span class="nv">defaults</span><span class="w"> </span><span class="nv">to</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="k">do</span><span class="w"> </span><span class="nv">not</span><span class="w"> </span><span class="nv">build</span><span class="w"> </span><span class="nv">with</span><span class="w"> </span><span class="nv">quadruple</span><span class="w"> </span><span class="nv">double</span>
-</code></pre></div>
-
-<p>To install the library together with the modules in a given directory,
-you can run:</p>
-<div class="codehilite"><pre><span></span><code>make<span class="w"> </span>install<span class="w"> </span><span class="nv">PREFIX</span><span class="o">=</span><span class="nv">$HOME</span>/aotus
-</code></pre></div>
-
-<p>This will create <code>bin/</code>, <code>include/</code> and <code>lib/</code> directories within the
-<code>PREFIX</code> path with the typical libraries and modules.</p>
-<p><em>NOTE</em>: Currently <code>liblua.a</code> is not added to the archive, this may easily be
-achieved by performing this shell command (after having run <code>make</code>)</p>
-<div class="codehilite"><pre><span></span><code>rm<span class="w"> </span>libaotus.a
-ar<span class="w"> </span>-ru<span class="w"> </span>libaotus.a<span class="w"> </span>*.o
-ranlib<span class="w"> </span>libaotus.a
-</code></pre></div>
-
+<p>FPM builds the bundled Lua library and the LuaFortran bindings through local
+dependency packages. The Fortran compiler must support the real kinds used by
+the quadruple and extended-double convenience modules. The complete unit test
+suite is run with waf.</p>
+<p>If you use FPM and waf in the same checkout, you can keep their build trees
+separate by passing <code>--build-dir build_fpm</code> to FPM or setting <code>FPM_BUILD_DIR</code>.</p>
 <h2>What is Built</h2>
 <p>For your convenience the Lua library is included in version 5.5.1 (released
 2026-08-03).
@@ -337,13 +305,13 @@ THE SOFTWARE.</p>
             <p>
               Aotus
  was developed by APES Team<br>              &copy; 2026 <a rel="license" href="https://opensource.org/licenses/MIT">MIT</a>
-<br /><small>11f1b74f1188</small></p>
+<br /><small>f86655f5c5f3</small></p>
           </div>
           <div class="col">
             <p class="text-end">
               Documentation generated by
               <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
- on 2026-12-20T13:13:19.988017+0000             </p>
+ on 2026-12-20T20:30:35.742189+0000             </p>
           </div>
         </div>
         <br>

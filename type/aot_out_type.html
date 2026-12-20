@@ -68,9 +68,6 @@
                 <li class="nav-item">
                   <a class="nav-link" href="../lists/types.html">Derived Types</a>
                 </li>
-                <li class="nav-item">
-                  <a class="nav-link" href="../program/test.html">Program</a>
-                </li>
             </ul>
               <div class="d-flex align-items-end flex-grow-1">
                 <form action="../search.html" role="search" class="ms-auto">
@@ -141,7 +138,7 @@
             <a class="list-group-item" href="../type/aot_out_type.html#variable-outunit">outunit</a>
             <a class="list-group-item" href="../type/aot_out_type.html#variable-indent">indent</a>
             <a class="list-group-item" href="../type/aot_out_type.html#variable-stack">stack</a>
-            <a class="list-group-item" href="../type/aot_out_type.html#variable-level~3">level</a>
+            <a class="list-group-item" href="../type/aot_out_type.html#variable-level">level</a>
             <a class="list-group-item" href="../type/aot_out_type.html#variable-externalopen">externalOpen</a>
             <a class="list-group-item" href="../type/aot_out_type.html#variable-in_step">in_step</a>
         </div>
@@ -166,6 +163,12 @@
   
   
   
+    <div class="card card-primary">
+      <div class="card-header text-left"><h3 class="card-title">Source Code</h3></div>
+      <div class="list-group">
+        <a class="list-group-item" href="../type/aot_out_type.html#src">aot_out_type</a>
+      </div>
+    </div>
 
 
   </div>
@@ -205,7 +208,7 @@
                 <td></td>
                 <td></td>
             <td>
-                <p>Unit to write to</p>
+                <p>Unit to write to.</p>
             </td>
         </tr>
         <tr>
@@ -222,7 +225,7 @@
                 <td></td>
                 <td></td>
             <td>
-                <p>Indentation level (number of spaces)</p>
+                <p>Current indentation width in spaces.</p>
             </td>
         </tr>
         <tr>
@@ -239,12 +242,12 @@
                 <td></td>
                 <td></td>
             <td>
-                <p>Number of entries on each level</p>
+                <p>Number of entries written on each nesting level.</p>
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-level~3"></span>
+              <span class="anchor" id="variable-level"></span>
               integer,
             </td>
               <td>public</td>
@@ -256,7 +259,7 @@
                 <td></td>
                 <td></td>
             <td>
-                <p>Current nesting level in tables</p>
+                <p>Current nesting level in tables.</p>
             </td>
         </tr>
         <tr>
@@ -273,7 +276,7 @@
                 <td></td>
                 <td></td>
             <td>
-                <p>Flag if file opened outside the aot_out scope</p>
+                <p>True if the unit was supplied by the caller and must not be closed.</p>
             </td>
         </tr>
         <tr>
@@ -290,7 +293,7 @@
                 <td></td>
                 <td></td>
             <td>
-                <p>Number of spaces for each indentation level</p>
+                <p>Number of spaces added per indentation level.</p>
             </td>
         </tr>
     </tbody>
@@ -302,6 +305,25 @@
 
 
 
+    <section>
+    <h3><span class="anchor" id="src"></span>Source Code</h3>
+    <div class="hl codehilite"><pre><span></span><span class="w">  </span><span class="k">type </span><span class="n">aot_out_type</span>
+<span class="w">    </span><span class="c">!&gt; Unit to write to.</span>
+<span class="w">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">outunit</span>
+<span class="w">    </span><span class="c">!&gt; Current indentation width in spaces.</span>
+<span class="w">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">indent</span>
+<span class="w">    </span><span class="c">!&gt; Number of entries written on each nesting level.</span>
+<span class="w">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">stack</span><span class="p">(</span><span class="mi">100</span><span class="p">)</span>
+<span class="w">    </span><span class="c">!&gt; Current nesting level in tables.</span>
+<span class="w">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">level</span>
+<span class="w">    </span><span class="c">!&gt; True if the unit was supplied by the caller and must not be closed.</span>
+<span class="w">    </span><span class="kt">logical</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">externalOpen</span>
+<span class="w">    </span><span class="c">!&gt; Number of spaces added per indentation level.</span>
+<span class="w">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">in_step</span>
+<span class="w">  </span><span class="k">end type </span><span class="n">aot_out_type</span>
+</pre></div>
+
+    </section>
     
     </div>
   </div>
@@ -315,13 +337,13 @@
             <p>
               Aotus
  was developed by APES Team<br>              &copy; 2026 <a rel="license" href="https://opensource.org/licenses/MIT">MIT</a>
-<br /><small>11f1b74f1188</small></p>
+<br /><small>f86655f5c5f3</small></p>
           </div>
           <div class="col">
             <p class="text-end">
               Documentation generated by
               <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
- on 2026-12-20T13:13:19.988017+0000             </p>
+ on 2026-12-20T20:30:35.742189+0000             </p>
           </div>
         </div>
         <br>

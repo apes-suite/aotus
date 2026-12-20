@@ -68,9 +68,6 @@
                 <li class="nav-item">
                   <a class="nav-link" href="../lists/types.html">Derived Types</a>
                 </li>
-                <li class="nav-item">
-                  <a class="nav-link" href="../program/test.html">Program</a>
-                </li>
             </ul>
               <div class="d-flex align-items-end flex-grow-1">
                 <form action="../search.html" role="search" class="ms-auto">
@@ -135,7 +132,7 @@ portable file exchanges.</p>
 <h2>Writing a Lua Script</h2>
 <p>The output mechanism relies on a file-handle described by the <strong>aot_out_type</strong>.
 It is initialized with:</p>
-<div class="codehilite"><pre><span></span><code><span class="k">call </span><span class="n">aot_out_open</span><span class="p">(</span><span class="n">put_conf</span><span class="p">,</span><span class="w"> </span><span class="n">filename</span><span class="p">,</span><span class="w"> </span><span class="n">outUnit</span><span class="p">,</span><span class="w"> </span><span class="n">indentation</span><span class="p">)</span>
+<div class="codehilite"><pre><span></span><code><span class="k">call </span><span class="n">aot_out_open</span><span class="p">(</span><span class="n">put_conf</span><span class="p">,</span><span class="w"> </span><span class="n">filename</span><span class="p">,</span><span class="w"> </span><span class="n">outUnit</span><span class="p">,</span><span class="w"> </span><span class="n">indentation</span><span class="p">,</span><span class="w"> </span><span class="n">outstat</span><span class="p">)</span>
 </code></pre></div>
 
 <p>Where:</p>
@@ -145,21 +142,31 @@ It is initialized with:</p>
 <li><em>optional</em> <strong>outUnit</strong>: Pre-Connected file unit to write to</li>
 <li><em>optional</em> <strong>indentation</strong>: Number of spaces to use for indentation
    (defaults to 4).</li>
+<li><em>optional</em> <strong>outstat</strong>: IO status returned by the open operation. It is 0
+   on success. A nonzero value is returned if no output target was supplied or
+   the file could not be opened or the given unit is not connected.</li>
 </ul>
 <p>You either have to state the <strong>filename</strong> or the <strong>outUnit</strong>, if both are given,
 the filename will be used and outUnit ignored.
 When you specify a filename to open, the according file will be replaced, if it
-exists and opened for writing.</p>
+exists and opened for reading and writing. A pre-connected <strong>outUnit</strong> must
+already be opened when passed to <code>aot_out_open</code>; the caller remains responsible
+for closing it.</p>
 <p>After putting all values into the script, the output has to be finished with</p>
 <div class="codehilite"><pre><span></span><code><span class="k">call </span><span class="n">aot_out_close</span><span class="p">(</span><span class="n">put_conf</span><span class="p">)</span>
 </code></pre></div>
 
-<p>This will close the given handle and, if the file was opened it is closed as
-well.</p>
+<p>This will close the file if it was opened by <code>aot_out_open</code>. A pre-connected
+external unit is left open.</p>
 <p>The concept of writing into the Lua script is very similar to the reading.
 Values are written by calling <a href="../interface/aot_out_val.html">aot_out_val</a>, which is a generic interface for
 the various intrinsic types in Fortran, except complex numbers.
-The interface for scalar values looks like this:</p>
+Supported scalar types are default and long integers, single- and
+double-precision reals, logicals, and strings. Quadruple and extended-double
+overloads are additionally available when those precisions are compiled in.
+Strings are written as single-quoted Lua literals; single quotes, backslashes,
+newlines, carriage returns, and tabs are escaped automatically.</p>
+<p>The interface for scalar values looks like this:</p>
 <div class="codehilite"><pre><span></span><code><span class="k">call </span><span class="n">aot_out_val</span><span class="p">(</span><span class="n">put_conf</span><span class="p">,</span><span class="w"> </span><span class="n">val</span><span class="p">,</span><span class="w"> </span><span class="n">vname</span><span class="p">,</span><span class="w"> </span><span class="n">advance_previous</span><span class="p">)</span>
 </code></pre></div>
 
@@ -179,7 +186,8 @@ different:</p>
 <p>Where all parameters have the same meaning as in the scalar interface, and the
 additional optional parameter <strong>max_per_line</strong> indicates how many entries of
 the array should be put on a common line. If none is provided some default
-depending on the data type will be used.
+depending on the data type will be used. A non-positive value is ignored and
+also falls back to the data-type default.
 The opening bracket of the table will always be on the same line as the first
 entry, and the closing bracket on the same line as the last entry.</p>
 <h2>Writing to Tables</h2>
@@ -209,6 +217,27 @@ Opening a table is done with:</p>
 <li><em>optional</em> <strong>advance_previous</strong>: A flag to indicate the closing bracket
    should be put on a new line (default = .true.)</li>
 </ul>
+<h2>Converting Output to a Chunk</h2>
+<p>The contents written to the output unit can be converted into a Fortran string
+with:</p>
+<div class="codehilite"><pre><span></span><code><span class="k">call </span><span class="n">aot_out_toChunk</span><span class="p">(</span><span class="n">out_conf</span><span class="p">,</span><span class="w"> </span><span class="n">chunk</span><span class="p">,</span><span class="w"> </span><span class="n">ErrCode</span><span class="p">,</span><span class="w"> </span><span class="n">ErrString</span><span class="p">)</span>
+</code></pre></div>
+
+<p>Where:</p>
+<ul>
+<li><strong>out_conf</strong>: is the handle of an open output file</li>
+<li><strong>chunk</strong>: receives the script text, with newline characters between records</li>
+<li><em>optional</em> <strong>ErrCode</strong>: returns 0 on success, 1 if the output unit is not
+   opened, 2 if <code>chunk</code> is too short, or a positive IO status for read/rewind
+   errors</li>
+<li><em>optional</em> <strong>ErrString</strong>: human-readable error description</li>
+</ul>
+<p>If neither <code>ErrCode</code> nor <code>ErrString</code> is provided, the routine prints an error
+message and stops on failure. The output unit must be open and readable.
+Files opened through <code>aot_out_open</code> use <code>action='readwrite'</code> for this purpose.
+A pre-connected <code>outUnit</code> must also have been opened for reading and writing;
+the routine rewinds the unit and reads it from the beginning, so it should be
+called before <code>aot_out_close</code>.</p>
 <h2>Example</h2>
 <p>Here is a short example how this could be used in Fortran:</p>
 <div class="codehilite"><pre><span></span><code><span class="k">program </span><span class="n">aot_out_test</span>
@@ -237,13 +266,16 @@ Opening a table is done with:</p>
 </code></pre></div>
 
 <p>And here is the resulting Lua script:</p>
-<div class="codehilite"><pre><span></span><code><span class="nv">screen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<div class="codehilite"><pre><span></span><code><span class="w"> </span><span class="nv">screen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nv">width</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">123</span><span class="p">,</span>
 <span class="w">    </span><span class="nv">height</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">456</span><span class="p">,</span>
-<span class="w">    </span><span class="nv">origin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="mf">100.00000000</span><span class="p">,</span><span class="w"> </span><span class="mf">0.00000000</span><span class="w"> </span><span class="p">}</span><span class="w"> </span>
+<span class="w">    </span><span class="nv">origin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w">  </span><span class="mf">100.0000000E+00</span><span class="p">,</span><span class="w">    </span><span class="mf">0.0000000E+00</span><span class="w"> </span><span class="p">}</span><span class="w"> </span>
 <span class="p">}</span>
-<span class="nv">testarray</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="p">}</span>
+<span class="w"> </span><span class="nv">testarray</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="p">}</span>
 </code></pre></div>
+
+<p>Exact spacing and real-number formatting depend on the Fortran compiler and
+its formatted IO implementation.</p>
     </div>
   </div>
       <hr>
@@ -255,13 +287,13 @@ Opening a table is done with:</p>
             <p>
               Aotus
  was developed by APES Team<br>              &copy; 2026 <a rel="license" href="https://opensource.org/licenses/MIT">MIT</a>
-<br /><small>11f1b74f1188</small></p>
+<br /><small>f86655f5c5f3</small></p>
           </div>
           <div class="col">
             <p class="text-end">
               Documentation generated by
               <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
- on 2026-12-20T13:13:19.988017+0000             </p>
+ on 2026-12-20T20:30:35.742189+0000             </p>
           </div>
         </div>
         <br>

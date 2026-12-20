@@ -41,8 +41,8 @@
 !! by `flu_`.
 !!
 !! @note Documentation of the actual C functions can be found by replacing
-!!       the `flu_` prefix here by `lua_` and refering to the
-!!       [Lua API documentation](http://www.lua.org/manual/5.3/manual.html#4.8).
+!!       the `flu_` prefix here by `lua_` and referring to the
+!!       [Lua 5.5 API documentation](https://www.lua.org/manual/5.5/manual.html).
 module flu_binding
   use, intrinsic :: iso_c_binding
   use lua_fif
@@ -65,8 +65,15 @@ module flu_binding
     logical :: opened_libs = .false.
   end type flu_State
 
+  !> Buffer for compiled Lua bytecode.
+  !!
+  !! The C pointer owns the allocated memory and the character pointer
+  !! provides Fortran access to the same storage.
   type cbuf_type
+    !> Pointer to the allocated bytecode buffer.
     type(c_ptr) :: ptr = c_null_ptr
+
+    !> Character-array view of the allocated bytecode buffer.
     character, pointer :: buffer(:) => NULL()
   end type cbuf_type
 
@@ -145,7 +152,9 @@ module flu_binding
     end function lua_Function
   end interface
 
+  !> Interface to the C memory deallocation routine.
   interface
+    !> Release memory allocated by the bundled Lua dump wrapper.
     subroutine c_free(ptr) bind(c, name="free")
       use, intrinsic :: iso_c_binding, only: c_ptr
       type(c_ptr), value :: ptr
@@ -876,8 +885,8 @@ contains
 
   !> Copy an existing Lua state.
   !!
-  !! @WARNING This copies the *pointer* to an existing Lua state, not the Lua
-  !! state itself.  Modifying L via the flu bindings will modify the same Lua
+  !! @warning This copies the *pointer* to an existing Lua state, not the Lua
+  !! state itself. Modifying L via the flu bindings will modify the same Lua
   !! state as pointed to by lua_state.
   function flu_copyptr(lua_state) result(L)
       type(flu_State) :: L

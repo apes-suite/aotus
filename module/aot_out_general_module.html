@@ -68,9 +68,6 @@
                 <li class="nav-item">
                   <a class="nav-link" href="../lists/types.html">Derived Types</a>
                 </li>
-                <li class="nav-item">
-                  <a class="nav-link" href="../program/test.html">Program</a>
-                </li>
             </ul>
               <div class="d-flex align-items-end flex-grow-1">
                 <form action="../search.html" role="search" class="ms-auto">
@@ -398,7 +395,7 @@ modules which it uses.
                 <td></td>
                 <td></td>
             <td>
-<p>Unit to write to</p>
+<p>Unit to write to.</p>
             </td>
         </tr>
         <tr>
@@ -415,7 +412,7 @@ modules which it uses.
                 <td></td>
                 <td></td>
             <td>
-<p>Indentation level (number of spaces)</p>
+<p>Current indentation width in spaces.</p>
             </td>
         </tr>
         <tr>
@@ -432,12 +429,12 @@ modules which it uses.
                 <td></td>
                 <td></td>
             <td>
-<p>Number of entries on each level</p>
+<p>Number of entries written on each nesting level.</p>
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-level~3"></span>
+              <span class="anchor" id="variable-level"></span>
               integer,
             </td>
               <td>public</td>
@@ -449,7 +446,7 @@ modules which it uses.
                 <td></td>
                 <td></td>
             <td>
-<p>Current nesting level in tables</p>
+<p>Current nesting level in tables.</p>
             </td>
         </tr>
         <tr>
@@ -466,7 +463,7 @@ modules which it uses.
                 <td></td>
                 <td></td>
             <td>
-<p>Flag if file opened outside the aot_out scope</p>
+<p>True if the unit was supplied by the caller and must not be closed.</p>
             </td>
         </tr>
         <tr>
@@ -483,7 +480,7 @@ modules which it uses.
                 <td></td>
                 <td></td>
             <td>
-<p>Number of spaces for each indentation level</p>
+<p>Number of spaces added per indentation level.</p>
             </td>
         </tr>
     </tbody>
@@ -544,7 +541,7 @@ in open statement is not commonly available.</p><a href="../proc/newunit.html" c
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-put_conf~17"></span>
+              <span class="anchor" id="variable-put_conf~3"></span>
               type(<a href='../type/aot_out_type.html'>aot_out_type</a>),
             </td>
 <td>intent(out)</td>
@@ -554,12 +551,12 @@ in open statement is not commonly available.</p><a href="../proc/newunit.html" c
             <td>::</td>
             <td><strong>put_conf</strong></td>
             <td>
-<p>Handle for the file</p>
+<p>Handle for the opened output file.</p>
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-filename~7"></span>
+              <span class="anchor" id="variable-filename~2"></span>
               character(len=*),
             </td>
 <td>intent(in),</td>
@@ -569,7 +566,7 @@ in open statement is not commonly available.</p><a href="../proc/newunit.html" c
             <td>::</td>
             <td><strong>filename</strong></td>
             <td>
-<p>File to open</p>
+<p>Name of the file to open. If provided, outUnit is ignored.</p>
             </td>
         </tr>
         <tr>
@@ -584,7 +581,7 @@ in open statement is not commonly available.</p><a href="../proc/newunit.html" c
             <td>::</td>
             <td><strong>outUnit</strong></td>
             <td>
-<p>Pre-connected unit to write to</p>
+<p>Pre-connected unit to write to when filename is not provided.</p>
             </td>
         </tr>
         <tr>
@@ -599,7 +596,7 @@ in open statement is not commonly available.</p><a href="../proc/newunit.html" c
             <td>::</td>
             <td><strong>indentation</strong></td>
             <td>
-<p>Spacer per indentation level</p>
+<p>Number of spaces per indentation level. Defaults to 4.</p>
             </td>
         </tr>
         <tr>
@@ -645,7 +642,7 @@ whether the given outUnit is actually connected to an open file.</p><a href="../
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-put_conf~18"></span>
+              <span class="anchor" id="variable-put_conf~4"></span>
               type(<a href='../type/aot_out_type.html'>aot_out_type</a>),
             </td>
 <td>intent(inout)</td>
@@ -655,7 +652,7 @@ whether the given outUnit is actually connected to an open file.</p><a href="../
             <td>::</td>
             <td><strong>put_conf</strong></td>
             <td>
-
+<p>Output handle to close.</p>
             </td>
         </tr>
     </tbody>
@@ -685,7 +682,7 @@ whether the given outUnit is actually connected to an open file.</p><a href="../
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-put_conf~19"></span>
+              <span class="anchor" id="variable-put_conf~5"></span>
               type(<a href='../type/aot_out_type.html'>aot_out_type</a>),
             </td>
 <td>intent(inout)</td>
@@ -695,12 +692,12 @@ whether the given outUnit is actually connected to an open file.</p><a href="../
             <td>::</td>
             <td><strong>put_conf</strong></td>
             <td>
-
+<p>Output handle to write to.</p>
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-tname~8"></span>
+              <span class="anchor" id="variable-tname~3"></span>
               character(len=*),
             </td>
 <td>intent(in),</td>
@@ -710,12 +707,12 @@ whether the given outUnit is actually connected to an open file.</p><a href="../
             <td>::</td>
             <td><strong>tname</strong></td>
             <td>
-
+<p>Optional name of the new table.</p>
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-advance_previous~17"></span>
+              <span class="anchor" id="variable-advance_previous~3"></span>
               logical,
             </td>
 <td>intent(in),</td>
@@ -725,7 +722,7 @@ whether the given outUnit is actually connected to an open file.</p><a href="../
             <td>::</td>
             <td><strong>advance_previous</strong></td>
             <td>
-
+<p>If false, keep the opening brace on the same line as the previous entry.</p>
             </td>
         </tr>
     </tbody>
@@ -755,7 +752,7 @@ whether the given outUnit is actually connected to an open file.</p><a href="../
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-put_conf~20"></span>
+              <span class="anchor" id="variable-put_conf~6"></span>
               type(<a href='../type/aot_out_type.html'>aot_out_type</a>),
             </td>
 <td>intent(inout)</td>
@@ -765,12 +762,12 @@ whether the given outUnit is actually connected to an open file.</p><a href="../
             <td>::</td>
             <td><strong>put_conf</strong></td>
             <td>
-
+<p>Output handle to write to.</p>
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-advance_previous~18"></span>
+              <span class="anchor" id="variable-advance_previous~4"></span>
               logical,
             </td>
 <td>intent(in),</td>
@@ -780,7 +777,7 @@ whether the given outUnit is actually connected to an open file.</p><a href="../
             <td>::</td>
             <td><strong>advance_previous</strong></td>
             <td>
-
+<p>If false, put the closing brace on the same line as the last entry.</p>
             </td>
         </tr>
     </tbody>
@@ -810,7 +807,7 @@ whether the given outUnit is actually connected to an open file.</p><a href="../
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-put_conf~21"></span>
+              <span class="anchor" id="variable-put_conf~7"></span>
               type(<a href='../type/aot_out_type.html'>aot_out_type</a>),
             </td>
 <td>intent(inout)</td>
@@ -820,12 +817,12 @@ whether the given outUnit is actually connected to an open file.</p><a href="../
             <td>::</td>
             <td><strong>put_conf</strong></td>
             <td>
-
+<p>Output handle to write to.</p>
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-advance_previous~19"></span>
+              <span class="anchor" id="variable-advance_previous~5"></span>
               logical,
             </td>
 <td>intent(in),</td>
@@ -835,7 +832,7 @@ whether the given outUnit is actually connected to an open file.</p><a href="../
             <td>::</td>
             <td><strong>advance_previous</strong></td>
             <td>
-
+<p>If true (default), start the next entry on a new line.</p>
             </td>
         </tr>
     </tbody>
@@ -875,12 +872,12 @@ whether the given outUnit is actually connected to an open file.</p><a href="../
             <td>::</td>
             <td><strong>out_conf</strong></td>
             <td>
-
+<p>Output handle whose file contents should be read.</p>
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-chunk~2"></span>
+              <span class="anchor" id="variable-chunk"></span>
               character(len=*),
             </td>
 <td>intent(out)</td>
@@ -890,12 +887,12 @@ whether the given outUnit is actually connected to an open file.</p><a href="../
             <td>::</td>
             <td><strong>chunk</strong></td>
             <td>
-<p>String with Lua code to load.</p>
+<p>String receiving the Lua code, with newlines between records.</p>
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-errcode~57"></span>
+              <span class="anchor" id="variable-errcode~35"></span>
               integer,
             </td>
 <td>intent(out),</td>
@@ -905,12 +902,13 @@ whether the given outUnit is actually connected to an open file.</p><a href="../
             <td>::</td>
             <td><strong>ErrCode</strong></td>
             <td>
-<p>Error code returned by Lua during loading or executing the file.</p><a href="../proc/aot_out_tochunk.html#variable-errcode~57" class="pull-right"><emph>Read more&hellip;</emph></a>
+<p>Error status: 0 on success, 1 if the unit is not open, 2 if chunk is
+too short, or a positive IO status for rewind/read errors.</p><a href="../proc/aot_out_tochunk.html#variable-errcode~35" class="pull-right"><emph>Read more&hellip;</emph></a>
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-errstring~7"></span>
+              <span class="anchor" id="variable-errstring~2"></span>
               character(len=*),
             </td>
 <td>intent(out),</td>
@@ -920,7 +918,7 @@ whether the given outUnit is actually connected to an open file.</p><a href="../
             <td>::</td>
             <td><strong>ErrString</strong></td>
             <td>
-<p>Error description</p><a href="../proc/aot_out_tochunk.html#variable-errstring~7" class="pull-right"><emph>Read more&hellip;</emph></a>
+<p>Error description</p><a href="../proc/aot_out_tochunk.html#variable-errstring~2" class="pull-right"><emph>Read more&hellip;</emph></a>
             </td>
         </tr>
     </tbody>
@@ -947,13 +945,13 @@ whether the given outUnit is actually connected to an open file.</p><a href="../
             <p>
               Aotus
  was developed by APES Team<br>              &copy; 2026 <a rel="license" href="https://opensource.org/licenses/MIT">MIT</a>
-<br /><small>11f1b74f1188</small></p>
+<br /><small>f86655f5c5f3</small></p>
           </div>
           <div class="col">
             <p class="text-end">
               Documentation generated by
               <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
- on 2026-12-20T13:13:19.988017+0000             </p>
+ on 2026-12-20T20:30:35.742189+0000             </p>
           </div>
         </div>
         <br>

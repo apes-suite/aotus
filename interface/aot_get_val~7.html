@@ -68,9 +68,6 @@
                 <li class="nav-item">
                   <a class="nav-link" href="../lists/types.html">Derived Types</a>
                 </li>
-                <li class="nav-item">
-                  <a class="nav-link" href="../program/test.html">Program</a>
-                </li>
             </ul>
               <div class="d-flex align-items-end flex-grow-1">
                 <form action="../search.html" role="search" class="ms-auto">
@@ -229,18 +226,18 @@ the unnamed entries of the tables.</p>
 <path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M72.53,-260.13C80.04,-260.13 88.23,-260.13 96.54,-260.13"/>
 <polygon fill="#000000" stroke="#000000" points="96.37,-263.64 106.37,-260.14 96.37,-256.64 96.37,-263.64"/>
 </g>
-<!-- interface~aot_top_get_val~5 -->
+<!-- interface~aot_top_get_val -->
 <g id="interface~~aot_get_val~7~~CallsGraph_node3" class="node">
-<title>interface~aot_top_get_val~5</title>
-<g id="a_interface~~aot_get_val~7~~CallsGraph_node3"><a xlink:href="../interface/aot_top_get_val~5.html" xlink:title="aot_top_get_val">
+<title>interface~aot_top_get_val</title>
+<g id="a_interface~~aot_get_val~7~~CallsGraph_node3"><a xlink:href="../interface/aot_top_get_val.html" xlink:title="aot_top_get_val">
 <polygon fill="#a7506f" stroke="#a7506f" points="357.81,-334.27 263.04,-334.27 263.04,-310 357.81,-310 357.81,-334.27"/>
 <text xml:space="preserve" text-anchor="middle" x="310.42" y="-318.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">aot_top_get_val</text>
 </a>
 </g>
 </g>
-<!-- proc~get_table_extdouble&#45;&gt;interface~aot_top_get_val~5 -->
+<!-- proc~get_table_extdouble&#45;&gt;interface~aot_top_get_val -->
 <g id="interface~~aot_get_val~7~~CallsGraph_edge2" class="edge">
-<title>proc~get_table_extdouble&#45;&gt;interface~aot_top_get_val~5</title>
+<title>proc~get_table_extdouble&#45;&gt;interface~aot_top_get_val</title>
 <path fill="none" stroke="#000000" d="M197.14,-272.68C218.32,-282.01 247.46,-294.84 270.74,-305.1"/>
 <polygon fill="#000000" stroke="#000000" points="269.03,-308.17 279.6,-309 271.85,-301.76 269.03,-308.17"/>
 </g>
@@ -283,9 +280,9 @@ the unnamed entries of the tables.</p>
 </a>
 </g>
 </g>
-<!-- interface~aot_top_get_val~5&#45;&gt;proc~aot_top_get_extdouble -->
+<!-- interface~aot_top_get_val&#45;&gt;proc~aot_top_get_extdouble -->
 <g id="interface~~aot_get_val~7~~CallsGraph_edge5" class="edge">
-<title>interface~aot_top_get_val~5&#45;&gt;proc~aot_top_get_extdouble</title>
+<title>interface~aot_top_get_val&#45;&gt;proc~aot_top_get_extdouble</title>
 <path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M357.98,-329.1C365.74,-330.26 373.96,-331.48 382.23,-332.72"/>
 <polygon fill="#000000" stroke="#000000" points="381.59,-336.16 392,-334.18 382.63,-329.24 381.59,-336.16"/>
 </g>
@@ -722,7 +719,7 @@ implementation in a submodule of an interface in a parent module.
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-val~42"></span>
+              <span class="anchor" id="variable-val~73"></span>
               real(kind=xdble_k),
             </td>
 <td>intent(out)</td>
@@ -737,7 +734,7 @@ implementation in a submodule of an interface in a parent module.
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-errcode~28"></span>
+              <span class="anchor" id="variable-errcode~51"></span>
               integer,
             </td>
 <td>intent(out)</td>
@@ -747,12 +744,12 @@ implementation in a submodule of an interface in a parent module.
             <td>::</td>
             <td><strong>ErrCode</strong></td>
             <td>
-<p>Error code to indicate what kind of problem might have occured.</p>
+<p>Error code to indicate what kind of problem might have occurred.</p>
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-l~245"></span>
+              <span class="anchor" id="variable-l~266"></span>
               type(<a href='../type/flu_state.html'>flu_State</a>)
             </td>
 <td></td>
@@ -767,7 +764,7 @@ implementation in a submodule of an interface in a parent module.
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-thandle~39"></span>
+              <span class="anchor" id="variable-thandle~48"></span>
               integer,
             </td>
 <td>intent(in),</td>
@@ -782,7 +779,7 @@ implementation in a submodule of an interface in a parent module.
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-key~30"></span>
+              <span class="anchor" id="variable-key~40"></span>
               character(len=*),
             </td>
 <td>intent(in),</td>
@@ -792,12 +789,12 @@ implementation in a submodule of an interface in a parent module.
             <td>::</td>
             <td><strong>key</strong></td>
             <td>
-<p>Name of the entry to look for.</p><a href="../proc/get_table_extdouble.html#variable-key~30" class="pull-right"><emph>Read more&hellip;</emph></a>
+<p>Name of the entry to look for.</p><a href="../proc/get_table_extdouble.html#variable-key~40" class="pull-right"><emph>Read more&hellip;</emph></a>
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-pos~30"></span>
+              <span class="anchor" id="variable-pos~41"></span>
               integer,
             </td>
 <td>intent(in),</td>
@@ -807,12 +804,12 @@ implementation in a submodule of an interface in a parent module.
             <td>::</td>
             <td><strong>pos</strong></td>
             <td>
-<p>Position of the entry to look for in the table.</p><a href="../proc/get_table_extdouble.html#variable-pos~30" class="pull-right"><emph>Read more&hellip;</emph></a>
+<p>Position of the entry to look for in the table.</p><a href="../proc/get_table_extdouble.html#variable-pos~41" class="pull-right"><emph>Read more&hellip;</emph></a>
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-default~26"></span>
+              <span class="anchor" id="variable-default~45"></span>
               real(kind=xdble_k),
             </td>
 <td>intent(in),</td>
@@ -844,13 +841,13 @@ the Lua script.</p>
             <p>
               Aotus
  was developed by APES Team<br>              &copy; 2026 <a rel="license" href="https://opensource.org/licenses/MIT">MIT</a>
-<br /><small>11f1b74f1188</small></p>
+<br /><small>f86655f5c5f3</small></p>
           </div>
           <div class="col">
             <p class="text-end">
               Documentation generated by
               <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
- on 2026-12-20T13:13:19.988017+0000             </p>
+ on 2026-12-20T20:30:35.742189+0000             </p>
           </div>
         </div>
         <br>

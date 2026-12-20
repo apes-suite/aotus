@@ -68,9 +68,6 @@
                 <li class="nav-item">
                   <a class="nav-link" href="../lists/types.html">Derived Types</a>
                 </li>
-                <li class="nav-item">
-                  <a class="nav-link" href="../program/test.html">Program</a>
-                </li>
             </ul>
               <div class="d-flex align-items-end flex-grow-1">
                 <form action="../search.html" role="search" class="ms-auto">
@@ -193,12 +190,12 @@
             <td>::</td>
             <td><strong>out_conf</strong></td>
             <td>
-                
+                <p>Output handle whose file contents should be read.</p>
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-chunk~2"></span>
+              <span class="anchor" id="variable-chunk"></span>
               character(len=*),
             </td>
 <td>intent(out)</td>
@@ -208,12 +205,12 @@
             <td>::</td>
             <td><strong>chunk</strong></td>
             <td>
-                <p>String with Lua code to load.</p>
+                <p>String receiving the Lua code, with newlines between records.</p>
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-errcode~57"></span>
+              <span class="anchor" id="variable-errcode~35"></span>
               integer,
             </td>
 <td>intent(out),</td>
@@ -223,15 +220,16 @@
             <td>::</td>
             <td><strong>ErrCode</strong></td>
             <td>
-                <p>Error code returned by Lua during loading or executing the file.</p>
+                <p>Error status: 0 on success, 1 if the unit is not open, 2 if chunk is
+too short, or a positive IO status for rewind/read errors.</p>
 <p>This optional parameter might be used to react on errors in the calling
 side. If neither ErrCode nor ErrString are given, this subroutine will
-stop the program execution and print the error message</p>
+stop the program execution and print the error message.</p>
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-errstring~7"></span>
+              <span class="anchor" id="variable-errstring~2"></span>
               character(len=*),
             </td>
 <td>intent(out),</td>
@@ -266,16 +264,18 @@ this subroutine will print the error message and stop program execution.</p>
     <section>
     <h2><span class="anchor" id="src"></span>Source Code</h2>
     <div class="hl codehilite"><pre><span></span><span class="w">  </span><span class="k">subroutine </span><span class="n">aot_out_toChunk</span><span class="p">(</span><span class="n">out_conf</span><span class="p">,</span><span class="w"> </span><span class="n">chunk</span><span class="p">,</span><span class="w"> </span><span class="n">ErrCode</span><span class="p">,</span><span class="w"> </span><span class="n">ErrString</span><span class="p">)</span>
+<span class="w">    </span><span class="c">!&gt; Output handle whose file contents should be read.</span>
 <span class="w">    </span><span class="k">type</span><span class="p">(</span><span class="n">aot_out_type</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w">  </span><span class="kd">::</span><span class="w"> </span><span class="n">out_conf</span>
 
-<span class="w">    </span><span class="c">!&gt; String with Lua code to load.</span>
+<span class="w">    </span><span class="c">!&gt; String receiving the Lua code, with newlines between records.</span>
 <span class="w">    </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=*</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">out</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">chunk</span>
 
-<span class="w">    </span><span class="c">!&gt; Error code returned by Lua during loading or executing the file.</span>
+<span class="w">    </span><span class="c">!&gt; Error status: 0 on success, 1 if the unit is not open, 2 if chunk is</span>
+<span class="w">    </span><span class="c">!! too short, or a positive IO status for rewind/read errors.</span>
 <span class="w">    </span><span class="c">!!</span>
 <span class="w">    </span><span class="c">!! This optional parameter might be used to react on errors in the calling</span>
 <span class="w">    </span><span class="c">!! side. If neither ErrCode nor ErrString are given, this subroutine will</span>
-<span class="w">    </span><span class="c">!! stop the program execution and print the error message</span>
+<span class="w">    </span><span class="c">!! stop the program execution and print the error message.</span>
 <span class="w">    </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">out</span><span class="p">),</span><span class="w"> </span><span class="k">optional</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">ErrCode</span>
 
 <span class="w">    </span><span class="c">!&gt; Error description</span>
@@ -375,13 +375,13 @@ this subroutine will print the error message and stop program execution.</p>
             <p>
               Aotus
  was developed by APES Team<br>              &copy; 2026 <a rel="license" href="https://opensource.org/licenses/MIT">MIT</a>
-<br /><small>11f1b74f1188</small></p>
+<br /><small>f86655f5c5f3</small></p>
           </div>
           <div class="col">
             <p class="text-end">
               Documentation generated by
               <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
- on 2026-12-20T13:13:19.988017+0000             </p>
+ on 2026-12-20T20:30:35.742189+0000             </p>
           </div>
         </div>
         <br>

@@ -68,9 +68,6 @@
                 <li class="nav-item">
                   <a class="nav-link" href="../lists/types.html">Derived Types</a>
                 </li>
-                <li class="nav-item">
-                  <a class="nav-link" href="../program/test.html">Program</a>
-                </li>
             </ul>
               <div class="d-flex align-items-end flex-grow-1">
                 <form action="../search.html" role="search" class="ms-auto">
@@ -203,9 +200,9 @@ type specific implementations.</p>
         <ul class="list-group list-group-flush">
             <li class="list-group-item">
               <ul class="list-inline">
-                  <li class="list-inline-item"><a href='flu_kinds_module.html'>flu_kinds_module</a></li>
                   <li class="list-inline-item"><a href='flu_binding.html'>flu_binding</a></li>
                   <li class="list-inline-item"><a href='aot_top_module.html'>aot_top_module</a></li>
+                  <li class="list-inline-item"><a href='flu_kinds_module.html'>flu_kinds_module</a></li>
               </ul>
             </li>
             <li class="list-group-item">
@@ -896,6 +893,9 @@ modules which it uses.
       <h3>public        interface <a href='../interface/aot_push.html'>aot_push</a> 
       </h3>
     </div>
+      <div class="card-body">
+        <p>Generic alias for <a href="../proc/aot_table_push.html">aot_table_push</a>.</p>
+      </div>
     <ul class="list-group">
           <li class="list-group-item">
                 <h3>
@@ -927,7 +927,7 @@ value on the top of the stack.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-l~98"></span>
+              <span class="anchor" id="variable-l~67"></span>
               type(<a href='../type/flu_state.html'>flu_State</a>)
             </td>
 <td></td>
@@ -942,7 +942,7 @@ value on the top of the stack.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-thandle~29"></span>
+              <span class="anchor" id="variable-thandle~9"></span>
               integer,
             </td>
 <td>intent(in),</td>
@@ -957,7 +957,7 @@ value on the top of the stack.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-key~24"></span>
+              <span class="anchor" id="variable-key~5"></span>
               character(len=*),
             </td>
 <td>intent(in),</td>
@@ -972,7 +972,7 @@ value on the top of the stack.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-pos~24"></span>
+              <span class="anchor" id="variable-pos~5"></span>
               integer,
             </td>
 <td>intent(in),</td>
@@ -987,7 +987,7 @@ value on the top of the stack.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-toptype~12"></span>
+              <span class="anchor" id="variable-toptype~3"></span>
               integer,
             </td>
 <td>intent(out),</td>
@@ -997,7 +997,7 @@ value on the top of the stack.</p>
             <td>::</td>
             <td><strong>toptype</strong></td>
             <td>
-
+<p>Optional Lua type of the pushed value.</p>
             </td>
         </tr>
     </tbody>
@@ -1036,7 +1036,7 @@ table handle.</p><a href="../proc/aot_table_top.html" class="pull-right"><emph>R
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-l~95"></span>
+              <span class="anchor" id="variable-l~64"></span>
               type(<a href='../type/flu_state.html'>flu_State</a>)
             </td>
 <td></td>
@@ -1082,7 +1082,7 @@ top of the stack and return the Lua type of the gotten entry.</p><a href="../pro
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-l~99"></span>
+              <span class="anchor" id="variable-l~68"></span>
               type(<a href='../type/flu_state.html'>flu_State</a>)
             </td>
 <td></td>
@@ -1097,7 +1097,7 @@ top of the stack and return the Lua type of the gotten entry.</p><a href="../pro
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-thandle~30"></span>
+              <span class="anchor" id="variable-thandle~10"></span>
               integer,
             </td>
 <td>intent(in),</td>
@@ -1112,7 +1112,7 @@ top of the stack and return the Lua type of the gotten entry.</p><a href="../pro
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-key~25"></span>
+              <span class="anchor" id="variable-key~6"></span>
               character(len=*),
             </td>
 <td>intent(in),</td>
@@ -1127,7 +1127,7 @@ top of the stack and return the Lua type of the gotten entry.</p><a href="../pro
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-pos~25"></span>
+              <span class="anchor" id="variable-pos~6"></span>
               integer,
             </td>
 <td>intent(in),</td>
@@ -1173,7 +1173,7 @@ stack.</p><a href="../proc/aot_table_first.html" class="pull-right"><emph>Read m
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-l~100"></span>
+              <span class="anchor" id="variable-l~69"></span>
               type(<a href='../type/flu_state.html'>flu_State</a>)
             </td>
 <td></td>
@@ -1188,7 +1188,7 @@ stack.</p><a href="../proc/aot_table_first.html" class="pull-right"><emph>Read m
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-thandle~31"></span>
+              <span class="anchor" id="variable-thandle~11"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -1233,7 +1233,7 @@ stack.</p><a href="../proc/aot_table_first.html" class="pull-right"><emph>Read m
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-l~101"></span>
+              <span class="anchor" id="variable-l~70"></span>
               type(<a href='../type/flu_state.html'>flu_State</a>)
             </td>
 <td></td>
@@ -1248,7 +1248,7 @@ stack.</p><a href="../proc/aot_table_first.html" class="pull-right"><emph>Read m
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-thandle~32"></span>
+              <span class="anchor" id="variable-thandle~12"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -1258,7 +1258,7 @@ stack.</p><a href="../proc/aot_table_first.html" class="pull-right"><emph>Read m
             <td>::</td>
             <td><strong>thandle</strong></td>
             <td>
-<p>Handle of the table to count the enries in.</p>
+<p>Handle of the table to count the entries in.</p>
             </td>
         </tr>
     </tbody>
@@ -1298,7 +1298,7 @@ stack.</p><a href="../proc/aot_table_first.html" class="pull-right"><emph>Read m
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-l~96"></span>
+              <span class="anchor" id="variable-l~65"></span>
               type(<a href='../type/flu_state.html'>flu_State</a>)
             </td>
 <td></td>
@@ -1313,7 +1313,7 @@ stack.</p><a href="../proc/aot_table_first.html" class="pull-right"><emph>Read m
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-parent~2"></span>
+              <span class="anchor" id="variable-parent"></span>
               integer,
             </td>
 <td>intent(in),</td>
@@ -1328,7 +1328,7 @@ stack.</p><a href="../proc/aot_table_first.html" class="pull-right"><emph>Read m
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-thandle~27"></span>
+              <span class="anchor" id="variable-thandle~7"></span>
               integer,
             </td>
 <td>intent(out)</td>
@@ -1343,7 +1343,7 @@ stack.</p><a href="../proc/aot_table_first.html" class="pull-right"><emph>Read m
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-key~23"></span>
+              <span class="anchor" id="variable-key~4"></span>
               character(len=*),
             </td>
 <td>intent(in),</td>
@@ -1353,12 +1353,12 @@ stack.</p><a href="../proc/aot_table_first.html" class="pull-right"><emph>Read m
             <td>::</td>
             <td><strong>key</strong></td>
             <td>
-<p>Name of the entry in the parent table to access.</p><a href="../proc/aot_table_open.html#variable-key~23" class="pull-right"><emph>Read more&hellip;</emph></a>
+<p>Name of the entry in the parent table to access.</p><a href="../proc/aot_table_open.html#variable-key~4" class="pull-right"><emph>Read more&hellip;</emph></a>
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-pos~23"></span>
+              <span class="anchor" id="variable-pos~4"></span>
               integer,
             </td>
 <td>intent(in),</td>
@@ -1398,7 +1398,7 @@ stack.</p><a href="../proc/aot_table_first.html" class="pull-right"><emph>Read m
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-l~97"></span>
+              <span class="anchor" id="variable-l~66"></span>
               type(<a href='../type/flu_state.html'>flu_State</a>)
             </td>
 <td></td>
@@ -1413,7 +1413,7 @@ stack.</p><a href="../proc/aot_table_first.html" class="pull-right"><emph>Read m
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-thandle~28"></span>
+              <span class="anchor" id="variable-thandle~8"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -1454,7 +1454,7 @@ within the table thandle onto the Lua stack.</p><a href="../proc/aot_table_push.
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-l~98"></span>
+              <span class="anchor" id="variable-l~67"></span>
               type(<a href='../type/flu_state.html'>flu_State</a>)
             </td>
 <td></td>
@@ -1469,7 +1469,7 @@ within the table thandle onto the Lua stack.</p><a href="../proc/aot_table_push.
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-thandle~29"></span>
+              <span class="anchor" id="variable-thandle~9"></span>
               integer,
             </td>
 <td>intent(in),</td>
@@ -1484,7 +1484,7 @@ within the table thandle onto the Lua stack.</p><a href="../proc/aot_table_push.
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-key~24"></span>
+              <span class="anchor" id="variable-key~5"></span>
               character(len=*),
             </td>
 <td>intent(in),</td>
@@ -1499,7 +1499,7 @@ within the table thandle onto the Lua stack.</p><a href="../proc/aot_table_push.
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-pos~24"></span>
+              <span class="anchor" id="variable-pos~5"></span>
               integer,
             </td>
 <td>intent(in),</td>
@@ -1514,7 +1514,7 @@ within the table thandle onto the Lua stack.</p><a href="../proc/aot_table_push.
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-toptype~12"></span>
+              <span class="anchor" id="variable-toptype~3"></span>
               integer,
             </td>
 <td>intent(out),</td>
@@ -1524,7 +1524,7 @@ within the table thandle onto the Lua stack.</p><a href="../proc/aot_table_push.
             <td>::</td>
             <td><strong>toptype</strong></td>
             <td>
-
+<p>Optional Lua type of the pushed value.</p>
             </td>
         </tr>
     </tbody>
@@ -1551,13 +1551,13 @@ within the table thandle onto the Lua stack.</p><a href="../proc/aot_table_push.
             <p>
               Aotus
  was developed by APES Team<br>              &copy; 2026 <a rel="license" href="https://opensource.org/licenses/MIT">MIT</a>
-<br /><small>11f1b74f1188</small></p>
+<br /><small>f86655f5c5f3</small></p>
           </div>
           <div class="col">
             <p class="text-end">
               Documentation generated by
               <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
- on 2026-12-20T13:13:19.988017+0000             </p>
+ on 2026-12-20T20:30:35.742189+0000             </p>
           </div>
         </div>
         <br>

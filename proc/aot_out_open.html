@@ -68,9 +68,6 @@
                 <li class="nav-item">
                   <a class="nav-link" href="../lists/types.html">Derived Types</a>
                 </li>
-                <li class="nav-item">
-                  <a class="nav-link" href="../program/test.html">Program</a>
-                </li>
             </ul>
               <div class="d-flex align-items-end flex-grow-1">
                 <form action="../search.html" role="search" class="ms-auto">
@@ -168,11 +165,12 @@
     
 
     <p>Open the file to write to and return a handle (put_conf) to it.</p>
-<p>This will overwrite the given file, if it already exists.
-Either filename of outUnit has to be specified, use outUnit to write to a
-pre-connected file.
-If both are given, the file will be opened and connected to a new unit,
-outUnit is ignored in this case.</p>
+<p>This will overwrite the given file, if it already exists. The file is
+opened for reading and writing so that <a href="../proc/aot_out_tochunk.html">aot_out_toChunk</a> can read it
+back. Either filename or outUnit has to be specified. If both are given,
+the file will be opened and connected to a new unit and outUnit is
+ignored. If neither is given or the unit cannot be opened, outstat is
+nonzero.</p>
 
 
     <h3>Arguments</h3>
@@ -188,7 +186,7 @@ outUnit is ignored in this case.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-put_conf~17"></span>
+              <span class="anchor" id="variable-put_conf~3"></span>
               type(<a href='../type/aot_out_type.html'>aot_out_type</a>),
             </td>
 <td>intent(out)</td>
@@ -198,12 +196,12 @@ outUnit is ignored in this case.</p>
             <td>::</td>
             <td><strong>put_conf</strong></td>
             <td>
-                <p>Handle for the file</p>
+                <p>Handle for the opened output file.</p>
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-filename~7"></span>
+              <span class="anchor" id="variable-filename~2"></span>
               character(len=*),
             </td>
 <td>intent(in),</td>
@@ -213,7 +211,7 @@ outUnit is ignored in this case.</p>
             <td>::</td>
             <td><strong>filename</strong></td>
             <td>
-                <p>File to open</p>
+                <p>Name of the file to open. If provided, outUnit is ignored.</p>
             </td>
         </tr>
         <tr>
@@ -228,7 +226,7 @@ outUnit is ignored in this case.</p>
             <td>::</td>
             <td><strong>outUnit</strong></td>
             <td>
-                <p>Pre-connected unit to write to</p>
+                <p>Pre-connected unit to write to when filename is not provided.</p>
             </td>
         </tr>
         <tr>
@@ -243,7 +241,7 @@ outUnit is ignored in this case.</p>
             <td>::</td>
             <td><strong>indentation</strong></td>
             <td>
-                <p>Spacer per indentation level</p>
+                <p>Number of spaces per indentation level. Defaults to 4.</p>
             </td>
         </tr>
         <tr>
@@ -260,8 +258,9 @@ outUnit is ignored in this case.</p>
             <td>
                 <p>IO status of the open operation for the given filename or an indication
 whether the given outUnit is actually connected to an open file.</p>
-<p>This returns 0 if the the returned unit has properly been properly
-connected to the file.</p>
+<p>This returns 0 if the returned unit has been connected properly,
+-20 if neither filename nor outUnit was provided, -10 if outUnit is not
+connected, or the IO status from opening filename.</p>
             </td>
         </tr>
     </tbody>
@@ -402,16 +401,24 @@ implementation in a submodule of an interface in a parent module.
     <h2><span class="anchor" id="src"></span>Source Code</h2>
     <div class="hl codehilite"><pre><span></span><span class="w">  </span><span class="k">subroutine </span><span class="n">aot_out_open</span><span class="p">(</span><span class="n">put_conf</span><span class="p">,</span><span class="w"> </span><span class="n">filename</span><span class="p">,</span><span class="w"> </span><span class="n">outUnit</span><span class="p">,</span><span class="w"> </span><span class="n">indentation</span><span class="p">,</span><span class="w"> </span><span class="n">outstat</span><span class="p">)</span>
 <span class="w">    </span><span class="c">!------------------------------------------------------------------------</span>
-<span class="w">    </span><span class="k">type</span><span class="p">(</span><span class="n">aot_out_type</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">out</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">put_conf</span><span class="w"> </span><span class="c">!! Handle for the file</span>
-<span class="w">    </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=*</span><span class="p">),</span><span class="w"> </span><span class="k">optional</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">filename</span><span class="w"> </span><span class="c">!! File to open</span>
-<span class="w">    </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">optional</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">outUnit</span><span class="w"> </span><span class="c">!! Pre-connected unit to write to</span>
-<span class="w">    </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">optional</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">indentation</span><span class="w"> </span><span class="c">!! Spacer per indentation level</span>
+<span class="w">    </span><span class="c">!&gt; Handle for the opened output file.</span>
+<span class="w">    </span><span class="k">type</span><span class="p">(</span><span class="n">aot_out_type</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">out</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">put_conf</span>
+
+<span class="w">    </span><span class="c">!&gt; Name of the file to open. If provided, outUnit is ignored.</span>
+<span class="w">    </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=*</span><span class="p">),</span><span class="w"> </span><span class="k">optional</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">filename</span>
+
+<span class="w">    </span><span class="c">!&gt; Pre-connected unit to write to when filename is not provided.</span>
+<span class="w">    </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">optional</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">outUnit</span>
+
+<span class="w">    </span><span class="c">!&gt; Number of spaces per indentation level. Defaults to 4.</span>
+<span class="w">    </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">optional</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">indentation</span>
 
 <span class="w">    </span><span class="c">!&gt; IO status of the open operation for the given filename or an indication</span>
 <span class="w">    </span><span class="c">!! whether the given outUnit is actually connected to an open file.</span>
 <span class="w">    </span><span class="c">!!</span>
-<span class="w">    </span><span class="c">!! This returns 0 if the the returned unit has properly been properly</span>
-<span class="w">    </span><span class="c">!! connected to the file.</span>
+<span class="w">    </span><span class="c">!! This returns 0 if the returned unit has been connected properly,</span>
+<span class="w">    </span><span class="c">!! -20 if neither filename nor outUnit was provided, -10 if outUnit is not</span>
+<span class="w">    </span><span class="c">!! connected, or the IO status from opening filename.</span>
 <span class="w">    </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">optional</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">out</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">outstat</span>
 <span class="w">    </span><span class="c">!------------------------------------------------------------------------</span>
 <span class="w">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iError</span>
@@ -471,13 +478,13 @@ implementation in a submodule of an interface in a parent module.
             <p>
               Aotus
  was developed by APES Team<br>              &copy; 2026 <a rel="license" href="https://opensource.org/licenses/MIT">MIT</a>
-<br /><small>11f1b74f1188</small></p>
+<br /><small>f86655f5c5f3</small></p>
           </div>
           <div class="col">
             <p class="text-end">
               Documentation generated by
               <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
- on 2026-12-20T13:13:19.988017+0000             </p>
+ on 2026-12-20T20:30:35.742189+0000             </p>
           </div>
         </div>
         <br>

@@ -68,9 +68,6 @@
                 <li class="nav-item">
                   <a class="nav-link" href="../lists/types.html">Derived Types</a>
                 </li>
-                <li class="nav-item">
-                  <a class="nav-link" href="../program/test.html">Program</a>
-                </li>
             </ul>
               <div class="d-flex align-items-end flex-grow-1">
                 <form action="../search.html" role="search" class="ms-auto">
@@ -144,12 +141,12 @@
       </a>
       <div id="inters-0" class="collapse">
         <div class="list-group list-group-flush">
-            <a class="list-group-item" href="../module/aot_extdouble_vector_module.html#interface-aot_get_val~5">aot_get_val</a>
-            <a class="list-group-item" href="../module/aot_extdouble_vector_module.html#interface-aot_table_get_val~5">aot_table_get_val</a>
-            <a class="list-group-item" href="../module/aot_extdouble_vector_module.html#interface-aot_top_get_val~6">aot_top_get_val</a>
-            <a class="list-group-item" href="../module/aot_extdouble_vector_module.html#interface-aot_get_val~6">aot_get_val</a>
-            <a class="list-group-item" href="../module/aot_extdouble_vector_module.html#interface-aot_table_get_val~6">aot_table_get_val</a>
-            <a class="list-group-item" href="../module/aot_extdouble_vector_module.html#interface-aot_top_get_val~7">aot_top_get_val</a>
+            <a class="list-group-item" href="../module/aot_extdouble_vector_module.html#interface-aot_get_val~8">aot_get_val</a>
+            <a class="list-group-item" href="../module/aot_extdouble_vector_module.html#interface-aot_table_get_val~8">aot_table_get_val</a>
+            <a class="list-group-item" href="../module/aot_extdouble_vector_module.html#interface-aot_top_get_val~8">aot_top_get_val</a>
+            <a class="list-group-item" href="../module/aot_extdouble_vector_module.html#interface-aot_get_val~9">aot_get_val</a>
+            <a class="list-group-item" href="../module/aot_extdouble_vector_module.html#interface-aot_table_get_val~9">aot_table_get_val</a>
+            <a class="list-group-item" href="../module/aot_extdouble_vector_module.html#interface-aot_top_get_val~9">aot_top_get_val</a>
         </div>
       </div>
     </div>
@@ -188,8 +185,9 @@
     <div class="col-md-9" id='text'>
       <p>This module provides some convenience functions to access complete vectors
 from a lua table at once.</p>
-<p>It provides two generic interfaces, one for vectors inside tables, and one
-for vectors defined as global variables (get_config_val).
+<p>It provides generic interfaces for extended double precision vectors inside
+tables, as global variables, and on top of the Lua stack. Lua numbers are
+stored in double precision and converted on retrieval.
 Vectors might be accessed with a variable length, to be defined by the
 Lua table and allocated in the get_ routines or with a fixed length.
 For the variable length vectors, a maximal length has to be provided
@@ -201,10 +199,10 @@ Otherwise the interfaces correspond to the scalar retrieval operations.</p>
         <ul class="list-group list-group-flush">
             <li class="list-group-item">
               <ul class="list-inline">
-                  <li class="list-inline-item"><a href='aot_table_ops_module.html'>aot_table_ops_module</a></li>
-                  <li class="list-inline-item"><a href='aot_extdouble_top_module.html'>aot_extdouble_top_module</a></li>
                   <li class="list-inline-item"><a href='flu_binding.html'>flu_binding</a></li>
                   <li class="list-inline-item"><a href='aot_top_module.html'>aot_top_module</a></li>
+                  <li class="list-inline-item"><a href='aot_extdouble_top_module.html'>aot_extdouble_top_module</a></li>
+                  <li class="list-inline-item"><a href='aot_table_ops_module.html'>aot_table_ops_module</a></li>
               </ul>
             </li>
             <li class="list-group-item">
@@ -725,8 +723,8 @@ modules which it uses.
           <h2>Interfaces</h2>
               <div class="card">
     <div class="card-header bg-light codesum">
-      <span class="anchor" id="interface-aot_get_val~5"></span>
-      <h3>public        interface <a href='../interface/aot_get_val~5.html'>aot_get_val</a> 
+      <span class="anchor" id="interface-aot_get_val~8"></span>
+      <h3>public        interface <a href='../interface/aot_get_val~8.html'>aot_get_val</a> 
       </h3>
     </div>
       <div class="card-body">
@@ -763,7 +761,7 @@ to allocate has to be specified.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-val~38"></span>
+              <span class="anchor" id="variable-val~77"></span>
               real(kind=xdble_k),
             </td>
 <td>intent(out),</td>
@@ -779,7 +777,7 @@ but not exceed maxlength, if provided.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-errcode~24"></span>
+              <span class="anchor" id="variable-errcode~54"></span>
               integer,
             </td>
 <td>intent(out),</td>
@@ -797,7 +795,7 @@ is provided, an zerosized array will be returned.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-maxlength~3"></span>
+              <span class="anchor" id="variable-maxlength~15"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -812,7 +810,7 @@ is provided, an zerosized array will be returned.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-l~241"></span>
+              <span class="anchor" id="variable-l~272"></span>
               type(<a href='../type/flu_state.html'>flu_State</a>)
             </td>
 <td></td>
@@ -827,7 +825,7 @@ is provided, an zerosized array will be returned.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-thandle~37"></span>
+              <span class="anchor" id="variable-thandle~51"></span>
               integer,
             </td>
 <td>intent(in),</td>
@@ -842,7 +840,7 @@ is provided, an zerosized array will be returned.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-key~28"></span>
+              <span class="anchor" id="variable-key~42"></span>
               character(len=*),
             </td>
 <td>intent(in),</td>
@@ -857,7 +855,7 @@ is provided, an zerosized array will be returned.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-pos~28"></span>
+              <span class="anchor" id="variable-pos~43"></span>
               integer,
             </td>
 <td>intent(in),</td>
@@ -872,7 +870,7 @@ is provided, an zerosized array will be returned.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-default~22"></span>
+              <span class="anchor" id="variable-default~47"></span>
               real(kind=xdble_k),
             </td>
 <td>intent(in),</td>
@@ -896,10 +894,13 @@ Components will be filled with the help of this default definition.</p>
 
               <div class="card">
     <div class="card-header bg-light codesum">
-      <span class="anchor" id="interface-aot_table_get_val~5"></span>
-      <h3>public        interface <a href='../interface/aot_table_get_val~5.html'>aot_table_get_val</a> 
+      <span class="anchor" id="interface-aot_table_get_val~8"></span>
+      <h3>public        interface <a href='../interface/aot_table_get_val~8.html'>aot_table_get_val</a> 
       </h3>
     </div>
+      <div class="card-body">
+        <p>Get an allocatable extended double precision vector of unknown length from a table.</p>
+      </div>
     <ul class="list-group">
           <li class="list-group-item">
                 <h3>
@@ -927,7 +928,7 @@ to allocate has to be specified.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-val~38"></span>
+              <span class="anchor" id="variable-val~77"></span>
               real(kind=xdble_k),
             </td>
 <td>intent(out),</td>
@@ -943,7 +944,7 @@ but not exceed maxlength, if provided.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-errcode~24"></span>
+              <span class="anchor" id="variable-errcode~54"></span>
               integer,
             </td>
 <td>intent(out),</td>
@@ -961,7 +962,7 @@ is provided, an zerosized array will be returned.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-maxlength~3"></span>
+              <span class="anchor" id="variable-maxlength~15"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -976,7 +977,7 @@ is provided, an zerosized array will be returned.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-l~241"></span>
+              <span class="anchor" id="variable-l~272"></span>
               type(<a href='../type/flu_state.html'>flu_State</a>)
             </td>
 <td></td>
@@ -991,7 +992,7 @@ is provided, an zerosized array will be returned.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-thandle~37"></span>
+              <span class="anchor" id="variable-thandle~51"></span>
               integer,
             </td>
 <td>intent(in),</td>
@@ -1006,7 +1007,7 @@ is provided, an zerosized array will be returned.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-key~28"></span>
+              <span class="anchor" id="variable-key~42"></span>
               character(len=*),
             </td>
 <td>intent(in),</td>
@@ -1021,7 +1022,7 @@ is provided, an zerosized array will be returned.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-pos~28"></span>
+              <span class="anchor" id="variable-pos~43"></span>
               integer,
             </td>
 <td>intent(in),</td>
@@ -1036,7 +1037,7 @@ is provided, an zerosized array will be returned.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-default~22"></span>
+              <span class="anchor" id="variable-default~47"></span>
               real(kind=xdble_k),
             </td>
 <td>intent(in),</td>
@@ -1060,10 +1061,14 @@ Components will be filled with the help of this default definition.</p>
 
               <div class="card">
     <div class="card-header bg-light codesum">
-      <span class="anchor" id="interface-aot_top_get_val~6"></span>
-      <h3>public        interface <a href='../interface/aot_top_get_val~6.html'>aot_top_get_val</a> 
+      <span class="anchor" id="interface-aot_top_get_val~8"></span>
+      <h3>public        interface <a href='../interface/aot_top_get_val~8.html'>aot_top_get_val</a> 
       </h3>
     </div>
+      <div class="card-body">
+        <p>Get an allocatable extended double precision vector of unknown length from the top
+of the Lua stack.</p>
+      </div>
     <ul class="list-group">
           <li class="list-group-item">
                 <h3>
@@ -1071,7 +1076,11 @@ Components will be filled with the help of this default definition.</p>
 
     </h3>
     
-  
+  <p>Read a vector of unknown length from the top of the Lua stack.</p>
+<p>The top stack entry is interpreted as a Lua table and consumed from the
+stack. The returned vector is allocated up to maxlength entries. Missing
+entries are filled from default when provided. Lua numbers are converted
+from double to extended double precision.</p>
 
   <h4>Arguments</h4>
       <table class="table table-striped varlist">
@@ -1086,7 +1095,7 @@ Components will be filled with the help of this default definition.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-val~40"></span>
+              <span class="anchor" id="variable-val~79"></span>
               real(kind=xdble_k),
             </td>
 <td>intent(out),</td>
@@ -1102,7 +1111,7 @@ but not exceed maxlength, if provided.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-errcode~26"></span>
+              <span class="anchor" id="variable-errcode~56"></span>
               integer,
             </td>
 <td>intent(out),</td>
@@ -1120,7 +1129,7 @@ is provided, an zerosized array will be returned.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-maxlength~4"></span>
+              <span class="anchor" id="variable-maxlength~16"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -1135,7 +1144,7 @@ is provided, an zerosized array will be returned.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-l~243"></span>
+              <span class="anchor" id="variable-l~274"></span>
               type(<a href='../type/flu_state.html'>flu_State</a>)
             </td>
 <td></td>
@@ -1150,7 +1159,7 @@ is provided, an zerosized array will be returned.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-default~24"></span>
+              <span class="anchor" id="variable-default~49"></span>
               real(kind=xdble_k),
             </td>
 <td>intent(in),</td>
@@ -1174,8 +1183,8 @@ Components will be filled with the help of this default definition.</p>
 
               <div class="card">
     <div class="card-header bg-light codesum">
-      <span class="anchor" id="interface-aot_get_val~6"></span>
-      <h3>public        interface <a href='../interface/aot_get_val~6.html'>aot_get_val</a> 
+      <span class="anchor" id="interface-aot_get_val~9"></span>
+      <h3>public        interface <a href='../interface/aot_get_val~9.html'>aot_get_val</a> 
       </h3>
     </div>
       <div class="card-body">
@@ -1217,7 +1226,7 @@ default will be marked with the aoterr_Fatal flag.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-val~39"></span>
+              <span class="anchor" id="variable-val~78"></span>
               real(kind=xdble_k),
             </td>
 <td>intent(out)</td>
@@ -1232,7 +1241,7 @@ default will be marked with the aoterr_Fatal flag.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-errcode~25"></span>
+              <span class="anchor" id="variable-errcode~55"></span>
               integer,
             </td>
 <td>intent(out)</td>
@@ -1248,7 +1257,7 @@ This array has to have the same length as val.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-l~242"></span>
+              <span class="anchor" id="variable-l~273"></span>
               type(<a href='../type/flu_state.html'>flu_State</a>)
             </td>
 <td></td>
@@ -1263,7 +1272,7 @@ This array has to have the same length as val.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-thandle~38"></span>
+              <span class="anchor" id="variable-thandle~52"></span>
               integer,
             </td>
 <td>intent(in),</td>
@@ -1278,7 +1287,7 @@ This array has to have the same length as val.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-key~29"></span>
+              <span class="anchor" id="variable-key~43"></span>
               character(len=*),
             </td>
 <td>intent(in),</td>
@@ -1293,7 +1302,7 @@ This array has to have the same length as val.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-pos~29"></span>
+              <span class="anchor" id="variable-pos~44"></span>
               integer,
             </td>
 <td>intent(in),</td>
@@ -1308,7 +1317,7 @@ This array has to have the same length as val.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-default~23"></span>
+              <span class="anchor" id="variable-default~48"></span>
               real(kind=xdble_k),
             </td>
 <td>intent(in),</td>
@@ -1332,10 +1341,13 @@ Components will be filled with the help of this default definition.</p>
 
               <div class="card">
     <div class="card-header bg-light codesum">
-      <span class="anchor" id="interface-aot_table_get_val~6"></span>
-      <h3>public        interface <a href='../interface/aot_table_get_val~6.html'>aot_table_get_val</a> 
+      <span class="anchor" id="interface-aot_table_get_val~9"></span>
+      <h3>public        interface <a href='../interface/aot_table_get_val~9.html'>aot_table_get_val</a> 
       </h3>
     </div>
+      <div class="card-body">
+        <p>Get a fixed-size extended double precision vector of known length from a table.</p>
+      </div>
     <ul class="list-group">
           <li class="list-group-item">
                 <h3>
@@ -1368,7 +1380,7 @@ default will be marked with the aoterr_Fatal flag.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-val~39"></span>
+              <span class="anchor" id="variable-val~78"></span>
               real(kind=xdble_k),
             </td>
 <td>intent(out)</td>
@@ -1383,7 +1395,7 @@ default will be marked with the aoterr_Fatal flag.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-errcode~25"></span>
+              <span class="anchor" id="variable-errcode~55"></span>
               integer,
             </td>
 <td>intent(out)</td>
@@ -1399,7 +1411,7 @@ This array has to have the same length as val.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-l~242"></span>
+              <span class="anchor" id="variable-l~273"></span>
               type(<a href='../type/flu_state.html'>flu_State</a>)
             </td>
 <td></td>
@@ -1414,7 +1426,7 @@ This array has to have the same length as val.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-thandle~38"></span>
+              <span class="anchor" id="variable-thandle~52"></span>
               integer,
             </td>
 <td>intent(in),</td>
@@ -1429,7 +1441,7 @@ This array has to have the same length as val.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-key~29"></span>
+              <span class="anchor" id="variable-key~43"></span>
               character(len=*),
             </td>
 <td>intent(in),</td>
@@ -1444,7 +1456,7 @@ This array has to have the same length as val.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-pos~29"></span>
+              <span class="anchor" id="variable-pos~44"></span>
               integer,
             </td>
 <td>intent(in),</td>
@@ -1459,7 +1471,7 @@ This array has to have the same length as val.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-default~23"></span>
+              <span class="anchor" id="variable-default~48"></span>
               real(kind=xdble_k),
             </td>
 <td>intent(in),</td>
@@ -1483,10 +1495,14 @@ Components will be filled with the help of this default definition.</p>
 
               <div class="card">
     <div class="card-header bg-light codesum">
-      <span class="anchor" id="interface-aot_top_get_val~7"></span>
-      <h3>public        interface <a href='../interface/aot_top_get_val~7.html'>aot_top_get_val</a> 
+      <span class="anchor" id="interface-aot_top_get_val~9"></span>
+      <h3>public        interface <a href='../interface/aot_top_get_val~9.html'>aot_top_get_val</a> 
       </h3>
     </div>
+      <div class="card-body">
+        <p>Get a fixed-size extended double precision vector of known length from the top of
+the Lua stack.</p>
+      </div>
     <ul class="list-group">
           <li class="list-group-item">
                 <h3>
@@ -1494,7 +1510,12 @@ Components will be filled with the help of this default definition.</p>
 
     </h3>
     
-  
+  <p>Read a vector of known length from the top of the Lua stack.</p>
+<p>The top stack entry is interpreted as a Lua table and consumed from the
+stack. The provided val array keeps its length; entries missing from the
+table are filled from default where available. Per-entry problems are
+reported in ErrCode. Lua numbers are converted from double to extended double
+precision.</p>
 
   <h4>Arguments</h4>
       <table class="table table-striped varlist">
@@ -1509,7 +1530,7 @@ Components will be filled with the help of this default definition.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-val~41"></span>
+              <span class="anchor" id="variable-val~80"></span>
               real(kind=xdble_k),
             </td>
 <td>intent(out)</td>
@@ -1524,7 +1545,7 @@ Components will be filled with the help of this default definition.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-errcode~27"></span>
+              <span class="anchor" id="variable-errcode~57"></span>
               integer,
             </td>
 <td>intent(out)</td>
@@ -1540,7 +1561,7 @@ This array has to have the same length as val.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-l~244"></span>
+              <span class="anchor" id="variable-l~275"></span>
               type(<a href='../type/flu_state.html'>flu_State</a>)
             </td>
 <td></td>
@@ -1555,7 +1576,7 @@ This array has to have the same length as val.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-default~25"></span>
+              <span class="anchor" id="variable-default~50"></span>
               real(kind=xdble_k),
             </td>
 <td>intent(in),</td>
@@ -1606,7 +1627,7 @@ table as a whole.</p><a href="../proc/get_table_extdouble_vvect.html" class="pul
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-val~38"></span>
+              <span class="anchor" id="variable-val~77"></span>
               real(kind=xdble_k),
             </td>
 <td>intent(out),</td>
@@ -1622,7 +1643,7 @@ but not exceed maxlength, if provided.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-errcode~24"></span>
+              <span class="anchor" id="variable-errcode~54"></span>
               integer,
             </td>
 <td>intent(out),</td>
@@ -1640,7 +1661,7 @@ is provided, an zerosized array will be returned.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-maxlength~3"></span>
+              <span class="anchor" id="variable-maxlength~15"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -1655,7 +1676,7 @@ is provided, an zerosized array will be returned.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-l~241"></span>
+              <span class="anchor" id="variable-l~272"></span>
               type(<a href='../type/flu_state.html'>flu_State</a>)
             </td>
 <td></td>
@@ -1670,7 +1691,7 @@ is provided, an zerosized array will be returned.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-thandle~37"></span>
+              <span class="anchor" id="variable-thandle~51"></span>
               integer,
             </td>
 <td>intent(in),</td>
@@ -1685,7 +1706,7 @@ is provided, an zerosized array will be returned.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-key~28"></span>
+              <span class="anchor" id="variable-key~42"></span>
               character(len=*),
             </td>
 <td>intent(in),</td>
@@ -1700,7 +1721,7 @@ is provided, an zerosized array will be returned.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-pos~28"></span>
+              <span class="anchor" id="variable-pos~43"></span>
               integer,
             </td>
 <td>intent(in),</td>
@@ -1715,7 +1736,7 @@ is provided, an zerosized array will be returned.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-default~22"></span>
+              <span class="anchor" id="variable-default~47"></span>
               real(kind=xdble_k),
             </td>
 <td>intent(in),</td>
@@ -1757,7 +1778,7 @@ table as a whole.</p><a href="../proc/get_table_extdouble_v.html" class="pull-ri
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-val~39"></span>
+              <span class="anchor" id="variable-val~78"></span>
               real(kind=xdble_k),
             </td>
 <td>intent(out)</td>
@@ -1772,7 +1793,7 @@ table as a whole.</p><a href="../proc/get_table_extdouble_v.html" class="pull-ri
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-errcode~25"></span>
+              <span class="anchor" id="variable-errcode~55"></span>
               integer,
             </td>
 <td>intent(out)</td>
@@ -1788,7 +1809,7 @@ This array has to have the same length as val.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-l~242"></span>
+              <span class="anchor" id="variable-l~273"></span>
               type(<a href='../type/flu_state.html'>flu_State</a>)
             </td>
 <td></td>
@@ -1803,7 +1824,7 @@ This array has to have the same length as val.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-thandle~38"></span>
+              <span class="anchor" id="variable-thandle~52"></span>
               integer,
             </td>
 <td>intent(in),</td>
@@ -1818,7 +1839,7 @@ This array has to have the same length as val.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-key~29"></span>
+              <span class="anchor" id="variable-key~43"></span>
               character(len=*),
             </td>
 <td>intent(in),</td>
@@ -1833,7 +1854,7 @@ This array has to have the same length as val.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-pos~29"></span>
+              <span class="anchor" id="variable-pos~44"></span>
               integer,
             </td>
 <td>intent(in),</td>
@@ -1848,7 +1869,7 @@ This array has to have the same length as val.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-default~23"></span>
+              <span class="anchor" id="variable-default~48"></span>
               real(kind=xdble_k),
             </td>
 <td>intent(in),</td>
@@ -1874,7 +1895,7 @@ Components will be filled with the help of this default definition.</p>
 </h3></div>
     <div class="card-body">
           
-  
+  <p>Read a vector of unknown length from the top of the Lua stack.</p><a href="../proc/get_top_extdouble_vvect.html" class="pull-right"><emph>Read more&hellip;</emph></a>
 
   <h4>Arguments</h4>
       <table class="table table-striped varlist">
@@ -1889,7 +1910,7 @@ Components will be filled with the help of this default definition.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-val~40"></span>
+              <span class="anchor" id="variable-val~79"></span>
               real(kind=xdble_k),
             </td>
 <td>intent(out),</td>
@@ -1905,7 +1926,7 @@ but not exceed maxlength, if provided.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-errcode~26"></span>
+              <span class="anchor" id="variable-errcode~56"></span>
               integer,
             </td>
 <td>intent(out),</td>
@@ -1923,7 +1944,7 @@ is provided, an zerosized array will be returned.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-maxlength~4"></span>
+              <span class="anchor" id="variable-maxlength~16"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -1938,7 +1959,7 @@ is provided, an zerosized array will be returned.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-l~243"></span>
+              <span class="anchor" id="variable-l~274"></span>
               type(<a href='../type/flu_state.html'>flu_State</a>)
             </td>
 <td></td>
@@ -1953,7 +1974,7 @@ is provided, an zerosized array will be returned.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-default~24"></span>
+              <span class="anchor" id="variable-default~49"></span>
               real(kind=xdble_k),
             </td>
 <td>intent(in),</td>
@@ -1979,7 +2000,7 @@ Components will be filled with the help of this default definition.</p>
 </h3></div>
     <div class="card-body">
           
-  
+  <p>Read a vector of known length from the top of the Lua stack.</p><a href="../proc/get_top_extdouble_v.html" class="pull-right"><emph>Read more&hellip;</emph></a>
 
   <h4>Arguments</h4>
       <table class="table table-striped varlist">
@@ -1994,7 +2015,7 @@ Components will be filled with the help of this default definition.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-val~41"></span>
+              <span class="anchor" id="variable-val~80"></span>
               real(kind=xdble_k),
             </td>
 <td>intent(out)</td>
@@ -2009,7 +2030,7 @@ Components will be filled with the help of this default definition.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-errcode~27"></span>
+              <span class="anchor" id="variable-errcode~57"></span>
               integer,
             </td>
 <td>intent(out)</td>
@@ -2025,7 +2046,7 @@ This array has to have the same length as val.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-l~244"></span>
+              <span class="anchor" id="variable-l~275"></span>
               type(<a href='../type/flu_state.html'>flu_State</a>)
             </td>
 <td></td>
@@ -2040,7 +2061,7 @@ This array has to have the same length as val.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-default~25"></span>
+              <span class="anchor" id="variable-default~50"></span>
               real(kind=xdble_k),
             </td>
 <td>intent(in),</td>
@@ -2078,13 +2099,13 @@ Components will be filled with the help of this default definition.</p>
             <p>
               Aotus
  was developed by APES Team<br>              &copy; 2026 <a rel="license" href="https://opensource.org/licenses/MIT">MIT</a>
-<br /><small>11f1b74f1188</small></p>
+<br /><small>f86655f5c5f3</small></p>
           </div>
           <div class="col">
             <p class="text-end">
               Documentation generated by
               <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
- on 2026-12-20T13:13:19.988017+0000             </p>
+ on 2026-12-20T20:30:35.742189+0000             </p>
           </div>
         </div>
         <br>

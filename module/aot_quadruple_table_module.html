@@ -68,9 +68,6 @@
                 <li class="nav-item">
                   <a class="nav-link" href="../lists/types.html">Derived Types</a>
                 </li>
-                <li class="nav-item">
-                  <a class="nav-link" href="../program/test.html">Program</a>
-                </li>
             </ul>
               <div class="d-flex align-items-end flex-grow-1">
                 <form action="../search.html" role="search" class="ms-auto">
@@ -144,10 +141,10 @@
       </a>
       <div id="inters-0" class="collapse">
         <div class="list-group list-group-flush">
-            <a class="list-group-item" href="../module/aot_quadruple_table_module.html#interface-aot_table_get_val~4">aot_table_get_val</a>
-            <a class="list-group-item" href="../module/aot_quadruple_table_module.html#interface-aot_table_set_val~2">aot_table_set_val</a>
-            <a class="list-group-item" href="../module/aot_quadruple_table_module.html#interface-aot_get_val~4">aot_get_val</a>
-            <a class="list-group-item" href="../module/aot_quadruple_table_module.html#interface-aot_table_from_1darray~2">aot_table_from_1Darray</a>
+            <a class="list-group-item" href="../module/aot_quadruple_table_module.html#interface-aot_table_get_val">aot_table_get_val</a>
+            <a class="list-group-item" href="../module/aot_quadruple_table_module.html#interface-aot_table_set_val">aot_table_set_val</a>
+            <a class="list-group-item" href="../module/aot_quadruple_table_module.html#interface-aot_get_val">aot_get_val</a>
+            <a class="list-group-item" href="../module/aot_quadruple_table_module.html#interface-aot_table_from_1darray">aot_table_from_1Darray</a>
         </div>
       </div>
     </div>
@@ -183,19 +180,23 @@
     </div>
 
     <div class="col-md-9" id='text'>
-      
+      <p>Convenience interfaces for reading, writing, and creating quadruple precision
+real values in Lua tables.</p>
+<p>Lua numbers are stored in double precision, so values are converted when
+read from or written to Lua; these interfaces only extend the Fortran-side
+representation.</p>
 <br>          <div class="card mb-4">
       <h3 class="card-header card-title bg-light">Uses</h3>
       <div class="card-body">
         <ul class="list-group list-group-flush">
             <li class="list-group-item">
               <ul class="list-inline">
-                  <li class="list-inline-item"><a href='aot_table_ops_module.html'>aot_table_ops_module</a></li>
-                  <li class="list-inline-item"><a href='flu_kinds_module.html'>flu_kinds_module</a></li>
-                  <li class="list-inline-item"><a href='aot_quadruple_top_module.html'>aot_quadruple_top_module</a></li>
-                  <li class="list-inline-item"><a href='aot_err_module.html'>aot_err_module</a></li>
                   <li class="list-inline-item"><a href='aot_top_module.html'>aot_top_module</a></li>
                   <li class="list-inline-item"><a href='flu_binding.html'>flu_binding</a></li>
+                  <li class="list-inline-item"><a href='aot_quadruple_top_module.html'>aot_quadruple_top_module</a></li>
+                  <li class="list-inline-item"><a href='flu_kinds_module.html'>flu_kinds_module</a></li>
+                  <li class="list-inline-item"><a href='aot_err_module.html'>aot_err_module</a></li>
+                  <li class="list-inline-item"><a href='aot_table_ops_module.html'>aot_table_ops_module</a></li>
               </ul>
             </li>
             <li class="list-group-item">
@@ -799,8 +800,8 @@ modules which it uses.
           <h2>Interfaces</h2>
               <div class="card">
     <div class="card-header bg-light codesum">
-      <span class="anchor" id="interface-aot_table_get_val~4"></span>
-      <h3>public        interface <a href='../interface/aot_table_get_val~4.html'>aot_table_get_val</a> 
+      <span class="anchor" id="interface-aot_table_get_val"></span>
+      <h3>public        interface <a href='../interface/aot_table_get_val.html'>aot_table_get_val</a> 
       </h3>
     </div>
       <div class="card-body">
@@ -837,7 +838,7 @@ quadruple precision real numbers.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-val~35"></span>
+              <span class="anchor" id="variable-val~3"></span>
               real(kind=quad_k),
             </td>
 <td>intent(out)</td>
@@ -852,7 +853,7 @@ quadruple precision real numbers.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-errcode~23"></span>
+              <span class="anchor" id="variable-errcode~2"></span>
               integer,
             </td>
 <td>intent(out)</td>
@@ -862,12 +863,12 @@ quadruple precision real numbers.</p>
             <td>::</td>
             <td><strong>ErrCode</strong></td>
             <td>
-<p>Error code to indicate what kind of problem might have occured.</p>
+<p>Error code to indicate what kind of problem might have occurred.</p>
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-l~238"></span>
+              <span class="anchor" id="variable-l~61"></span>
               type(<a href='../type/flu_state.html'>flu_State</a>)
             </td>
 <td></td>
@@ -882,7 +883,7 @@ quadruple precision real numbers.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-thandle~34"></span>
+              <span class="anchor" id="variable-thandle~3"></span>
               integer,
             </td>
 <td>intent(in),</td>
@@ -897,7 +898,7 @@ quadruple precision real numbers.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-key~26"></span>
+              <span class="anchor" id="variable-key~2"></span>
               character(len=*),
             </td>
 <td>intent(in),</td>
@@ -907,12 +908,12 @@ quadruple precision real numbers.</p>
             <td>::</td>
             <td><strong>key</strong></td>
             <td>
-<p>Name of the entry to look for.</p><a href="../proc/get_table_quadruple.html#variable-key~26" class="pull-right"><emph>Read more&hellip;</emph></a>
+<p>Name of the entry to look for.</p><a href="../proc/get_table_quadruple.html#variable-key~2" class="pull-right"><emph>Read more&hellip;</emph></a>
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-pos~26"></span>
+              <span class="anchor" id="variable-pos~2"></span>
               integer,
             </td>
 <td>intent(in),</td>
@@ -922,12 +923,12 @@ quadruple precision real numbers.</p>
             <td>::</td>
             <td><strong>pos</strong></td>
             <td>
-<p>Position of the entry to look for in the table.</p><a href="../proc/get_table_quadruple.html#variable-pos~26" class="pull-right"><emph>Read more&hellip;</emph></a>
+<p>Position of the entry to look for in the table.</p><a href="../proc/get_table_quadruple.html#variable-pos~2" class="pull-right"><emph>Read more&hellip;</emph></a>
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-default~21"></span>
+              <span class="anchor" id="variable-default~2"></span>
               real(kind=quad_k),
             </td>
 <td>intent(in),</td>
@@ -951,8 +952,8 @@ the Lua script.</p>
 
               <div class="card">
     <div class="card-header bg-light codesum">
-      <span class="anchor" id="interface-aot_table_set_val~2"></span>
-      <h3>public        interface <a href='../interface/aot_table_set_val~2.html'>aot_table_set_val</a> 
+      <span class="anchor" id="interface-aot_table_set_val"></span>
+      <h3>public        interface <a href='../interface/aot_table_set_val.html'>aot_table_set_val</a> 
       </h3>
     </div>
       <div class="card-body">
@@ -986,7 +987,7 @@ Though, both of them are optional, at least one of them has to be provided.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-val~36"></span>
+              <span class="anchor" id="variable-val~4"></span>
               real(kind=quad_k),
             </td>
 <td>intent(in)</td>
@@ -1001,7 +1002,7 @@ Though, both of them are optional, at least one of them has to be provided.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-l~239"></span>
+              <span class="anchor" id="variable-l~62"></span>
               type(<a href='../type/flu_state.html'>flu_State</a>)
             </td>
 <td></td>
@@ -1016,7 +1017,7 @@ Though, both of them are optional, at least one of them has to be provided.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-thandle~35"></span>
+              <span class="anchor" id="variable-thandle~4"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -1031,7 +1032,7 @@ Though, both of them are optional, at least one of them has to be provided.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-key~27"></span>
+              <span class="anchor" id="variable-key~3"></span>
               character(len=*),
             </td>
 <td>intent(in),</td>
@@ -1041,12 +1042,12 @@ Though, both of them are optional, at least one of them has to be provided.</p>
             <td>::</td>
             <td><strong>key</strong></td>
             <td>
-<p>Name of the entry to look for.</p><a href="../proc/set_table_quadruple.html#variable-key~27" class="pull-right"><emph>Read more&hellip;</emph></a>
+<p>Name of the entry to look for.</p><a href="../proc/set_table_quadruple.html#variable-key~3" class="pull-right"><emph>Read more&hellip;</emph></a>
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-pos~27"></span>
+              <span class="anchor" id="variable-pos~3"></span>
               integer,
             </td>
 <td>intent(in),</td>
@@ -1056,7 +1057,7 @@ Though, both of them are optional, at least one of them has to be provided.</p>
             <td>::</td>
             <td><strong>pos</strong></td>
             <td>
-<p>Position of the entry to look for in the table.</p><a href="../proc/set_table_quadruple.html#variable-pos~27" class="pull-right"><emph>Read more&hellip;</emph></a>
+<p>Position of the entry to look for in the table.</p><a href="../proc/set_table_quadruple.html#variable-pos~3" class="pull-right"><emph>Read more&hellip;</emph></a>
             </td>
         </tr>
     </tbody>
@@ -1069,8 +1070,8 @@ Though, both of them are optional, at least one of them has to be provided.</p>
 
               <div class="card">
     <div class="card-header bg-light codesum">
-      <span class="anchor" id="interface-aot_get_val~4"></span>
-      <h3>public        interface <a href='../interface/aot_get_val~4.html'>aot_get_val</a> 
+      <span class="anchor" id="interface-aot_get_val"></span>
+      <h3>public        interface <a href='../interface/aot_get_val.html'>aot_get_val</a> 
       </h3>
     </div>
       <div class="card-body">
@@ -1123,7 +1124,7 @@ quadruple precision real numbers.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-val~35"></span>
+              <span class="anchor" id="variable-val~3"></span>
               real(kind=quad_k),
             </td>
 <td>intent(out)</td>
@@ -1138,7 +1139,7 @@ quadruple precision real numbers.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-errcode~23"></span>
+              <span class="anchor" id="variable-errcode~2"></span>
               integer,
             </td>
 <td>intent(out)</td>
@@ -1148,12 +1149,12 @@ quadruple precision real numbers.</p>
             <td>::</td>
             <td><strong>ErrCode</strong></td>
             <td>
-<p>Error code to indicate what kind of problem might have occured.</p>
+<p>Error code to indicate what kind of problem might have occurred.</p>
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-l~238"></span>
+              <span class="anchor" id="variable-l~61"></span>
               type(<a href='../type/flu_state.html'>flu_State</a>)
             </td>
 <td></td>
@@ -1168,7 +1169,7 @@ quadruple precision real numbers.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-thandle~34"></span>
+              <span class="anchor" id="variable-thandle~3"></span>
               integer,
             </td>
 <td>intent(in),</td>
@@ -1183,7 +1184,7 @@ quadruple precision real numbers.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-key~26"></span>
+              <span class="anchor" id="variable-key~2"></span>
               character(len=*),
             </td>
 <td>intent(in),</td>
@@ -1193,12 +1194,12 @@ quadruple precision real numbers.</p>
             <td>::</td>
             <td><strong>key</strong></td>
             <td>
-<p>Name of the entry to look for.</p><a href="../proc/get_table_quadruple.html#variable-key~26" class="pull-right"><emph>Read more&hellip;</emph></a>
+<p>Name of the entry to look for.</p><a href="../proc/get_table_quadruple.html#variable-key~2" class="pull-right"><emph>Read more&hellip;</emph></a>
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-pos~26"></span>
+              <span class="anchor" id="variable-pos~2"></span>
               integer,
             </td>
 <td>intent(in),</td>
@@ -1208,12 +1209,12 @@ quadruple precision real numbers.</p>
             <td>::</td>
             <td><strong>pos</strong></td>
             <td>
-<p>Position of the entry to look for in the table.</p><a href="../proc/get_table_quadruple.html#variable-pos~26" class="pull-right"><emph>Read more&hellip;</emph></a>
+<p>Position of the entry to look for in the table.</p><a href="../proc/get_table_quadruple.html#variable-pos~2" class="pull-right"><emph>Read more&hellip;</emph></a>
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-default~21"></span>
+              <span class="anchor" id="variable-default~2"></span>
               real(kind=quad_k),
             </td>
 <td>intent(in),</td>
@@ -1237,8 +1238,8 @@ the Lua script.</p>
 
               <div class="card">
     <div class="card-header bg-light codesum">
-      <span class="anchor" id="interface-aot_table_from_1darray~2"></span>
-      <h3>public        interface <a href='../interface/aot_table_from_1darray~2.html'>aot_table_from_1Darray</a> 
+      <span class="anchor" id="interface-aot_table_from_1darray"></span>
+      <h3>public        interface <a href='../interface/aot_table_from_1darray.html'>aot_table_from_1Darray</a> 
       </h3>
     </div>
       <div class="card-body">
@@ -1272,7 +1273,7 @@ table.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-l~240"></span>
+              <span class="anchor" id="variable-l~63"></span>
               type(<a href='../type/flu_state.html'>flu_State</a>)
             </td>
 <td></td>
@@ -1287,7 +1288,7 @@ table.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-thandle~36"></span>
+              <span class="anchor" id="variable-thandle~5"></span>
               integer,
             </td>
 <td>intent(out)</td>
@@ -1302,7 +1303,7 @@ table.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-val~37"></span>
+              <span class="anchor" id="variable-val~5"></span>
               real(kind=quad_k),
             </td>
 <td>intent(in)</td>
@@ -1351,7 +1352,7 @@ table.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-val~35"></span>
+              <span class="anchor" id="variable-val~3"></span>
               real(kind=quad_k),
             </td>
 <td>intent(out)</td>
@@ -1366,7 +1367,7 @@ table.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-errcode~23"></span>
+              <span class="anchor" id="variable-errcode~2"></span>
               integer,
             </td>
 <td>intent(out)</td>
@@ -1376,12 +1377,12 @@ table.</p>
             <td>::</td>
             <td><strong>ErrCode</strong></td>
             <td>
-<p>Error code to indicate what kind of problem might have occured.</p>
+<p>Error code to indicate what kind of problem might have occurred.</p>
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-l~238"></span>
+              <span class="anchor" id="variable-l~61"></span>
               type(<a href='../type/flu_state.html'>flu_State</a>)
             </td>
 <td></td>
@@ -1396,7 +1397,7 @@ table.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-thandle~34"></span>
+              <span class="anchor" id="variable-thandle~3"></span>
               integer,
             </td>
 <td>intent(in),</td>
@@ -1411,7 +1412,7 @@ table.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-key~26"></span>
+              <span class="anchor" id="variable-key~2"></span>
               character(len=*),
             </td>
 <td>intent(in),</td>
@@ -1421,12 +1422,12 @@ table.</p>
             <td>::</td>
             <td><strong>key</strong></td>
             <td>
-<p>Name of the entry to look for.</p><a href="../proc/get_table_quadruple.html#variable-key~26" class="pull-right"><emph>Read more&hellip;</emph></a>
+<p>Name of the entry to look for.</p><a href="../proc/get_table_quadruple.html#variable-key~2" class="pull-right"><emph>Read more&hellip;</emph></a>
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-pos~26"></span>
+              <span class="anchor" id="variable-pos~2"></span>
               integer,
             </td>
 <td>intent(in),</td>
@@ -1436,12 +1437,12 @@ table.</p>
             <td>::</td>
             <td><strong>pos</strong></td>
             <td>
-<p>Position of the entry to look for in the table.</p><a href="../proc/get_table_quadruple.html#variable-pos~26" class="pull-right"><emph>Read more&hellip;</emph></a>
+<p>Position of the entry to look for in the table.</p><a href="../proc/get_table_quadruple.html#variable-pos~2" class="pull-right"><emph>Read more&hellip;</emph></a>
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-default~21"></span>
+              <span class="anchor" id="variable-default~2"></span>
               real(kind=quad_k),
             </td>
 <td>intent(in),</td>
@@ -1482,7 +1483,7 @@ the Lua script.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-val~36"></span>
+              <span class="anchor" id="variable-val~4"></span>
               real(kind=quad_k),
             </td>
 <td>intent(in)</td>
@@ -1497,7 +1498,7 @@ the Lua script.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-l~239"></span>
+              <span class="anchor" id="variable-l~62"></span>
               type(<a href='../type/flu_state.html'>flu_State</a>)
             </td>
 <td></td>
@@ -1512,7 +1513,7 @@ the Lua script.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-thandle~35"></span>
+              <span class="anchor" id="variable-thandle~4"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -1527,7 +1528,7 @@ the Lua script.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-key~27"></span>
+              <span class="anchor" id="variable-key~3"></span>
               character(len=*),
             </td>
 <td>intent(in),</td>
@@ -1537,12 +1538,12 @@ the Lua script.</p>
             <td>::</td>
             <td><strong>key</strong></td>
             <td>
-<p>Name of the entry to look for.</p><a href="../proc/set_table_quadruple.html#variable-key~27" class="pull-right"><emph>Read more&hellip;</emph></a>
+<p>Name of the entry to look for.</p><a href="../proc/set_table_quadruple.html#variable-key~3" class="pull-right"><emph>Read more&hellip;</emph></a>
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-pos~27"></span>
+              <span class="anchor" id="variable-pos~3"></span>
               integer,
             </td>
 <td>intent(in),</td>
@@ -1552,7 +1553,7 @@ the Lua script.</p>
             <td>::</td>
             <td><strong>pos</strong></td>
             <td>
-<p>Position of the entry to look for in the table.</p><a href="../proc/set_table_quadruple.html#variable-pos~27" class="pull-right"><emph>Read more&hellip;</emph></a>
+<p>Position of the entry to look for in the table.</p><a href="../proc/set_table_quadruple.html#variable-pos~3" class="pull-right"><emph>Read more&hellip;</emph></a>
             </td>
         </tr>
     </tbody>
@@ -1583,7 +1584,7 @@ into the Lua context.</p><a href="../proc/create_1darray_quadruple.html" class="
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-l~240"></span>
+              <span class="anchor" id="variable-l~63"></span>
               type(<a href='../type/flu_state.html'>flu_State</a>)
             </td>
 <td></td>
@@ -1598,7 +1599,7 @@ into the Lua context.</p><a href="../proc/create_1darray_quadruple.html" class="
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-thandle~36"></span>
+              <span class="anchor" id="variable-thandle~5"></span>
               integer,
             </td>
 <td>intent(out)</td>
@@ -1613,7 +1614,7 @@ into the Lua context.</p><a href="../proc/create_1darray_quadruple.html" class="
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-val~37"></span>
+              <span class="anchor" id="variable-val~5"></span>
               real(kind=quad_k),
             </td>
 <td>intent(in)</td>
@@ -1650,13 +1651,13 @@ into the Lua context.</p><a href="../proc/create_1darray_quadruple.html" class="
             <p>
               Aotus
  was developed by APES Team<br>              &copy; 2026 <a rel="license" href="https://opensource.org/licenses/MIT">MIT</a>
-<br /><small>11f1b74f1188</small></p>
+<br /><small>f86655f5c5f3</small></p>
           </div>
           <div class="col">
             <p class="text-end">
               Documentation generated by
               <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
- on 2026-12-20T13:13:19.988017+0000             </p>
+ on 2026-12-20T20:30:35.742189+0000             </p>
           </div>
         </div>
         <br>

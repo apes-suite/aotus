@@ -1,4 +1,4 @@
-! Copyright (c) 2016, 2018 Harald Klimach <harald@klimachs.de>
+! Copyright (c) 2016,2018,2026 Harald Klimach <harald@klimachs.de>
 !
 ! Parts of this file were written by Harald Klimach for University of
 ! Siegen.
@@ -28,10 +28,19 @@
 module flu_kinds_module
   implicit none
 
+  !> Quadruple precision real kind.
   integer, parameter :: quad_k = selected_real_kind(33)
+
+  !> Double precision real kind.
   integer, parameter :: double_k = selected_real_kind(15)
+
+  !> Single precision real kind.
   integer, parameter :: single_k = selected_real_kind(6)
+
+  !> Default integer kind.
   integer, parameter :: int_k = selected_int_kind(6)
+
+  !> Long integer kind.
   integer, parameter :: long_k = selected_int_kind(15)
 
 end module flu_kinds_module

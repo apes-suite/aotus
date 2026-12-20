@@ -28,7 +28,9 @@ module dump_lua_fif_module
 
   implicit none
 
+  !> Interface to the C wrapper around Lua's dump routine.
   interface
+    !> Dump the Lua function at the top of the stack into a C buffer.
     function dump_lua_toBuf(L, length, ierr) &
       &        bind(c, name='dump_lua_toBuf')
       use, intrinsic :: iso_c_binding

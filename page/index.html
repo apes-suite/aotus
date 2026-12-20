@@ -68,9 +68,6 @@
                 <li class="nav-item">
                   <a class="nav-link" href="../lists/types.html">Derived Types</a>
                 </li>
-                <li class="nav-item">
-                  <a class="nav-link" href="../program/test.html">Program</a>
-                </li>
             </ul>
               <div class="d-flex align-items-end flex-grow-1">
                 <form action="../search.html" role="search" class="ms-auto">
@@ -148,11 +145,21 @@ tables.</p>
    functions in Fortran</li>
 <li><a href="../module/aotus_module.html">aotus_module</a>: provides the high end level to easily retrieve data from a
    Lua script</li>
+<li><a href="../module/aot_vector_module.html">aot_vector_module</a>: allows the direct reading of values into arrays of
+   rank 1</li>
+<li><a href="../module/aot_out_module.html">aot_out_module</a>: allows <a href="Output.html">output</a> of Fortran values into
+   nested Lua tables</li>
+<li><a href="../module/aot_err_module.html">aot_err_module</a>: provides the <code>aoterr_*</code> constants and the Lua error
+   handler</li>
+<li><a href="../module/aot_references_module.html">aot_references_module</a>: stores and restores references to Lua objects</li>
 </ul>
-<p>On top of those there is an additional <a href="../module/aot_vector_module.html">aot_vector_module</a> that allows the
-direct reading of values into arrays of rank 1.</p>
-<p>Finally, there is an additional module which allows <a href="Output.html">output</a> of
-Fortran values into nested Lua tables.</p>
+<p>Optional convenience modules for quadruple and extended-double precision are
+provided when the compiler supports those kinds:
+<a href="../module/aot_quadruple_top_module.html">aot_quadruple_top_module</a>, <a href="../module/aot_quadruple_table_module.html">aot_quadruple_table_module</a>,
+<a href="../module/aot_quadruple_vector_module.html">aot_quadruple_vector_module</a>, <a href="../module/aot_quadruple_fun_module.html">aot_quadruple_fun_module</a>,
+<a href="../module/aot_quadruple_out_module.html">aot_quadruple_out_module</a>, and their <code>aot_extdouble_*</code> counterparts.
+Lua itself only stores numbers in double precision, so these interfaces convert
+values when reading from and writing to Lua.</p>
 <p>The library can be compiled by various modern Fortran compilers as outlined in
 <a href="CompilerSupport.html">Compiler Support</a>.</p>
 <p><strong>An example, showing the usage of this library in a Fortran application, is
@@ -180,11 +187,30 @@ occur while loading or executing the Lua code.</p>
 <p>It is also possible to load already processed scripts in byte code by using the
 <a href="../proc/open_config_buffer.html">open_config_buffer</a> routine, which expects an array of characters with the
 script in byte code.</p>
+<p>The optional <code>buffer</code> argument of <a href="../proc/open_config_file.html">open_config_file</a> returns the compiled
+script as a <code>cbuf_type</code> before it is executed. To read a file into a compiled
+buffer without executing it, use <a href="../proc/aot_file_to_buffer.html">aot_file_to_buffer</a>:</p>
+<div class="codehilite"><pre><span></span><code><span class="k">call </span><span class="n">aot_file_to_buffer</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span><span class="w"> </span><span class="n">buffer</span><span class="p">,</span><span class="w"> </span><span class="n">errCode</span><span class="p">,</span><span class="w"> </span><span class="n">errString</span><span class="p">)</span>
+</code></pre></div>
+
+<p>Such a buffer can be executed later with <a href="../proc/open_config_buffer.html">open_config_buffer</a>, or registered
+under a module name in Lua's <code>package.loaded</code> table with <a href="../proc/aot_require_buffer.html">aot_require_buffer</a>:</p>
+<div class="codehilite"><pre><span></span><code><span class="k">call </span><span class="n">aot_require_buffer</span><span class="p">(</span><span class="n">L</span><span class="p">,</span><span class="w"> </span><span class="n">buffer</span><span class="p">,</span><span class="w"> </span><span class="n">modname</span><span class="p">)</span>
+</code></pre></div>
+
 <p>In the end, after getting all configuration values, close it again with
 <a href="../proc/close_config.html">close_config</a>:</p>
 <div class="codehilite"><pre><span></span><code><span class="k">call </span><span class="n">close_config</span><span class="p">(</span><span class="n">L</span><span class="p">)</span>
 </code></pre></div>
 
+<h3>Error handling</h3>
+<p>Routines that load or execute Lua code and <a href="../proc/aot_fun_do.html">aot_fun_do</a> report failures
+through the optional <code>ErrCode</code> and <code>ErrString</code> arguments. If both are omitted,
+the error is printed and program execution stops. If at least one of them is
+provided, <a href="../proc/aot_err_handler.html">aot_err_handler</a> removes the error object from the Lua stack and
+returns its description; non-string error objects produce a fallback message.
+The <code>ErrCode</code> value is zero on success and nonzero on failure (for example, an
+invalid function handle in <a href="../proc/aot_fun_do.html">aot_fun_do</a> returns -1).</p>
 <h2>Retrieving Variables from the Script</h2>
 <p>From configuration files you usually want to obtain some parameters to steer
 your application. The most important interface for this functionality is
@@ -195,13 +221,16 @@ also need <a href="../interface/aot_top_get_val.html">aot_top_get_val</a>, which
 on the Lua stack.</p>
 <p>The <a href="../interface/aot_get_val.html">aot_get_val</a> interface is provided by the <a href="../module/aotus_module.html">aotus_module</a> and
 generically looks like this:</p>
-<div class="codehilite"><pre><span></span><code><span class="k">call </span><span class="n">aot_get_val</span><span class="p">(</span><span class="n">val</span><span class="p">,</span><span class="w"> </span><span class="n">errCode</span><span class="p">,</span><span class="w"> </span><span class="n">L</span><span class="p">,</span><span class="w"> </span><span class="n">key</span><span class="p">,</span><span class="w"> </span><span class="n">default</span><span class="p">)</span>
+<div class="codehilite"><pre><span></span><code><span class="k">call </span><span class="n">aot_get_val</span><span class="p">(</span><span class="n">val</span><span class="o">=</span><span class="n">val</span><span class="p">,</span><span class="w"> </span><span class="n">ErrCode</span><span class="o">=</span><span class="n">errCode</span><span class="p">,</span><span class="w"> </span><span class="n">L</span><span class="o">=</span><span class="n">L</span><span class="p">,</span><span class="w"> </span><span class="n">key</span><span class="o">=</span><span class="n">key</span><span class="p">,</span><span class="w"> </span><span class="n">default</span><span class="o">=</span><span class="n">default</span><span class="p">)</span>
 </code></pre></div>
 
 <p>Where:</p>
 <ul>
-<li><strong>val</strong>: is the variable the value should be stored in, all intrinsic
-  data types should be supported, reals with kind single and double precision</li>
+<li><strong>val</strong>: is the variable the value should be stored in. Supported scalar
+  types are integers of the default and long integer kinds, single- and
+  double-precision reals (plus optional extended-double and quadruple
+  convenience interfaces when available), logicals, strings, and
+  <code>type(c_ptr)</code> values for userdata. Complex numbers are not supported.</li>
 <li><strong>errCode</strong>: Returns an error code with various bits set for different errors,
   which might happen while retrieving the variable.
   They can be checked by btest, and the different error codes are encoded in
@@ -217,7 +246,8 @@ generically looks like this:</p>
 <li><strong>L</strong>: is the Lua context of type flu_state</li>
 <li><strong>key</strong>: is a string identifying the variable you want to retrieve</li>
 <li><em>optional</em> <strong>default</strong>: A default value to put into the variable, if the
-  variable is not provided in the Lua script</li>
+  variable is not provided in the Lua script or cannot be represented in the
+  requested type. Error bits from the failed read remain set.</li>
 </ul>
 <p>In general we get the following shape for the interface:</p>
 <div class="codehilite"><pre><span></span><code><span class="k">call </span><span class="n">aot_</span><span class="err">{</span><span class="n">top</span><span class="err">}_</span><span class="n">get_val</span><span class="p">(</span><span class="o">&lt;</span><span class="n">outputs</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="o">&lt;</span><span class="n">id</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">default</span><span class="p">)</span>
@@ -234,7 +264,7 @@ referencing its unit (handle).
 Opening and closing tables is provided by the <a href="../module/aot_table_module.html">aot_table_module</a>.</p>
 <p>To work with a table, you first need to get a handle to identify the table.
 For globally defined tables this can be done by using</p>
-<div class="codehilite"><pre><span></span><code><span class="k">call </span><span class="n">aot_table_open</span><span class="p">(</span><span class="n">L</span><span class="p">,</span><span class="w"> </span><span class="n">thandle</span><span class="p">,</span><span class="w"> </span><span class="n">key</span><span class="p">)</span>
+<div class="codehilite"><pre><span></span><code><span class="k">call </span><span class="n">aot_table_open</span><span class="p">(</span><span class="n">L</span><span class="o">=</span><span class="n">L</span><span class="p">,</span><span class="w"> </span><span class="n">thandle</span><span class="o">=</span><span class="n">thandle</span><span class="p">,</span><span class="w"> </span><span class="n">key</span><span class="o">=</span><span class="n">key</span><span class="p">)</span>
 </code></pre></div>
 
 <p>Where:</p>
@@ -244,7 +274,8 @@ For globally defined tables this can be done by using</p>
 <li><strong>key</strong>: is the name of the globally defined table to retrieve</li>
 </ul>
 <p>For a table within an already opened table use:</p>
-<div class="codehilite"><pre><span></span><code><span class="k">call </span><span class="n">aot_table_open</span><span class="p">(</span><span class="n">L</span><span class="p">,</span><span class="w"> </span><span class="n">parent</span><span class="p">,</span><span class="w"> </span><span class="n">thandle</span><span class="p">,</span><span class="w"> </span><span class="n">key</span><span class="p">,</span><span class="w"> </span><span class="n">pos</span><span class="p">)</span>
+<div class="codehilite"><pre><span></span><code><span class="k">call </span><span class="n">aot_table_open</span><span class="p">(</span><span class="n">L</span><span class="o">=</span><span class="n">L</span><span class="p">,</span><span class="w"> </span><span class="n">parent</span><span class="o">=</span><span class="n">parent</span><span class="p">,</span><span class="w"> </span><span class="n">thandle</span><span class="o">=</span><span class="n">thandle</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">  </span><span class="p">&amp;</span><span class="w">                 </span><span class="n">key</span><span class="o">=</span><span class="n">key</span><span class="p">,</span><span class="w"> </span><span class="n">pos</span><span class="o">=</span><span class="n">pos</span><span class="p">)</span>
 </code></pre></div>
 
 <p>Where the additional arguments are:</p>
@@ -274,6 +305,39 @@ calling</p>
 <div class="codehilite"><pre><span></span><code><span class="k">call </span><span class="n">aot_table_close</span><span class="p">(</span><span class="n">L</span><span class="p">,</span><span class="w"> </span><span class="n">thandle</span><span class="p">)</span>
 </code></pre></div>
 
+<p>Values can also be written into a table with <a href="../interface/aot_table_set_val.html">aot_table_set_val</a>, or by
+moving the value currently on top of the Lua stack into the table with
+<a href="../proc/aot_table_set_top.html">aot_table_set_top</a>:</p>
+<div class="codehilite"><pre><span></span><code><span class="k">call </span><span class="n">aot_table_set_val</span><span class="p">(</span><span class="n">val</span><span class="o">=</span><span class="n">val</span><span class="p">,</span><span class="w"> </span><span class="n">L</span><span class="o">=</span><span class="n">L</span><span class="p">,</span><span class="w"> </span><span class="n">thandle</span><span class="o">=</span><span class="n">thandle</span><span class="p">,</span><span class="w"> </span><span class="n">key</span><span class="o">=</span><span class="n">key</span><span class="p">,</span><span class="w"> </span><span class="n">pos</span><span class="o">=</span><span class="n">pos</span><span class="p">)</span>
+<span class="k">call </span><span class="n">aot_table_set_top</span><span class="p">(</span><span class="n">L</span><span class="p">,</span><span class="w"> </span><span class="n">thandle</span><span class="p">,</span><span class="w"> </span><span class="n">key</span><span class="o">=</span><span class="n">key</span><span class="p">,</span><span class="w"> </span><span class="n">pos</span><span class="o">=</span><span class="n">pos</span><span class="p">)</span>
+</code></pre></div>
+
+<p>For both routines <code>key</code> takes precedence over <code>pos</code>, and at least one of them
+should be provided. When <code>key</code> or <code>pos</code> is given and <code>thandle</code> is a valid table
+below the top of the stack, <code>aot_table_set_top</code> consumes the top stack value;
+otherwise it does nothing.</p>
+<p>A uniform one-dimensional Fortran array can be turned into a new Lua table with
+<a href="../interface/aot_table_from_1darray.html">aot_table_from_1Darray</a>:</p>
+<div class="codehilite"><pre><span></span><code><span class="k">call </span><span class="n">aot_table_from_1Darray</span><span class="p">(</span><span class="n">L</span><span class="p">,</span><span class="w"> </span><span class="n">thandle</span><span class="p">,</span><span class="w"> </span><span class="n">val</span><span class="p">)</span>
+</code></pre></div>
+
+<p>The returned <code>thandle</code> refers to the newly created table.</p>
+<p>The remaining table helpers allow checking and traversing tables:</p>
+<ul>
+<li><a href="../proc/aot_exists.html">aot_exists</a> returns true if the entry addressed by <code>thandle</code>, <code>key</code>, or
+  <code>pos</code> exists and is not nil.</li>
+<li><a href="../proc/aot_table_top.html">aot_table_top</a> returns a handle when the top stack entry is a table, and
+  0 otherwise (popping a non-table top entry).</li>
+<li><a href="../proc/aot_table_first.html">aot_table_first</a> pushes the first key-value pair of a table onto the stack
+  and returns true if the table is non-empty; further entries can be visited
+  with <code>flu_next</code>.</li>
+<li><a href="../proc/aot_table_length.html">aot_table_length</a> returns the number of entries in a table.</li>
+<li><a href="../proc/aot_table_push.html">aot_table_push</a> pushes the entry addressed by <code>thandle</code>, <code>key</code>, or <code>pos</code>
+  onto the stack. If <code>thandle</code> is absent, <code>key</code> refers to a global variable;
+  passing only <code>pos</code> is invalid and pushes nil. It is also available under the
+  alias <a href="../interface/aot_push.html">aot_push</a>; the optional <code>toptype</code> argument returns the Lua type of
+  the pushed value.</li>
+</ul>
 <h3>Type dependent actions</h3>
 <p>Sometimes there might be different types possible for a given setting, and
 different actions need to be taken for each possible type.
@@ -282,7 +346,7 @@ before proceeding and reading the actual value.
 This can be achieve by <a href="../proc/aot_type_of.html">aot_type_of</a>, which is a function that will
 put the requested variable onto the top of the stack and return the
 Lua data type of it:</p>
-<div class="codehilite"><pre><span></span><code><span class="n">luatype</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">aot_type_of</span><span class="p">(</span><span class="n">L</span><span class="p">,</span><span class="w"> </span><span class="n">thandle</span><span class="p">,</span><span class="w"> </span><span class="n">key</span><span class="p">,</span><span class="w"> </span><span class="n">pos</span><span class="p">)</span>
+<div class="codehilite"><pre><span></span><code><span class="n">luatype</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">aot_type_of</span><span class="p">(</span><span class="n">L</span><span class="o">=</span><span class="n">L</span><span class="p">,</span><span class="w"> </span><span class="n">thandle</span><span class="o">=</span><span class="n">thandle</span><span class="p">,</span><span class="w"> </span><span class="n">key</span><span class="o">=</span><span class="n">key</span><span class="p">,</span><span class="w"> </span><span class="n">pos</span><span class="o">=</span><span class="n">pos</span><span class="p">)</span>
 </code></pre></div>
 
 <p>With:</p>
@@ -299,7 +363,7 @@ Lua data type of it:</p>
 slightly more complicated, as you first need to "write" the input parameters
 into the function, then execute it and finally retrieve the results.</p>
 <p>To use a function, that is globally defined, open it with:</p>
-<div class="codehilite"><pre><span></span><code><span class="k">call </span><span class="n">aot_fun_open</span><span class="p">(</span><span class="n">L</span><span class="p">,</span><span class="w"> </span><span class="n">fun</span><span class="p">,</span><span class="w"> </span><span class="n">key</span><span class="p">)</span>
+<div class="codehilite"><pre><span></span><code><span class="k">call </span><span class="n">aot_fun_open</span><span class="p">(</span><span class="n">L</span><span class="o">=</span><span class="n">L</span><span class="p">,</span><span class="w"> </span><span class="n">fun</span><span class="o">=</span><span class="n">fun</span><span class="p">,</span><span class="w"> </span><span class="n">key</span><span class="o">=</span><span class="n">key</span><span class="p">)</span>
 </code></pre></div>
 
 <p>Where:</p>
@@ -308,8 +372,24 @@ into the function, then execute it and finally retrieve the results.</p>
 <li><strong>fun</strong>: is the handle to the opened function</li>
 <li><strong>key</strong>: is the name of the function you want to access</li>
 </ul>
+<p>A function already on top of the stack can be opened with <a href="../proc/aot_fun_top.html">aot_fun_top</a>:</p>
+<div class="codehilite"><pre><span></span><code><span class="n">fun</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">aot_fun_top</span><span class="p">(</span><span class="n">L</span><span class="p">)</span>
+</code></pre></div>
+
+<p>If the top stack entry is not a function, the returned handle is 0.
+The string returned by <a href="../proc/aot_fun_id.html">aot_fun_id</a> identifies an opened function within a
+Lua script.</p>
+<p>A function can also be reopened from a stored Lua reference. Create a
+reference with <a href="../proc/aot_reference_for.html">aot_reference_for</a> (from a table entry or the top of the
+stack) and pass it to <a href="../interface/aot_fun_open.html">aot_fun_open</a>:</p>
+<div class="codehilite"><pre><span></span><code><span class="n">ref</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">aot_reference_for</span><span class="p">(</span><span class="n">L</span><span class="o">=</span><span class="n">L</span><span class="p">,</span><span class="w"> </span><span class="n">thandle</span><span class="o">=</span><span class="n">thandle</span><span class="p">,</span><span class="w"> </span><span class="n">key</span><span class="o">=</span><span class="n">key</span><span class="p">,</span><span class="w"> </span><span class="n">pos</span><span class="o">=</span><span class="n">pos</span><span class="p">)</span>
+<span class="k">call </span><span class="n">aot_fun_open</span><span class="p">(</span><span class="n">L</span><span class="o">=</span><span class="n">L</span><span class="p">,</span><span class="w"> </span><span class="n">fun</span><span class="o">=</span><span class="n">fun</span><span class="p">,</span><span class="w"> </span><span class="n">ref</span><span class="o">=</span><span class="n">ref</span><span class="p">)</span>
+</code></pre></div>
+
+<p>The underlying reference can be put back on the top of the stack with
+<a href="../proc/aot_reference_to_top.html">aot_reference_to_top</a>. See <a href="../module/aot_references_module.html">aot_references_module</a>.</p>
 <p>To access a function, which is within a table, use:</p>
-<div class="codehilite"><pre><span></span><code><span class="k">call </span><span class="n">aot_fun_open</span><span class="p">(</span><span class="n">L</span><span class="p">,</span><span class="w"> </span><span class="n">parent</span><span class="p">,</span><span class="w"> </span><span class="n">fun</span><span class="p">,</span><span class="w"> </span><span class="n">key</span><span class="p">,</span><span class="w"> </span><span class="n">pos</span><span class="p">)</span>
+<div class="codehilite"><pre><span></span><code><span class="k">call </span><span class="n">aot_fun_open</span><span class="p">(</span><span class="n">L</span><span class="o">=</span><span class="n">L</span><span class="p">,</span><span class="w"> </span><span class="n">parent</span><span class="o">=</span><span class="n">parent</span><span class="p">,</span><span class="w"> </span><span class="n">fun</span><span class="o">=</span><span class="n">fun</span><span class="p">,</span><span class="w"> </span><span class="n">key</span><span class="o">=</span><span class="n">key</span><span class="p">,</span><span class="w"> </span><span class="n">pos</span><span class="o">=</span><span class="n">pos</span><span class="p">)</span>
 </code></pre></div>
 
 <p>Where the additional arguments are:</p>
@@ -328,8 +408,16 @@ into the function, then execute it and finally retrieve the results.</p>
 <li><strong>fun</strong>: handle to the function to put the arguments in</li>
 <li><strong>arg</strong>: argument to provide to the function</li>
 </ul>
+<p>Overloads of <a href="../interface/aot_fun_put.html">aot_fun_put</a> accept single- and double-precision real scalars
+and one-dimensional arrays, as well as quadruple and extended-double values
+when those precisions are available. To pass the value currently on top of the
+Lua stack as the next argument, use <a href="../proc/aot_fun_put_top.html">aot_fun_put_top</a>:</p>
+<div class="codehilite"><pre><span></span><code><span class="k">call </span><span class="n">aot_fun_put_top</span><span class="p">(</span><span class="n">L</span><span class="p">,</span><span class="w"> </span><span class="n">fun</span><span class="p">)</span>
+</code></pre></div>
+
 <p>When all arguments are written, the function needs to be executed with:</p>
-<div class="codehilite"><pre><span></span><code><span class="k">call </span><span class="n">aot_fun_do</span><span class="p">(</span><span class="n">L</span><span class="p">,</span><span class="w"> </span><span class="n">fun</span><span class="p">,</span><span class="w"> </span><span class="n">nresults</span><span class="p">)</span>
+<div class="codehilite"><pre><span></span><code><span class="k">call </span><span class="n">aot_fun_do</span><span class="p">(</span><span class="n">L</span><span class="o">=</span><span class="n">L</span><span class="p">,</span><span class="w"> </span><span class="n">fun</span><span class="o">=</span><span class="n">fun</span><span class="p">,</span><span class="w"> </span><span class="n">nresults</span><span class="o">=</span><span class="n">nresults</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">  </span><span class="p">&amp;</span><span class="w">             </span><span class="n">ErrCode</span><span class="o">=</span><span class="n">ErrCode</span><span class="p">,</span><span class="w"> </span><span class="n">ErrString</span><span class="o">=</span><span class="n">ErrString</span><span class="p">)</span>
 </code></pre></div>
 
 <p>Where:</p>
@@ -337,7 +425,12 @@ into the function, then execute it and finally retrieve the results.</p>
 <li><strong>L</strong>: Lua context</li>
 <li><strong>fun</strong>: opened function to execute</li>
 <li><strong>nresults</strong>: number of results you want to retrieve from that function</li>
+<li><em>optional</em> <strong>ErrCode</strong>: error code from Lua if execution failed, or -1 for an
+  invalid function handle</li>
+<li><em>optional</em> <strong>ErrString</strong>: description of the error if execution failed</li>
 </ul>
+<p>If both error arguments are omitted, an execution error is printed and stops
+program execution.</p>
 <p>After the function is executed, the results can be read, using:</p>
 <div class="codehilite"><pre><span></span><code><span class="k">call </span><span class="n">aot_top_get_val</span><span class="p">(</span><span class="n">val</span><span class="p">,</span><span class="w"> </span><span class="n">errCode</span><span class="p">,</span><span class="w"> </span><span class="n">L</span><span class="p">,</span><span class="w"> </span><span class="n">default</span><span class="p">)</span>
 </code></pre></div>
@@ -361,50 +454,88 @@ with:</p>
 
 <p>This should cover the most typical tasks for configurations.</p>
 <h3>Vectors</h3>
-<p>In addition to the scalar retrieval routines, there is an aot_vector_module
-provided, which provides interfaces with arrays of rank 1 to access vectorial
-data in form of tables.
-They follow the same interfaces, as the scalar routines, however the values,
-error codes and defaults have to be one-dimensional arrays.</p>
-<div class="codehilite"><pre><span></span><code><span class="k">call </span><span class="n">aot_get_val</span><span class="p">(</span><span class="n">val</span><span class="p">,</span><span class="w"> </span><span class="n">errCode</span><span class="p">,</span><span class="w"> </span><span class="n">L</span><span class="p">,</span><span class="w"> </span><span class="n">key</span><span class="p">,</span><span class="w"> </span><span class="n">default</span><span class="p">)</span>
+<p>In addition to the scalar retrieval routines, the <a href="../module/aot_vector_module.html">aot_vector_module</a>
+provides generic interfaces for one-dimensional arrays. Supported element
+types are integers (<code>int_k</code> and <code>long_k</code>), single- and double-precision reals
+(with optional quadruple and extended-double convenience interfaces when
+available), logicals, and strings. Complex and userdata vectors are not
+supported.</p>
+<p>There are two forms of the vector interface: fixed-size arrays and allocatable
+arrays. Both follow the scalar interfaces for global variables and tables, so
+they accept the same optional <code>thandle</code>, <code>key</code>, and <code>pos</code> arguments. As with
+the scalar interfaces, keyword arguments should be used because the optional
+arguments occur before later positional arguments:</p>
+<h4>Fixed-size vectors</h4>
+<p>For a preallocated vector, use:</p>
+<div class="codehilite"><pre><span></span><code><span class="k">call </span><span class="n">aot_get_val</span><span class="p">(</span><span class="n">val</span><span class="o">=</span><span class="n">val</span><span class="p">,</span><span class="w"> </span><span class="n">ErrCode</span><span class="o">=</span><span class="n">errCode</span><span class="p">,</span><span class="w"> </span><span class="n">L</span><span class="o">=</span><span class="n">L</span><span class="p">,</span><span class="w"> </span><span class="n">key</span><span class="o">=</span><span class="n">key</span><span class="p">,</span><span class="w"> </span><span class="n">default</span><span class="o">=</span><span class="n">default</span><span class="p">)</span>
 </code></pre></div>
 
 <p>Where:</p>
 <ul>
 <li><strong>L</strong>: is the Lua context of type flu_state</li>
-<li><strong>key</strong>: is a string identifying the variable you want to retrieve</li>
-<li><strong>val(:)</strong>: is the array the vector should be stored in</li>
-<li><strong>errCode(:)</strong>: Returns an error code with various bits set for different errors,
-  which might happen, while retrieving each component of the vector.
-  They can be checked by btest, and the different error codes are encoded in
-  parameters:<ul>
-<li><strong>aoterr_fatal</strong>: Something went irrecoverably wrong</li>
-<li><strong>aoterr_nonExistent</strong>: The requested component is not set in the Lua script</li>
-<li><strong>aoterr_wrongType</strong>: The requested component in the Lua script does not
-  meet the requested data type</li>
-<li>For example you can check for a fatal error by using
-  "btest(errCode(1), aoterr_fatal)"</li>
+<li><strong>key</strong>: is a string identifying the variable to retrieve</li>
+<li><strong>val(:)</strong>: is the preallocated output array</li>
+<li><strong>errCode(:)</strong>: has the same length as <code>val</code> and receives an error code for
+  each component</li>
+<li><em>optional</em> <strong>default(:)</strong>: supplies fallback values for missing components;
+  if it is longer than <code>val</code>, only the matching prefix is used</li>
+<li>optional <strong>thandle</strong> and <strong>pos</strong> select a vector inside a table instead of a
+  global variable</li>
 </ul>
-</li>
-<li><em>optional</em> <strong>default(:)</strong>: A default vector to put into the variable, if the
-  variable is not provided in the Lua script, it also fills vectors, which are
-  only partially defined in the configuration script.</li>
+<p>For a table, entries are read up to <code>size(val)</code>. If the table is longer, extra
+entries are ignored. If the table is shorter, components that can be covered by
+<code>default</code> are filled from the default and marked <code>aoterr_NonExistent</code>; remaining
+components are marked <code>aoterr_Fatal</code>. If no table is found, the default fills
+the available components and the rest are marked as fatal/non-existent.</p>
+<h4>Allocatable vectors</h4>
+<p>For a vector whose size is determined by the Lua input, use allocatable output
+and error-code arrays and provide the required <code>maxlength</code> argument:</p>
+<div class="codehilite"><pre><span></span><code><span class="k">call </span><span class="n">aot_get_val</span><span class="p">(</span><span class="n">val</span><span class="o">=</span><span class="n">val</span><span class="p">,</span><span class="w"> </span><span class="n">ErrCode</span><span class="o">=</span><span class="n">errCode</span><span class="p">,</span><span class="w"> </span><span class="n">maxlength</span><span class="o">=</span><span class="n">maxlength</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">  </span><span class="p">&amp;</span><span class="w">              </span><span class="n">L</span><span class="o">=</span><span class="n">L</span><span class="p">,</span><span class="w"> </span><span class="n">key</span><span class="o">=</span><span class="n">key</span><span class="p">,</span><span class="w"> </span><span class="n">default</span><span class="o">=</span><span class="n">default</span><span class="p">)</span>
+</code></pre></div>
+
+<p>Where:</p>
+<ul>
+<li><strong>val(:)</strong>: is an allocatable array that is allocated by the routine</li>
+<li><strong>errCode(:)</strong>: is an allocatable array allocated to the same length as <code>val</code></li>
+<li><strong>maxlength</strong>: is the required upper limit for the allocated length</li>
+<li><em>optional</em> <strong>default(:)</strong>: supplies fallback values and is clipped to
+  <code>maxlength</code></li>
+<li><strong>key</strong>, <strong>thandle</strong>, and <strong>pos</strong> identify the variable as in the scalar and
+  fixed-size interfaces</li>
 </ul>
-<p>The interface for vectors within other tables is defined accordingly.
-In the interface described above, the conf_val vector has a given size and
-just the values need to be filled.
-However, it might be necessary to retrieve arrays, of which the size is not
-known beforehand, and should depend on the table definition in the configuration.
-For these cases there are additional routines defined, which take allocatable
-arrays as input.
-These are then allocated and filled according to the configuration or the
-provided default vector.
-In these interfaces you have to provide an additional parameter <strong>maxlength</strong>
-that limits the size of the vector to allocate.
-If the Lua variable in question is not a table but rather a scalar of the
-correct type, an array of length 1 will be created for this single value.
-For undefined vectors zero sized arrays are returned for the values and the
-error codes.</p>
+<p>The behavior for allocatable vectors is:</p>
+<ul>
+<li>A Lua table is read up to <code>min(maxlength, table length)</code> entries. If the
+  table is longer than <code>maxlength</code>, only the first <code>maxlength</code> entries are
+  returned.</li>
+<li>If the Lua variable is a scalar of the correct type and <code>maxlength &gt; 0</code>, a
+  one-element array is allocated and filled. If <code>maxlength &lt;= 0</code>, zero-sized
+  arrays are returned.</li>
+<li>If the variable is missing, empty, or not a table and a <code>default</code> is
+  provided, the default is returned with length <code>min(maxlength, size(default))</code>
+  and components are marked <code>aoterr_NonExistent</code>. Without a default, zero-sized
+  value and error arrays are returned.</li>
+<li>Defaults are used for the first <code>min(size(default), result length)</code> table
+  components when entries are missing or cannot be converted to the requested
+  type. Out-of-range table entries are not processed.</li>
+</ul>
+<p>Error codes for vector components use the same bits as scalar reads:</p>
+<ul>
+<li><strong>aoterr_fatal</strong>: something went irrecoverably wrong for this component</li>
+<li><strong>aoterr_nonExistent</strong>: the requested component is not set in the Lua script</li>
+<li><strong>aoterr_wrongType</strong>: the requested component in the Lua script does not
+  match the requested data type</li>
+</ul>
+<p>For example, a component can be checked with:</p>
+<div class="codehilite"><pre><span></span><code><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nb">btest</span><span class="p">(</span><span class="n">errCode</span><span class="p">(</span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="n">aoterr_fatal</span><span class="p">))</span><span class="w"> </span><span class="k">then</span>
+<span class="w">  </span><span class="p">...</span>
+<span class="k">end if</span>
+</code></pre></div>
+
+<p>The vector interfaces are also available through <a href="../interface/aot_table_get_val.html">aot_table_get_val</a> for
+variables inside tables and through <a href="../interface/aot_top_get_val.html">aot_top_get_val</a> for vectors already on
+top of the Lua stack.</p>
 <h2>Using Fortran Code in Lua Scripts</h2>
 <p>Aotus also provides the interface to register functions in Lua to allow the
 usage of your Fortran implementations in Lua.
@@ -421,13 +552,13 @@ A short description for this feature is provided in
             <p>
               Aotus
  was developed by APES Team<br>              &copy; 2026 <a rel="license" href="https://opensource.org/licenses/MIT">MIT</a>
-<br /><small>11f1b74f1188</small></p>
+<br /><small>f86655f5c5f3</small></p>
           </div>
           <div class="col">
             <p class="text-end">
               Documentation generated by
               <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
- on 2026-12-20T13:13:19.988017+0000             </p>
+ on 2026-12-20T20:30:35.742189+0000             </p>
           </div>
         </div>
         <br>

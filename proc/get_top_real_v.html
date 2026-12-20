@@ -68,9 +68,6 @@
                 <li class="nav-item">
                   <a class="nav-link" href="../lists/types.html">Derived Types</a>
                 </li>
-                <li class="nav-item">
-                  <a class="nav-link" href="../program/test.html">Program</a>
-                </li>
             </ul>
               <div class="d-flex align-items-end flex-grow-1">
                 <form action="../search.html" role="search" class="ms-auto">
@@ -167,6 +164,11 @@
 </h2>
     
 
+    <p>Read a vector of known length from the top of the Lua stack.</p>
+<p>The top stack entry is interpreted as a Lua table and consumed from the
+stack. The provided val array keeps its length; entries missing from the
+table are filled from default where available. Per-entry problems are
+reported in ErrCode.</p>
 
 
     <h3>Arguments</h3>
@@ -182,7 +184,7 @@
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-val~63"></span>
+              <span class="anchor" id="variable-val~24"></span>
               real(kind=single_k),
             </td>
 <td>intent(out)</td>
@@ -197,7 +199,7 @@
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-errcode~47"></span>
+              <span class="anchor" id="variable-errcode~21"></span>
               integer,
             </td>
 <td>intent(out)</td>
@@ -213,7 +215,7 @@ This array has to have the same length as val.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-l~266"></span>
+              <span class="anchor" id="variable-l~89"></span>
               type(<a href='../type/flu_state.html'>flu_State</a>)
             </td>
 <td></td>
@@ -228,7 +230,7 @@ This array has to have the same length as val.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-default~45"></span>
+              <span class="anchor" id="variable-default~21"></span>
               real(kind=single_k),
             </td>
 <td>intent(in),</td>
@@ -268,18 +270,18 @@ Components will be filled with the help of this default definition.</p>
 <polygon fill="none" stroke="black" points="88.02,-125.27 0,-125.27 0,-101 88.02,-101 88.02,-125.27"/>
 <text xml:space="preserve" text-anchor="middle" x="44.01" y="-109.54" font-family="Helvetica,sans-Serif" font-size="10.50">get_top_real_v</text>
 </g>
-<!-- interface~aot_top_get_val~5 -->
+<!-- interface~aot_top_get_val -->
 <g id="proc~~get_top_real_v~~CallsGraph_node2" class="node">
-<title>interface~aot_top_get_val~5</title>
-<g id="a_proc~~get_top_real_v~~CallsGraph_node2"><a xlink:href="../interface/aot_top_get_val~5.html" xlink:title="aot_top_get_val">
+<title>interface~aot_top_get_val</title>
+<g id="a_proc~~get_top_real_v~~CallsGraph_node2"><a xlink:href="../interface/aot_top_get_val.html" xlink:title="aot_top_get_val">
 <polygon fill="#a7506f" stroke="#a7506f" points="221.41,-262.27 126.64,-262.27 126.64,-238 221.41,-238 221.41,-262.27"/>
 <text xml:space="preserve" text-anchor="middle" x="174.03" y="-246.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">aot_top_get_val</text>
 </a>
 </g>
 </g>
-<!-- proc~get_top_real_v&#45;&gt;interface~aot_top_get_val~5 -->
+<!-- proc~get_top_real_v&#45;&gt;interface~aot_top_get_val -->
 <g id="proc~~get_top_real_v~~CallsGraph_edge1" class="edge">
-<title>proc~get_top_real_v&#45;&gt;interface~aot_top_get_val~5</title>
+<title>proc~get_top_real_v&#45;&gt;interface~aot_top_get_val</title>
 <path fill="none" stroke="#000000" d="M52.98,-125.69C66.19,-145.93 94.15,-186.41 124.02,-215.13 130.03,-220.92 137.05,-226.49 143.87,-231.43"/>
 <polygon fill="#000000" stroke="#000000" points="141.48,-234.03 151.69,-236.86 145.47,-228.28 141.48,-234.03"/>
 </g>
@@ -367,9 +369,9 @@ Components will be filled with the help of this default definition.</p>
 </a>
 </g>
 </g>
-<!-- interface~aot_top_get_val~5&#45;&gt;proc~aot_top_get_extdouble -->
+<!-- interface~aot_top_get_val&#45;&gt;proc~aot_top_get_extdouble -->
 <g id="proc~~get_top_real_v~~CallsGraph_edge7" class="edge">
-<title>interface~aot_top_get_val~5&#45;&gt;proc~aot_top_get_extdouble</title>
+<title>interface~aot_top_get_val&#45;&gt;proc~aot_top_get_extdouble</title>
 <path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M221.6,-256.35C230.14,-257.49 239.27,-258.71 248.42,-259.94"/>
 <polygon fill="#000000" stroke="#000000" points="247.69,-263.37 258.06,-261.22 248.62,-256.43 247.69,-263.37"/>
 </g>
@@ -747,18 +749,18 @@ implementation in a submodule of an interface in a parent module.
 <polygon fill="none" stroke="black" points="218.79,-24.27 130.77,-24.27 130.77,0 218.79,0 218.79,-24.27"/>
 <text xml:space="preserve" text-anchor="middle" x="174.78" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50">get_top_real_v</text>
 </g>
-<!-- interface~aot_top_get_val~9 -->
+<!-- interface~aot_top_get_val~3 -->
 <g id="proc~~get_top_real_v~~CalledByGraph_node2" class="node">
-<title>interface~aot_top_get_val~9</title>
-<g id="a_proc~~get_top_real_v~~CalledByGraph_node2"><a xlink:href="../interface/aot_top_get_val~9.html" xlink:title="aot_top_get_val">
+<title>interface~aot_top_get_val~3</title>
+<g id="a_proc~~get_top_real_v~~CalledByGraph_node2"><a xlink:href="../interface/aot_top_get_val~3.html" xlink:title="aot_top_get_val">
 <polygon fill="#a7506f" stroke="#a7506f" points="94.77,-24.27 0,-24.27 0,0 94.77,0 94.77,-24.27"/>
 <text xml:space="preserve" text-anchor="middle" x="47.38" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">aot_top_get_val</text>
 </a>
 </g>
 </g>
-<!-- interface~aot_top_get_val~9&#45;&gt;proc~get_top_real_v -->
+<!-- interface~aot_top_get_val~3&#45;&gt;proc~get_top_real_v -->
 <g id="proc~~get_top_real_v~~CalledByGraph_edge1" class="edge">
-<title>interface~aot_top_get_val~9&#45;&gt;proc~get_top_real_v</title>
+<title>interface~aot_top_get_val~3&#45;&gt;proc~get_top_real_v</title>
 <path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M95.08,-12.13C102.84,-12.13 110.96,-12.13 118.91,-12.13"/>
 <polygon fill="#000000" stroke="#000000" points="118.85,-15.64 128.85,-12.14 118.85,-8.64 118.85,-15.64"/>
 </g>
@@ -951,13 +953,13 @@ implementation in a submodule of an interface in a parent module.
             <p>
               Aotus
  was developed by APES Team<br>              &copy; 2026 <a rel="license" href="https://opensource.org/licenses/MIT">MIT</a>
-<br /><small>11f1b74f1188</small></p>
+<br /><small>f86655f5c5f3</small></p>
           </div>
           <div class="col">
             <p class="text-end">
               Documentation generated by
               <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
- on 2026-12-20T13:13:19.988017+0000             </p>
+ on 2026-12-20T20:30:35.742189+0000             </p>
           </div>
         </div>
         <br>

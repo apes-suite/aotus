@@ -68,9 +68,6 @@
                 <li class="nav-item">
                   <a class="nav-link" href="../lists/types.html">Derived Types</a>
                 </li>
-                <li class="nav-item">
-                  <a class="nav-link" href="../program/test.html">Program</a>
-                </li>
             </ul>
               <div class="d-flex align-items-end flex-grow-1">
                 <form action="../search.html" role="search" class="ms-auto">
@@ -188,7 +185,7 @@ same line advance_previous = .false. has to be set.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-put_conf~21"></span>
+              <span class="anchor" id="variable-put_conf~7"></span>
               type(<a href='../type/aot_out_type.html'>aot_out_type</a>),
             </td>
 <td>intent(inout)</td>
@@ -198,12 +195,12 @@ same line advance_previous = .false. has to be set.</p>
             <td>::</td>
             <td><strong>put_conf</strong></td>
             <td>
-                
+                <p>Output handle to write to.</p>
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-advance_previous~19"></span>
+              <span class="anchor" id="variable-advance_previous~5"></span>
               logical,
             </td>
 <td>intent(in),</td>
@@ -213,7 +210,7 @@ same line advance_previous = .false. has to be set.</p>
             <td>::</td>
             <td><strong>advance_previous</strong></td>
             <td>
-                
+                <p>If true (default), start the next entry on a new line.</p>
             </td>
         </tr>
     </tbody>
@@ -381,44 +378,14 @@ same line advance_previous = .false. has to be set.</p>
 <g id="proc~~aot_out_breakline~~CalledByGraph_node11" class="node">
 <title>interface~aot_out_val</title>
 <g id="a_proc~~aot_out_breakline~~CalledByGraph_node11"><a xlink:href="../interface/aot_out_val.html" xlink:title="aot_out_val">
-<polygon fill="#a7506f" stroke="#a7506f" points="392.31,-473.61 320.04,-473.61 320.04,-449.34 392.31,-449.34 392.31,-473.61"/>
-<text xml:space="preserve" text-anchor="middle" x="356.17" y="-457.87" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">aot_out_val</text>
-</a>
-</g>
-</g>
-<!-- interface~aot_out_val&#45;&gt;proc~aot_out_val_extdouble -->
-<g id="proc~~aot_out_breakline~~CalledByGraph_edge19" class="edge">
-<title>interface~aot_out_val&#45;&gt;proc~aot_out_val_extdouble</title>
-<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M386.26,-473.97C417.86,-487.56 468.53,-509.33 503.74,-524.46"/>
-<polygon fill="#000000" stroke="#000000" points="502.17,-527.6 512.74,-528.33 504.94,-521.17 502.17,-527.6"/>
-</g>
-<!-- proc~aot_out_val_arr_extdouble -->
-<g id="proc~~aot_out_breakline~~CalledByGraph_node15" class="node">
-<title>proc~aot_out_val_arr_extdouble</title>
-<g id="a_proc~~aot_out_breakline~~CalledByGraph_node15"><a xlink:href="../proc/aot_out_val_arr_extdouble.html" xlink:title="aot_out_val_arr_extdouble">
-<polygon fill="#d9534f" stroke="#d9534f" points="619.83,-473.61 468.81,-473.61 468.81,-449.34 619.83,-449.34 619.83,-473.61"/>
-<text xml:space="preserve" text-anchor="middle" x="544.32" y="-457.87" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">aot_out_val_arr_extdouble</text>
-</a>
-</g>
-</g>
-<!-- interface~aot_out_val&#45;&gt;proc~aot_out_val_arr_extdouble -->
-<g id="proc~~aot_out_breakline~~CalledByGraph_edge35" class="edge">
-<title>interface~aot_out_val&#45;&gt;proc~aot_out_val_arr_extdouble</title>
-<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M392.63,-456.04C411.03,-455.06 434.4,-454.63 457.21,-454.74"/>
-<polygon fill="#000000" stroke="#000000" points="457.15,-458.24 467.18,-454.83 457.21,-451.24 457.15,-458.24"/>
-</g>
-<!-- interface~aot_out_val~2 -->
-<g id="proc~~aot_out_breakline~~CalledByGraph_node12" class="node">
-<title>interface~aot_out_val~2</title>
-<g id="a_proc~~aot_out_breakline~~CalledByGraph_node12"><a xlink:href="../interface/aot_out_val~2.html" xlink:title="aot_out_val">
 <polygon fill="#a7506f" stroke="#a7506f" points="580.45,-279.61 508.18,-279.61 508.18,-255.34 580.45,-255.34 580.45,-279.61"/>
 <text xml:space="preserve" text-anchor="middle" x="544.32" y="-263.87" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">aot_out_val</text>
 </a>
 </g>
 </g>
-<!-- interface~aot_out_val~2&#45;&gt;proc~aot_out_val_quadruple -->
+<!-- interface~aot_out_val&#45;&gt;proc~aot_out_val_quadruple -->
 <g id="proc~~aot_out_breakline~~CalledByGraph_edge23" class="edge">
-<title>interface~aot_out_val~2&#45;&gt;proc~aot_out_val_quadruple</title>
+<title>interface~aot_out_val&#45;&gt;proc~aot_out_val_quadruple</title>
 <path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M580.86,-267.47C599.13,-267.47 622.14,-267.47 644.21,-267.47"/>
 <polygon fill="#000000" stroke="#000000" points="644.12,-270.97 654.12,-267.47 644.12,-263.97 644.12,-270.97"/>
 </g>
@@ -431,11 +398,41 @@ same line advance_previous = .false. has to be set.</p>
 </a>
 </g>
 </g>
-<!-- interface~aot_out_val~2&#45;&gt;proc~aot_out_val_arr_quadruple -->
+<!-- interface~aot_out_val&#45;&gt;proc~aot_out_val_arr_quadruple -->
 <g id="proc~~aot_out_breakline~~CalledByGraph_edge39" class="edge">
-<title>interface~aot_out_val~2&#45;&gt;proc~aot_out_val_arr_quadruple</title>
+<title>interface~aot_out_val&#45;&gt;proc~aot_out_val_arr_quadruple</title>
 <path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M508.03,-273.66C489.92,-275.01 466.98,-275.94 444.49,-276.34"/>
 <polygon fill="#000000" stroke="#000000" points="444.62,-272.83 434.67,-276.47 444.72,-279.83 444.62,-272.83"/>
+</g>
+<!-- interface~aot_out_val~2 -->
+<g id="proc~~aot_out_breakline~~CalledByGraph_node12" class="node">
+<title>interface~aot_out_val~2</title>
+<g id="a_proc~~aot_out_breakline~~CalledByGraph_node12"><a xlink:href="../interface/aot_out_val~2.html" xlink:title="aot_out_val">
+<polygon fill="#a7506f" stroke="#a7506f" points="392.31,-473.61 320.04,-473.61 320.04,-449.34 392.31,-449.34 392.31,-473.61"/>
+<text xml:space="preserve" text-anchor="middle" x="356.17" y="-457.87" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">aot_out_val</text>
+</a>
+</g>
+</g>
+<!-- interface~aot_out_val~2&#45;&gt;proc~aot_out_val_extdouble -->
+<g id="proc~~aot_out_breakline~~CalledByGraph_edge19" class="edge">
+<title>interface~aot_out_val~2&#45;&gt;proc~aot_out_val_extdouble</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M386.26,-473.97C417.86,-487.56 468.53,-509.33 503.74,-524.46"/>
+<polygon fill="#000000" stroke="#000000" points="502.17,-527.6 512.74,-528.33 504.94,-521.17 502.17,-527.6"/>
+</g>
+<!-- proc~aot_out_val_arr_extdouble -->
+<g id="proc~~aot_out_breakline~~CalledByGraph_node15" class="node">
+<title>proc~aot_out_val_arr_extdouble</title>
+<g id="a_proc~~aot_out_breakline~~CalledByGraph_node15"><a xlink:href="../proc/aot_out_val_arr_extdouble.html" xlink:title="aot_out_val_arr_extdouble">
+<polygon fill="#d9534f" stroke="#d9534f" points="619.83,-473.61 468.81,-473.61 468.81,-449.34 619.83,-449.34 619.83,-473.61"/>
+<text xml:space="preserve" text-anchor="middle" x="544.32" y="-457.87" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">aot_out_val_arr_extdouble</text>
+</a>
+</g>
+</g>
+<!-- interface~aot_out_val~2&#45;&gt;proc~aot_out_val_arr_extdouble -->
+<g id="proc~~aot_out_breakline~~CalledByGraph_edge35" class="edge">
+<title>interface~aot_out_val~2&#45;&gt;proc~aot_out_val_arr_extdouble</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M392.63,-456.04C411.03,-455.06 434.4,-454.63 457.21,-454.74"/>
+<polygon fill="#000000" stroke="#000000" points="457.15,-458.24 467.18,-454.83 457.21,-451.24 457.15,-458.24"/>
 </g>
 <!-- interface~aot_out_val~3 -->
 <g id="proc~~aot_out_breakline~~CalledByGraph_node13" class="node">
@@ -578,9 +575,9 @@ same line advance_previous = .false. has to be set.</p>
 <path fill="none" stroke="#000000" d="M243.89,-383.77C347.92,-391.99 547.26,-407.75 652.3,-416.05"/>
 <polygon fill="#000000" stroke="#000000" points="651.95,-419.53 662.2,-416.83 652.51,-412.55 651.95,-419.53"/>
 </g>
-<!-- proc~aot_out_val_arr_double&#45;&gt;interface~aot_out_val -->
-<g id="proc~~aot_out_breakline~~CalledByGraph_edge26" class="edge">
-<title>proc~aot_out_val_arr_double&#45;&gt;interface~aot_out_val</title>
+<!-- proc~aot_out_val_arr_double&#45;&gt;interface~aot_out_val~2 -->
+<g id="proc~~aot_out_breakline~~CalledByGraph_edge27" class="edge">
+<title>proc~aot_out_val_arr_double&#45;&gt;interface~aot_out_val~2</title>
 <path fill="none" stroke="#000000" d="M221.09,-391.02C228.68,-393.56 236.41,-396.41 243.54,-399.47 272.55,-411.95 303.84,-429.74 325.89,-443.06"/>
 <polygon fill="#000000" stroke="#000000" points="323.98,-446 334.33,-448.23 327.63,-440.03 323.98,-446"/>
 </g>
@@ -590,9 +587,9 @@ same line advance_previous = .false. has to be set.</p>
 <path fill="none" stroke="#000000" d="M600.41,-448.93C617.58,-445.02 636.69,-440.67 654.54,-436.6"/>
 <polygon fill="#000000" stroke="#000000" points="655.32,-440.01 664.29,-434.38 653.76,-433.19 655.32,-440.01"/>
 </g>
-<!-- proc~aot_out_val_arr_extdouble&#45;&gt;interface~aot_out_val -->
-<g id="proc~~aot_out_breakline~~CalledByGraph_edge27" class="edge">
-<title>proc~aot_out_val_arr_extdouble&#45;&gt;interface~aot_out_val</title>
+<!-- proc~aot_out_val_arr_extdouble&#45;&gt;interface~aot_out_val~2 -->
+<g id="proc~~aot_out_breakline~~CalledByGraph_edge28" class="edge">
+<title>proc~aot_out_val_arr_extdouble&#45;&gt;interface~aot_out_val~2</title>
 <path fill="none" stroke="#000000" d="M468.69,-468.11C446.85,-468.39 423.59,-468.16 404,-467.42"/>
 <polygon fill="#000000" stroke="#000000" points="404.28,-463.93 394.14,-466.98 403.97,-470.92 404.28,-463.93"/>
 </g>
@@ -602,9 +599,9 @@ same line advance_previous = .false. has to be set.</p>
 <path fill="none" stroke="#000000" d="M232.07,-342.35C316.13,-351.68 481.16,-371.53 619.83,-397.47 633.2,-399.98 647.47,-403.09 660.95,-406.23"/>
 <polygon fill="#000000" stroke="#000000" points="660.03,-409.61 670.57,-408.51 661.65,-402.8 660.03,-409.61"/>
 </g>
-<!-- proc~aot_out_val_arr_int&#45;&gt;interface~aot_out_val -->
-<g id="proc~~aot_out_breakline~~CalledByGraph_edge28" class="edge">
-<title>proc~aot_out_val_arr_int&#45;&gt;interface~aot_out_val</title>
+<!-- proc~aot_out_val_arr_int&#45;&gt;interface~aot_out_val~2 -->
+<g id="proc~~aot_out_breakline~~CalledByGraph_edge29" class="edge">
+<title>proc~aot_out_val_arr_int&#45;&gt;interface~aot_out_val~2</title>
 <path fill="none" stroke="#000000" d="M225.68,-349.04C231.88,-351.44 237.99,-354.24 243.54,-357.47 281.73,-379.73 317.56,-417.15 337.88,-440.52"/>
 <polygon fill="#000000" stroke="#000000" points="334.99,-442.52 344.14,-447.86 340.32,-437.98 334.99,-442.52"/>
 </g>
@@ -614,9 +611,9 @@ same line advance_previous = .false. has to be set.</p>
 <path fill="none" stroke="#000000" d="M205.61,-559.08C279.67,-589.54 481.07,-659.17 619.83,-582.47 673.53,-552.79 702.57,-481.33 714.45,-444.41"/>
 <polygon fill="#000000" stroke="#000000" points="717.69,-445.77 717.27,-435.18 711,-443.72 717.69,-445.77"/>
 </g>
-<!-- proc~aot_out_val_arr_logical&#45;&gt;interface~aot_out_val -->
-<g id="proc~~aot_out_breakline~~CalledByGraph_edge29" class="edge">
-<title>proc~aot_out_val_arr_logical&#45;&gt;interface~aot_out_val</title>
+<!-- proc~aot_out_val_arr_logical&#45;&gt;interface~aot_out_val~2 -->
+<g id="proc~~aot_out_breakline~~CalledByGraph_edge30" class="edge">
+<title>proc~aot_out_val_arr_logical&#45;&gt;interface~aot_out_val~2</title>
 <path fill="none" stroke="#000000" d="M221.48,-533.89C228.95,-531.37 236.54,-528.54 243.54,-525.47 273.04,-512.55 304.72,-493.89 326.77,-480.04"/>
 <polygon fill="#000000" stroke="#000000" points="328.63,-483.01 335.19,-474.69 324.88,-477.1 328.63,-483.01"/>
 </g>
@@ -626,9 +623,9 @@ same line advance_previous = .false. has to be set.</p>
 <path fill="none" stroke="#000000" d="M222.79,-517.06C321.62,-543.12 551.18,-597.72 619.83,-562.47 668.26,-537.61 698.71,-477.6 712.43,-444.45"/>
 <polygon fill="#000000" stroke="#000000" points="715.61,-445.93 716.03,-435.35 709.1,-443.36 715.61,-445.93"/>
 </g>
-<!-- proc~aot_out_val_arr_long&#45;&gt;interface~aot_out_val -->
-<g id="proc~~aot_out_breakline~~CalledByGraph_edge30" class="edge">
-<title>proc~aot_out_val_arr_long&#45;&gt;interface~aot_out_val</title>
+<!-- proc~aot_out_val_arr_long&#45;&gt;interface~aot_out_val~2 -->
+<g id="proc~~aot_out_breakline~~CalledByGraph_edge31" class="edge">
+<title>proc~aot_out_val_arr_long&#45;&gt;interface~aot_out_val~2</title>
 <path fill="none" stroke="#000000" d="M228.95,-491.92C254.14,-485.84 284.15,-478.61 308.59,-472.71"/>
 <polygon fill="#000000" stroke="#000000" points="309.37,-476.12 318.27,-470.38 307.72,-469.32 309.37,-476.12"/>
 </g>
@@ -638,9 +635,9 @@ same line advance_previous = .false. has to be set.</p>
 <path fill="none" stroke="#000000" d="M430.94,-284.08C496.67,-296.08 587.35,-314.73 619.83,-331.47 653.5,-348.83 684.86,-380 703.47,-400.71"/>
 <polygon fill="#000000" stroke="#000000" points="700.64,-402.79 709.86,-408.01 705.9,-398.18 700.64,-402.79"/>
 </g>
-<!-- proc~aot_out_val_arr_quadruple&#45;&gt;interface~aot_out_val~2 -->
-<g id="proc~~aot_out_breakline~~CalledByGraph_edge33" class="edge">
-<title>proc~aot_out_val_arr_quadruple&#45;&gt;interface~aot_out_val~2</title>
+<!-- proc~aot_out_val_arr_quadruple&#45;&gt;interface~aot_out_val -->
+<g id="proc~~aot_out_breakline~~CalledByGraph_edge26" class="edge">
+<title>proc~aot_out_val_arr_quadruple&#45;&gt;interface~aot_out_val</title>
 <path fill="none" stroke="#000000" d="M433.16,-263.19C454.63,-262.47 477.37,-262.22 496.58,-262.54"/>
 <polygon fill="#000000" stroke="#000000" points="496.44,-266.03 506.52,-262.77 496.61,-259.03 496.44,-266.03"/>
 </g>
@@ -650,9 +647,9 @@ same line advance_previous = .false. has to be set.</p>
 <path fill="none" stroke="#000000" d="M231.22,-475.08C246.74,-478.13 263.73,-480.95 279.54,-482.47 430.08,-497.01 483.16,-547.24 619.83,-482.47 639.9,-472.96 636.07,-456.72 654.77,-440.63"/>
 <polygon fill="#000000" stroke="#000000" points="656.64,-443.6 662.68,-434.9 652.53,-437.94 656.64,-443.6"/>
 </g>
-<!-- proc~aot_out_val_arr_real&#45;&gt;interface~aot_out_val -->
-<g id="proc~~aot_out_breakline~~CalledByGraph_edge31" class="edge">
-<title>proc~aot_out_val_arr_real&#45;&gt;interface~aot_out_val</title>
+<!-- proc~aot_out_val_arr_real&#45;&gt;interface~aot_out_val~2 -->
+<g id="proc~~aot_out_breakline~~CalledByGraph_edge32" class="edge">
+<title>proc~aot_out_val_arr_real&#45;&gt;interface~aot_out_val~2</title>
 <path fill="none" stroke="#000000" d="M235.77,-462.14C259.33,-462.01 286.08,-461.86 308.29,-461.74"/>
 <polygon fill="#000000" stroke="#000000" points="308.28,-465.24 318.26,-461.68 308.24,-458.24 308.28,-465.24"/>
 </g>
@@ -662,9 +659,9 @@ same line advance_previous = .false. has to be set.</p>
 <path fill="none" stroke="#000000" d="M240.65,-420.59C343.8,-420.78 546.43,-421.15 652.52,-421.35"/>
 <polygon fill="#000000" stroke="#000000" points="652.2,-424.85 662.21,-421.37 652.21,-417.85 652.2,-424.85"/>
 </g>
-<!-- proc~aot_out_val_arr_string&#45;&gt;interface~aot_out_val -->
-<g id="proc~~aot_out_breakline~~CalledByGraph_edge32" class="edge">
-<title>proc~aot_out_val_arr_string&#45;&gt;interface~aot_out_val</title>
+<!-- proc~aot_out_val_arr_string&#45;&gt;interface~aot_out_val~2 -->
+<g id="proc~~aot_out_breakline~~CalledByGraph_edge33" class="edge">
+<title>proc~aot_out_val_arr_string&#45;&gt;interface~aot_out_val~2</title>
 <path fill="none" stroke="#000000" d="M231.36,-433C256,-438.67 284.83,-445.3 308.46,-450.73"/>
 <polygon fill="#000000" stroke="#000000" points="307.6,-454.12 318.13,-452.96 309.17,-447.3 307.6,-454.12"/>
 </g>
@@ -768,7 +765,9 @@ implementation in a submodule of an interface in a parent module.
     <section>
     <h2><span class="anchor" id="src"></span>Source Code</h2>
     <div class="hl codehilite"><pre><span></span><span class="w">  </span><span class="k">subroutine </span><span class="n">aot_out_breakline</span><span class="p">(</span><span class="n">put_conf</span><span class="p">,</span><span class="w"> </span><span class="n">advance_previous</span><span class="p">)</span>
+<span class="w">    </span><span class="c">!&gt; Output handle to write to.</span>
 <span class="w">    </span><span class="k">type</span><span class="p">(</span><span class="n">aot_out_type</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">inout</span><span class="p">)</span><span class="w">  </span><span class="kd">::</span><span class="w"> </span><span class="n">put_conf</span>
+<span class="w">    </span><span class="c">!&gt; If true (default), start the next entry on a new line.</span>
 <span class="w">    </span><span class="kt">logical</span><span class="p">,</span><span class="w"> </span><span class="k">optional</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">advance_previous</span>
 
 <span class="w">    </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=</span><span class="n">put_conf</span><span class="p">%</span><span class="n">indent</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">indent</span>
@@ -823,13 +822,13 @@ implementation in a submodule of an interface in a parent module.
             <p>
               Aotus
  was developed by APES Team<br>              &copy; 2026 <a rel="license" href="https://opensource.org/licenses/MIT">MIT</a>
-<br /><small>11f1b74f1188</small></p>
+<br /><small>f86655f5c5f3</small></p>
           </div>
           <div class="col">
             <p class="text-end">
               Documentation generated by
               <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
- on 2026-12-20T13:13:19.988017+0000             </p>
+ on 2026-12-20T20:30:35.742189+0000             </p>
           </div>
         </div>
         <br>

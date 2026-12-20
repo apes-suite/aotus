@@ -68,9 +68,6 @@
                 <li class="nav-item">
                   <a class="nav-link" href="../lists/types.html">Derived Types</a>
                 </li>
-                <li class="nav-item">
-                  <a class="nav-link" href="../program/test.html">Program</a>
-                </li>
             </ul>
               <div class="d-flex align-items-end flex-grow-1">
                 <form action="../search.html" role="search" class="ms-auto">
@@ -219,9 +216,9 @@ and store at in the level, to which you might need to return later.</p>
         <ul class="list-group list-group-flush">
             <li class="list-group-item">
               <ul class="list-inline">
-                  <li class="list-inline-item"><a href='aotus_module.html'>aotus_module</a></li>
-                  <li class="list-inline-item"><a href='aot_table_module.html'>aot_table_module</a></li>
                   <li class="list-inline-item"><a href='flu_binding.html'>flu_binding</a></li>
+                  <li class="list-inline-item"><a href='aot_table_module.html'>aot_table_module</a></li>
+                  <li class="list-inline-item"><a href='aotus_module.html'>aotus_module</a></li>
                   <li class="list-inline-item"><a href='aot_fun_module.html'>aot_fun_module</a></li>
               </ul>
             </li>
@@ -1211,7 +1208,7 @@ the path, or used to open the path in.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-fun"></span>
+              <span class="anchor" id="variable-fun~14"></span>
               type(<a href='../type/aot_fun_type.html'>aot_fun_type</a>),
             </td>
 <td>intent(out)</td>
@@ -1252,12 +1249,14 @@ an actual Lua state handle.</p>
 
     </h3>
     
-  <p>This subroutine opens all the tables on the way to the final head node of
-the given path.</p>
-<p>The handle can be either passed in, to be used for the
-look up of the path, or, when specifying the optional
-openLua argument as true, it will return the handle to
-the newly opened Lua script.</p>
+  <p>Open all table nodes along the given path and return the handle of the
+last opened table.</p>
+<p>Traversal stops before a function node, so this routine can be used by
+<a href="../proc/aot_path_open_fun.html">aot_path_open_fun</a> before opening the final function. It returns 0 for
+an empty path or if a table cannot be opened. The returning handle can be
+used for subsequent lookups.</p>
+<p>When the optional openLua argument is true, the Lua script named in the
+path is opened and the returned handle refers to that Lua state.</p>
 
   <h4>Arguments</h4>
       <table class="table table-striped varlist">
@@ -1303,7 +1302,7 @@ the path, or used to open the path in.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-thandle"></span>
+              <span class="anchor" id="variable-thandle~27"></span>
               integer,
             </td>
 <td>intent(out)</td>
@@ -1347,6 +1346,9 @@ an actual Lua state handle.</p>
       <h3>public        interface <a href='../interface/aot_path_close.html'>aot_path_close</a> 
       </h3>
     </div>
+      <div class="card-body">
+        <p>Close all tables that were opened for the given path.</p>
+      </div>
     <ul class="list-group">
           <li class="list-group-item">
                 <h3>
@@ -1400,7 +1402,7 @@ the path, or used to open the path in.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-fun~2"></span>
+              <span class="anchor" id="variable-fun~15"></span>
               type(<a href='../type/aot_fun_type.html'>aot_fun_type</a>),
             </td>
 <td>intent(inout)</td>
@@ -1674,7 +1676,7 @@ Currently supported are function and table</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-key"></span>
+              <span class="anchor" id="variable-key~20"></span>
               character(len=80),
             </td>
               <td>public</td>
@@ -1691,7 +1693,7 @@ Currently supported are function and table</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-pos"></span>
+              <span class="anchor" id="variable-pos~20"></span>
               integer,
             </td>
               <td>public</td>
@@ -1885,7 +1887,7 @@ the list of nodes of the given path.</p><a href="../proc/aot_path_addnode.html" 
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-pos~2"></span>
+              <span class="anchor" id="variable-pos~21"></span>
               integer,
             </td>
 <td>intent(in),</td>
@@ -1900,7 +1902,7 @@ the list of nodes of the given path.</p><a href="../proc/aot_path_addnode.html" 
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-key~2"></span>
+              <span class="anchor" id="variable-key~21"></span>
               character(len=*),
             </td>
 <td>intent(in),</td>
@@ -1950,7 +1952,7 @@ the list of nodes of the given path.</p><a href="../proc/aot_path_addnode.html" 
             <td>::</td>
             <td><strong>me</strong></td>
             <td>
-<p>Path to delet the last node from</p>
+<p>Path to delete the last node from</p>
             </td>
         </tr>
         <tr>
@@ -2193,7 +2195,7 @@ the path, or used to open the path in.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-fun"></span>
+              <span class="anchor" id="variable-fun~14"></span>
               type(<a href='../type/aot_fun_type.html'>aot_fun_type</a>),
             </td>
 <td>intent(out)</td>
@@ -2235,8 +2237,8 @@ an actual Lua state handle.</p>
 </h3></div>
     <div class="card-body">
           
-  <p>This subroutine opens all the tables on the way to the final head node of
-the given path.</p><a href="../proc/aot_path_open_table.html" class="pull-right"><emph>Read more&hellip;</emph></a>
+  <p>Open all table nodes along the given path and return the handle of the
+last opened table.</p><a href="../proc/aot_path_open_table.html" class="pull-right"><emph>Read more&hellip;</emph></a>
 
   <h4>Arguments</h4>
       <table class="table table-striped varlist">
@@ -2282,7 +2284,7 @@ the path, or used to open the path in.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-thandle"></span>
+              <span class="anchor" id="variable-thandle~27"></span>
               integer,
             </td>
 <td>intent(out)</td>
@@ -2370,7 +2372,7 @@ the path, or used to open the path in.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-fun~2"></span>
+              <span class="anchor" id="variable-fun~15"></span>
               type(<a href='../type/aot_fun_type.html'>aot_fun_type</a>),
             </td>
 <td>intent(inout)</td>
@@ -2495,13 +2497,13 @@ is false.</p>
             <p>
               Aotus
  was developed by APES Team<br>              &copy; 2026 <a rel="license" href="https://opensource.org/licenses/MIT">MIT</a>
-<br /><small>11f1b74f1188</small></p>
+<br /><small>f86655f5c5f3</small></p>
           </div>
           <div class="col">
             <p class="text-end">
               Documentation generated by
               <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
- on 2026-12-20T13:13:19.988017+0000             </p>
+ on 2026-12-20T20:30:35.742189+0000             </p>
           </div>
         </div>
         <br>

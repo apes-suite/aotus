@@ -68,9 +68,6 @@
                 <li class="nav-item">
                   <a class="nav-link" href="../lists/types.html">Derived Types</a>
                 </li>
-                <li class="nav-item">
-                  <a class="nav-link" href="../program/test.html">Program</a>
-                </li>
             </ul>
               <div class="d-flex align-items-end flex-grow-1">
                 <form action="../search.html" role="search" class="ms-auto">
@@ -167,7 +164,10 @@
 </h2>
     
 
-    <p>Put the top of the stack into a table.</p>
+    <p>Store the value on top of the Lua stack into a table.</p>
+<p>If key or pos is given and thandle refers to a valid table below the top
+of the stack, the top value is stored and removed from the stack.
+Otherwise the routine does nothing.</p>
 
 
     <h3>Arguments</h3>
@@ -183,7 +183,7 @@
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-l~67"></span>
+              <span class="anchor" id="variable-l~113"></span>
               type(<a href='../type/flu_state.html'>flu_State</a>)
             </td>
 <td></td>
@@ -198,7 +198,7 @@
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-thandle~10"></span>
+              <span class="anchor" id="variable-thandle~36"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -208,12 +208,12 @@
             <td>::</td>
             <td><strong>thandle</strong></td>
             <td>
-                <p>Handle to the table to look the value up in.</p>
+                <p>Handle to the table to write into.</p>
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-key~11"></span>
+              <span class="anchor" id="variable-key~30"></span>
               character(len=*),
             </td>
 <td>intent(in),</td>
@@ -223,15 +223,12 @@
             <td>::</td>
             <td><strong>key</strong></td>
             <td>
-                <p>Name of the entry to look for.</p>
-<p>Key and pos are both optional, however at least one of them has to be
-supplied.
-The key takes precedence over the pos if both are given.</p>
+                <p>Name of the entry to set. If both key and pos are given, key is used.</p>
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-pos~11"></span>
+              <span class="anchor" id="variable-pos~30"></span>
               integer,
             </td>
 <td>intent(in),</td>
@@ -241,8 +238,7 @@ The key takes precedence over the pos if both are given.</p>
             <td>::</td>
             <td><strong>pos</strong></td>
             <td>
-                <p>Position of the entry to look for in the table.</p>
-<p>It allows the access to unnamed arrays in the Lua tables.</p>
+                <p>Position of the entry to set. Used when key is not provided.</p>
             </td>
         </tr>
     </tbody>
@@ -555,19 +551,13 @@ implementation in a submodule of an interface in a parent module.
     <div class="hl codehilite"><pre><span></span><span class="w">  </span><span class="k">subroutine </span><span class="n">aot_table_set_top</span><span class="p">(</span><span class="n">L</span><span class="p">,</span><span class="w"> </span><span class="n">thandle</span><span class="p">,</span><span class="w"> </span><span class="n">key</span><span class="p">,</span><span class="w"> </span><span class="n">pos</span><span class="p">)</span>
 <span class="w">    </span><span class="k">type</span><span class="p">(</span><span class="n">flu_State</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">L</span><span class="w"> </span><span class="c">!! Handle to the Lua script.</span>
 
-<span class="w">    </span><span class="c">!&gt; Handle to the table to look the value up in.</span>
+<span class="w">    </span><span class="c">!&gt; Handle to the table to write into.</span>
 <span class="w">    </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">thandle</span>
 
-<span class="w">    </span><span class="c">!&gt; Name of the entry to look for.</span>
-<span class="w">    </span><span class="c">!!</span>
-<span class="w">    </span><span class="c">!! Key and pos are both optional, however at least one of them has to be</span>
-<span class="w">    </span><span class="c">!! supplied.</span>
-<span class="w">    </span><span class="c">!! The key takes precedence over the pos if both are given.</span>
+<span class="w">    </span><span class="c">!&gt; Name of the entry to set. If both key and pos are given, key is used.</span>
 <span class="w">    </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=*</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">),</span><span class="w"> </span><span class="k">optional</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">key</span>
 
-<span class="w">    </span><span class="c">!&gt; Position of the entry to look for in the table.</span>
-<span class="w">    </span><span class="c">!!</span>
-<span class="w">    </span><span class="c">!! It allows the access to unnamed arrays in the Lua tables.</span>
+<span class="w">    </span><span class="c">!&gt; Position of the entry to set. Used when key is not provided.</span>
 <span class="w">    </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">),</span><span class="w"> </span><span class="k">optional</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">pos</span>
 
 <span class="w">    </span><span class="kt">integer</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">indpos</span>
@@ -618,13 +608,13 @@ implementation in a submodule of an interface in a parent module.
             <p>
               Aotus
  was developed by APES Team<br>              &copy; 2026 <a rel="license" href="https://opensource.org/licenses/MIT">MIT</a>
-<br /><small>11f1b74f1188</small></p>
+<br /><small>f86655f5c5f3</small></p>
           </div>
           <div class="col">
             <p class="text-end">
               Documentation generated by
               <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
- on 2026-12-20T13:13:19.988017+0000             </p>
+ on 2026-12-20T20:30:35.742189+0000             </p>
           </div>
         </div>
         <br>

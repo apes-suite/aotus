@@ -48,7 +48,7 @@ module aot_err_module
   ! As a bitmask is used to encode the error, any combination of them might be
   ! returned.
 
-  !> Indication of a a fatal error if this bit is set in an error code.
+  !> Indication of a fatal error if this bit is set in an error code.
   integer, parameter :: aoterr_Fatal = 0
 
   !> Indication that the requested value does not exist in the Lua script if
@@ -76,7 +76,9 @@ contains
   !! The error message will be written to standard output in this case.
   !!
   !! If either of them is provided, the application will continue and the
-  !! calling side has to deal with the occured error.
+  !! calling side has to deal with the occured error. On error, the Lua error
+  !! object is removed from the stack. Non-string error objects produce a
+  !! fallback description in ErrString.
   subroutine aot_err_handler(L, err, msg, ErrString, ErrCode)
     type(flu_State) :: L !! Handle to the Lua script
 
@@ -88,8 +90,8 @@ contains
     !! provided).
     character(len=*), intent(in) :: msg
 
-    !> Resulting error string obtained by combining msg and the error
-    !! description on the Lua stack.
+    !> Resulting error string obtained from the error description on the Lua
+    !! stack. Non-string error objects yield a fallback description.
     character(len=*), intent(out), optional :: ErrString
 
     !> The Lua error code, just the same as err.

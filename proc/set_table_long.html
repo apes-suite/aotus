@@ -68,9 +68,6 @@
                 <li class="nav-item">
                   <a class="nav-link" href="../lists/types.html">Derived Types</a>
                 </li>
-                <li class="nav-item">
-                  <a class="nav-link" href="../program/test.html">Program</a>
-                </li>
             </ul>
               <div class="d-flex align-items-end flex-grow-1">
                 <form action="../search.html" role="search" class="ms-auto">
@@ -183,7 +180,7 @@
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-val~15"></span>
+              <span class="anchor" id="variable-val~42"></span>
               integer(kind=long_k),
             </td>
 <td>intent(in)</td>
@@ -193,12 +190,12 @@
             <td>::</td>
             <td><strong>val</strong></td>
             <td>
-                <p>Value of the table entry if it exists.</p>
+                <p>Value to set in the table.</p>
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-l~71"></span>
+              <span class="anchor" id="variable-l~117"></span>
               type(<a href='../type/flu_state.html'>flu_State</a>)
             </td>
 <td></td>
@@ -213,7 +210,7 @@
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-thandle~14"></span>
+              <span class="anchor" id="variable-thandle~40"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -223,12 +220,12 @@
             <td>::</td>
             <td><strong>thandle</strong></td>
             <td>
-                <p>Handle to the table to look the value up in.</p>
+                <p>Handle to the table to write into.</p>
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-key~15"></span>
+              <span class="anchor" id="variable-key~34"></span>
               character(len=*),
             </td>
 <td>intent(in),</td>
@@ -238,7 +235,7 @@
             <td>::</td>
             <td><strong>key</strong></td>
             <td>
-                <p>Name of the entry to look for.</p>
+                <p>Name of the entry to set.</p>
 <p>Key and pos are both optional, however at least one of them has to be
 supplied.
 The key takes precedence over the pos if both are given.</p>
@@ -246,7 +243,7 @@ The key takes precedence over the pos if both are given.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-pos~15"></span>
+              <span class="anchor" id="variable-pos~34"></span>
               integer,
             </td>
 <td>intent(in),</td>
@@ -256,7 +253,7 @@ The key takes precedence over the pos if both are given.</p>
             <td>::</td>
             <td><strong>pos</strong></td>
             <td>
-                <p>Position of the entry to look for in the table.</p>
+                <p>Position of the entry to set in the table.</p>
 <p>It allows the access to unnamed arrays in the Lua tables.</p>
             </td>
         </tr>
@@ -515,18 +512,18 @@ implementation in a submodule of an interface in a parent module.
 <polygon fill="none" stroke="black" points="227.04,-24.27 139.02,-24.27 139.02,0 227.04,0 227.04,-24.27"/>
 <text xml:space="preserve" text-anchor="middle" x="183.03" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50">set_table_long</text>
 </g>
-<!-- interface~aot_table_set_val -->
+<!-- interface~aot_table_set_val~2 -->
 <g id="proc~~set_table_long~~CalledByGraph_node2" class="node">
-<title>interface~aot_table_set_val</title>
-<g id="a_proc~~set_table_long~~CalledByGraph_node2"><a xlink:href="../interface/aot_table_set_val.html" xlink:title="aot_table_set_val">
+<title>interface~aot_table_set_val~2</title>
+<g id="a_proc~~set_table_long~~CalledByGraph_node2"><a xlink:href="../interface/aot_table_set_val~2.html" xlink:title="aot_table_set_val">
 <polygon fill="#a7506f" stroke="#a7506f" points="103.02,-24.27 0,-24.27 0,0 103.02,0 103.02,-24.27"/>
 <text xml:space="preserve" text-anchor="middle" x="51.51" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">aot_table_set_val</text>
 </a>
 </g>
 </g>
-<!-- interface~aot_table_set_val&#45;&gt;proc~set_table_long -->
+<!-- interface~aot_table_set_val~2&#45;&gt;proc~set_table_long -->
 <g id="proc~~set_table_long~~CalledByGraph_edge1" class="edge">
-<title>interface~aot_table_set_val&#45;&gt;proc~set_table_long</title>
+<title>interface~aot_table_set_val~2&#45;&gt;proc~set_table_long</title>
 <path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M103.33,-12.13C111.23,-12.13 119.43,-12.13 127.41,-12.13"/>
 <polygon fill="#000000" stroke="#000000" points="127.39,-15.64 137.39,-12.14 127.39,-8.64 127.39,-15.64"/>
 </g>
@@ -628,20 +625,20 @@ implementation in a submodule of an interface in a parent module.
     <div class="hl codehilite"><pre><span></span><span class="w">  </span><span class="k">subroutine </span><span class="n">set_table_long</span><span class="p">(</span><span class="n">val</span><span class="p">,</span><span class="w"> </span><span class="n">L</span><span class="p">,</span><span class="w"> </span><span class="n">thandle</span><span class="p">,</span><span class="w"> </span><span class="n">key</span><span class="p">,</span><span class="w"> </span><span class="n">pos</span><span class="p">)</span>
 <span class="w">    </span><span class="k">type</span><span class="p">(</span><span class="n">flu_State</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">L</span><span class="w"> </span><span class="c">!! Handle to the Lua script.</span>
 
-<span class="w">    </span><span class="c">!&gt; Handle to the table to look the value up in.</span>
+<span class="w">    </span><span class="c">!&gt; Handle to the table to write into.</span>
 <span class="w">    </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">thandle</span>
 
-<span class="w">    </span><span class="c">!&gt; Value of the table entry if it exists.</span>
+<span class="w">    </span><span class="c">!&gt; Value to set in the table.</span>
 <span class="w">    </span><span class="kt">integer</span><span class="p">(</span><span class="nb">kind</span><span class="o">=</span><span class="n">long_k</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">val</span>
 
-<span class="w">    </span><span class="c">!&gt; Name of the entry to look for.</span>
+<span class="w">    </span><span class="c">!&gt; Name of the entry to set.</span>
 <span class="w">    </span><span class="c">!!</span>
 <span class="w">    </span><span class="c">!! Key and pos are both optional, however at least one of them has to be</span>
 <span class="w">    </span><span class="c">!! supplied.</span>
 <span class="w">    </span><span class="c">!! The key takes precedence over the pos if both are given.</span>
 <span class="w">    </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=*</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">),</span><span class="w"> </span><span class="k">optional</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">key</span>
 
-<span class="w">    </span><span class="c">!&gt; Position of the entry to look for in the table.</span>
+<span class="w">    </span><span class="c">!&gt; Position of the entry to set in the table.</span>
 <span class="w">    </span><span class="c">!!</span>
 <span class="w">    </span><span class="c">!! It allows the access to unnamed arrays in the Lua tables.</span>
 <span class="w">    </span><span class="kt">integer</span><span class="p">,</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">),</span><span class="w"> </span><span class="k">optional</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">pos</span>
@@ -685,13 +682,13 @@ implementation in a submodule of an interface in a parent module.
             <p>
               Aotus
  was developed by APES Team<br>              &copy; 2026 <a rel="license" href="https://opensource.org/licenses/MIT">MIT</a>
-<br /><small>11f1b74f1188</small></p>
+<br /><small>f86655f5c5f3</small></p>
           </div>
           <div class="col">
             <p class="text-end">
               Documentation generated by
               <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
- on 2026-12-20T13:13:19.988017+0000             </p>
+ on 2026-12-20T20:30:35.742189+0000             </p>
           </div>
         </div>
         <br>

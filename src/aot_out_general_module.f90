@@ -43,13 +43,19 @@ module aot_out_general_module
   !!
   !! It is used to keep track of the state in the script internally.
   type aot_out_type
-    integer :: outunit !! Unit to write to
-    integer :: indent !! Indentation level (number of spaces)
-    integer :: stack(100) !! Number of entries on each level
-    integer :: level !! Current nesting level in tables
-    logical :: externalOpen !! Flag if file opened outside the aot_out scope
-    integer :: in_step !! Number of spaces for each indentation level
-  end type
+    !> Unit to write to.
+    integer :: outunit
+    !> Current indentation width in spaces.
+    integer :: indent
+    !> Number of entries written on each nesting level.
+    integer :: stack(100)
+    !> Current nesting level in tables.
+    integer :: level
+    !> True if the unit was supplied by the caller and must not be closed.
+    logical :: externalOpen
+    !> Number of spaces added per indentation level.
+    integer :: in_step
+  end type aot_out_type
 
 
 contains
@@ -58,23 +64,32 @@ contains
 ! **************************************************************************** !
   !> Open the file to write to and return a handle (put_conf) to it.
   !!
-  !! This will overwrite the given file, if it already exists.
-  !! Either filename of outUnit has to be specified, use outUnit to write to a
-  !! pre-connected file.
-  !! If both are given, the file will be opened and connected to a new unit,
-  !! outUnit is ignored in this case.
+  !! This will overwrite the given file, if it already exists. The file is
+  !! opened for reading and writing so that [[aot_out_toChunk]] can read it
+  !! back. Either filename or outUnit has to be specified. If both are given,
+  !! the file will be opened and connected to a new unit and outUnit is
+  !! ignored. If neither is given or the unit cannot be opened, outstat is
+  !! nonzero.
   subroutine aot_out_open(put_conf, filename, outUnit, indentation, outstat)
     !------------------------------------------------------------------------
-    type(aot_out_type), intent(out) :: put_conf !! Handle for the file
-    character(len=*), optional, intent(in) :: filename !! File to open
-    integer, optional, intent(in) :: outUnit !! Pre-connected unit to write to
-    integer, optional, intent(in) :: indentation !! Spacer per indentation level
+    !> Handle for the opened output file.
+    type(aot_out_type), intent(out) :: put_conf
+
+    !> Name of the file to open. If provided, outUnit is ignored.
+    character(len=*), optional, intent(in) :: filename
+
+    !> Pre-connected unit to write to when filename is not provided.
+    integer, optional, intent(in) :: outUnit
+
+    !> Number of spaces per indentation level. Defaults to 4.
+    integer, optional, intent(in) :: indentation
 
     !> IO status of the open operation for the given filename or an indication
     !! whether the given outUnit is actually connected to an open file.
     !!
-    !! This returns 0 if the the returned unit has properly been properly
-    !! connected to the file.
+    !! This returns 0 if the returned unit has been connected properly,
+    !! -20 if neither filename nor outUnit was provided, -10 if outUnit is not
+    !! connected, or the IO status from opening filename.
     integer, optional, intent(out) :: outstat
     !------------------------------------------------------------------------
     integer :: iError
@@ -125,8 +140,10 @@ contains
   !!
   !! This will close the file, if the data was not written to a pre-connected
   !! unit (that is the file for the script was opened in the aot_out_open).
+  !! A pre-connected external unit remains open.
   subroutine aot_out_close(put_conf)
     !------------------------------------------------------------------------
+    !> Output handle to close.
     type(aot_out_type), intent(inout)  :: put_conf
     !------------------------------------------------------------------------
     logical :: isOpen
@@ -147,8 +164,13 @@ contains
   !! in an advance_previous = .false.
   subroutine aot_out_open_table(put_conf, tname, advance_previous)
     !------------------------------------------------------------------------
+    !> Output handle to write to.
     type(aot_out_type), intent(inout)  :: put_conf
+
+    !> Optional name of the new table.
     character(len=*), optional, intent(in) :: tname
+
+    !> If false, keep the opening brace on the same line as the previous entry.
     logical, optional, intent(in) :: advance_previous
     !------------------------------------------------------------------------
 
@@ -170,12 +192,15 @@ contains
 ! **************************************************************************** !
   !>  Close the current table.
   !!
-  !! The table on the current table is closed with a curly bracket.
-  !! If this bracket should be put to the same line as the last entry of the
-  !! table, you have to set advance_previous = .false.
+  !! The current table is closed with a curly bracket. If this bracket should
+  !! be put on the same line as the last entry of the table, you have to set
+  !! advance_previous = .false.
   subroutine aot_out_close_table(put_conf, advance_previous)
     !------------------------------------------------------------------------
+    !> Output handle to write to.
     type(aot_out_type), intent(inout)  :: put_conf
+
+    !> If false, put the closing brace on the same line as the last entry.
     logical, optional, intent(in) :: advance_previous
     !------------------------------------------------------------------------
     logical :: loc_adv_prev
@@ -226,7 +251,9 @@ contains
   !! The default is to put each entry on a new line, if it should be on the
   !! same line advance_previous = .false. has to be set.
   subroutine aot_out_breakline(put_conf, advance_previous)
+    !> Output handle to write to.
     type(aot_out_type), intent(inout)  :: put_conf
+    !> If true (default), start the next entry on a new line.
     logical, optional, intent(in) :: advance_previous
 
     character(len=put_conf%indent) :: indent
@@ -270,16 +297,18 @@ contains
 ! **************************************************************************** !
   !> This subroutine converts information written in outunit to string
   subroutine aot_out_toChunk(out_conf, chunk, ErrCode, ErrString)
+    !> Output handle whose file contents should be read.
     type(aot_out_type), intent(in)  :: out_conf
 
-    !> String with Lua code to load.
+    !> String receiving the Lua code, with newlines between records.
     character(len=*), intent(out) :: chunk
 
-    !> Error code returned by Lua during loading or executing the file.
+    !> Error status: 0 on success, 1 if the unit is not open, 2 if chunk is
+    !! too short, or a positive IO status for rewind/read errors.
     !!
     !! This optional parameter might be used to react on errors in the calling
     !! side. If neither ErrCode nor ErrString are given, this subroutine will
-    !! stop the program execution and print the error message
+    !! stop the program execution and print the error message.
     integer, intent(out), optional :: ErrCode
 
     !> Error description

@@ -68,9 +68,6 @@
                 <li class="nav-item">
                   <a class="nav-link" href="../lists/types.html">Derived Types</a>
                 </li>
-                <li class="nav-item">
-                  <a class="nav-link" href="../program/test.html">Program</a>
-                </li>
             </ul>
               <div class="d-flex align-items-end flex-grow-1">
                 <form action="../search.html" role="search" class="ms-auto">
@@ -155,7 +152,7 @@
       </a>
       <div id="inters-0" class="collapse">
         <div class="list-group list-group-flush">
-            <a class="list-group-item" href="../module/aot_extdouble_top_module.html#interface-aot_top_get_val~5">aot_top_get_val</a>
+            <a class="list-group-item" href="../module/aot_extdouble_top_module.html#interface-aot_top_get_val">aot_top_get_val</a>
         </div>
       </div>
     </div>
@@ -189,15 +186,17 @@
     </div>
 
     <div class="col-md-9" id='text'>
-      
+      <p>Top-of-stack retrieval for extended double precision real values.</p>
+<p>Lua numbers are stored in double precision, so values are converted when
+read through this module.</p>
 <br>          <div class="card mb-4">
       <h3 class="card-header card-title bg-light">Uses</h3>
       <div class="card-body">
         <ul class="list-group list-group-flush">
             <li class="list-group-item">
               <ul class="list-inline">
-                  <li class="list-inline-item"><a href='aot_err_module.html'>aot_err_module</a></li>
                   <li class="list-inline-item"><a href='flu_binding.html'>flu_binding</a></li>
+                  <li class="list-inline-item"><a href='aot_err_module.html'>aot_err_module</a></li>
               </ul>
             </li>
             <li class="list-group-item">
@@ -933,7 +932,7 @@ parameter
 <td> =</td>
                 <td>selected_real_kind(18)</td>
             <td>
-                
+                <p>Extended double precision real kind.</p>
             </td>
         </tr>
     </tbody>
@@ -947,10 +946,13 @@ parameter
           <h2>Interfaces</h2>
               <div class="card">
     <div class="card-header bg-light codesum">
-      <span class="anchor" id="interface-aot_top_get_val~5"></span>
-      <h3>public        interface <a href='../interface/aot_top_get_val~5.html'>aot_top_get_val</a> 
+      <span class="anchor" id="interface-aot_top_get_val"></span>
+      <h3>public        interface <a href='../interface/aot_top_get_val.html'>aot_top_get_val</a> 
       </h3>
     </div>
+      <div class="card-body">
+        <p>Interpret the topmost Lua stack entry as a extended double precision real.</p>
+      </div>
     <ul class="list-group">
           <li class="list-group-item">
                 <h3>
@@ -958,7 +960,7 @@ parameter
 
     </h3>
     
-  <p>Interpret topmost entry on Lua stack as a extdouble precision real.</p>
+  <p>Interpret topmost entry on Lua stack as an extended double precision real.</p>
 <p>NOTE that numbers provided by Lua are only double precision.</p>
 
   <h4>Arguments</h4>
@@ -974,7 +976,7 @@ parameter
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-val~34"></span>
+              <span class="anchor" id="variable-val~2"></span>
               real(kind=xdble_k),
             </td>
 <td>intent(out)</td>
@@ -989,7 +991,7 @@ parameter
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-errcode~22"></span>
+              <span class="anchor" id="variable-errcode"></span>
               integer,
             </td>
 <td>intent(out)</td>
@@ -999,12 +1001,12 @@ parameter
             <td>::</td>
             <td><strong>ErrCode</strong></td>
             <td>
-<p>Error code to indicate what kind of problem might have occured.</p>
+<p>Error code to indicate what kind of problem might have occurred.</p>
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-l~109"></span>
+              <span class="anchor" id="variable-l~60"></span>
               type(<a href='../type/flu_state.html'>flu_State</a>)
             </td>
 <td></td>
@@ -1019,7 +1021,7 @@ parameter
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-default~20"></span>
+              <span class="anchor" id="variable-default"></span>
               real(kind=xdble_k),
             </td>
 <td>intent(in),</td>
@@ -1054,7 +1056,7 @@ the Lua script.</p>
 </h3></div>
     <div class="card-body">
           
-  <p>Interpret topmost entry on Lua stack as a extdouble precision real.</p><a href="../proc/aot_top_get_extdouble.html" class="pull-right"><emph>Read more&hellip;</emph></a>
+  <p>Interpret topmost entry on Lua stack as an extended double precision real.</p><a href="../proc/aot_top_get_extdouble.html" class="pull-right"><emph>Read more&hellip;</emph></a>
 
   <h4>Arguments</h4>
       <table class="table table-striped varlist">
@@ -1069,7 +1071,7 @@ the Lua script.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-val~34"></span>
+              <span class="anchor" id="variable-val~2"></span>
               real(kind=xdble_k),
             </td>
 <td>intent(out)</td>
@@ -1084,7 +1086,7 @@ the Lua script.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-errcode~22"></span>
+              <span class="anchor" id="variable-errcode"></span>
               integer,
             </td>
 <td>intent(out)</td>
@@ -1094,12 +1096,12 @@ the Lua script.</p>
             <td>::</td>
             <td><strong>ErrCode</strong></td>
             <td>
-<p>Error code to indicate what kind of problem might have occured.</p>
+<p>Error code to indicate what kind of problem might have occurred.</p>
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-l~109"></span>
+              <span class="anchor" id="variable-l~60"></span>
               type(<a href='../type/flu_state.html'>flu_State</a>)
             </td>
 <td></td>
@@ -1114,7 +1116,7 @@ the Lua script.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-default~20"></span>
+              <span class="anchor" id="variable-default"></span>
               real(kind=xdble_k),
             </td>
 <td>intent(in),</td>
@@ -1152,13 +1154,13 @@ the Lua script.</p>
             <p>
               Aotus
  was developed by APES Team<br>              &copy; 2026 <a rel="license" href="https://opensource.org/licenses/MIT">MIT</a>
-<br /><small>11f1b74f1188</small></p>
+<br /><small>f86655f5c5f3</small></p>
           </div>
           <div class="col">
             <p class="text-end">
               Documentation generated by
               <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
- on 2026-12-20T13:13:19.988017+0000             </p>
+ on 2026-12-20T20:30:35.742189+0000             </p>
           </div>
         </div>
         <br>

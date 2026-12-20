@@ -66,7 +66,7 @@ module aot_path_module
 
     !> Link to possible child of this node
     type(aot_path_node_type), pointer :: child => NULL()
-  end type
+  end type aot_path_node_type
 
   !> This type is the main data structure of the module and describes the path.
   !!
@@ -85,7 +85,7 @@ module aot_path_module
 
     !> Moving head through the linked list of path nodes.
     type(aot_path_node_type), pointer :: head => NULL()
-  end type
+  end type aot_path_type
 
   !> Taking care of the linked list in a copying routine for the assignment of
   !! aot_path_type.
@@ -110,7 +110,7 @@ module aot_path_module
     module procedure aot_path_open_table
   end interface aot_path_open
 
-  ! Close all tables, that were opened for the given path.
+  !> Close all tables that were opened for the given path.
   interface aot_path_close
     module procedure aot_path_close_fun
     module procedure aot_path_close_table
@@ -209,7 +209,7 @@ contains
   !! With the optional isEmpty argument, it can be tested, if the list
   !! is completely empty after this operation.
   subroutine aot_path_delNode(me, isEmpty)
-    !> Path to delet the last node from
+    !> Path to delete the last node from
     type(aot_path_type), intent(inout) :: me
     !> Flag, if resulting path is empty (contains no nodes anymore)
     logical, intent(out), optional :: isEmpty
@@ -345,13 +345,16 @@ contains
   end subroutine aot_path_open_fun
 
 
-  !> This subroutine opens all the tables on the way to the final head node of
-  !! the given path.
+  !> Open all table nodes along the given path and return the handle of the
+  !! last opened table.
   !!
-  !! The handle can be either passed in, to be used for the
-  !! look up of the path, or, when specifying the optional
-  !! openLua argument as true, it will return the handle to
-  !! the newly opened Lua script.
+  !! Traversal stops before a function node, so this routine can be used by
+  !! [[aot_path_open_fun]] before opening the final function. It returns 0 for
+  !! an empty path or if a table cannot be opened. The returning handle can be
+  !! used for subsequent lookups.
+  !!
+  !! When the optional openLua argument is true, the Lua script named in the
+  !! path is opened and the returned handle refers to that Lua state.
   subroutine aot_path_open_table(me, conf, thandle, openLua)
     !> The path object to open as a function
     type(aot_path_type), intent(inout) :: me
@@ -473,8 +476,8 @@ contains
   !!
   !! This routine transforms a given path into a special notation. Each element
   !! is added to the string, separated by a . char.
-  !! If the resulting string is to long for the provided buffer /ref
-  !! pathAsString, the buffer will stay empty to not have the caller proceed
+  !! If the resulting string is too long for the provided buffer
+  !! `pathAsString`, the buffer will stay empty to not have the caller proceed
   !! with incomplete results.
   subroutine aot_path_toString( path, pathAsString )
     !> The path which information should be printed

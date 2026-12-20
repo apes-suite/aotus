@@ -68,9 +68,6 @@
                 <li class="nav-item">
                   <a class="nav-link" href="../lists/types.html">Derived Types</a>
                 </li>
-                <li class="nav-item">
-                  <a class="nav-link" href="../program/test.html">Program</a>
-                </li>
             </ul>
               <div class="d-flex align-items-end flex-grow-1">
                 <form action="../search.html" role="search" class="ms-auto">
@@ -167,6 +164,11 @@
 </h2>
     
 
+    <p>Read a vector of unknown length from the top of the Lua stack.</p>
+<p>The top stack entry is interpreted as a Lua table and consumed from the
+stack. The returned vector is allocated up to maxlength entries. Missing
+entries are filled from default when provided. Lua numbers are converted
+from double to quadruple precision.</p>
 
 
     <h3>Arguments</h3>
@@ -182,7 +184,7 @@
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-val~23"></span>
+              <span class="anchor" id="variable-val~64"></span>
               real(kind=quad_k),
             </td>
 <td>intent(out),</td>
@@ -198,7 +200,7 @@ but not exceed maxlength, if provided.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-errcode~13"></span>
+              <span class="anchor" id="variable-errcode~42"></span>
               integer,
             </td>
 <td>intent(out),</td>
@@ -216,7 +218,7 @@ is provided, an zerosized array will be returned.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-maxlength~2"></span>
+              <span class="anchor" id="variable-maxlength~14"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -231,7 +233,7 @@ is provided, an zerosized array will be returned.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-l~91"></span>
+              <span class="anchor" id="variable-l~257"></span>
               type(<a href='../type/flu_state.html'>flu_State</a>)
             </td>
 <td></td>
@@ -246,7 +248,7 @@ is provided, an zerosized array will be returned.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-default~11"></span>
+              <span class="anchor" id="variable-default~36"></span>
               real(kind=quad_k),
             </td>
 <td>intent(in),</td>
@@ -286,18 +288,18 @@ Components will be filled with the help of this default definition.</p>
 <polygon fill="none" stroke="black" points="145.02,-125.27 0,-125.27 0,-101 145.02,-101 145.02,-125.27"/>
 <text xml:space="preserve" text-anchor="middle" x="72.51" y="-109.54" font-family="Helvetica,sans-Serif" font-size="10.50">get_top_quadruple_vvect</text>
 </g>
-<!-- interface~aot_top_get_val~5 -->
+<!-- interface~aot_top_get_val -->
 <g id="proc~~get_top_quadruple_vvect~~CallsGraph_node2" class="node">
-<title>interface~aot_top_get_val~5</title>
-<g id="a_proc~~get_top_quadruple_vvect~~CallsGraph_node2"><a xlink:href="../interface/aot_top_get_val~5.html" xlink:title="aot_top_get_val">
+<title>interface~aot_top_get_val</title>
+<g id="a_proc~~get_top_quadruple_vvect~~CallsGraph_node2"><a xlink:href="../interface/aot_top_get_val.html" xlink:title="aot_top_get_val">
 <polygon fill="#a7506f" stroke="#a7506f" points="278.41,-262.27 183.64,-262.27 183.64,-238 278.41,-238 278.41,-262.27"/>
 <text xml:space="preserve" text-anchor="middle" x="231.03" y="-246.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">aot_top_get_val</text>
 </a>
 </g>
 </g>
-<!-- proc~get_top_quadruple_vvect&#45;&gt;interface~aot_top_get_val~5 -->
+<!-- proc~get_top_quadruple_vvect&#45;&gt;interface~aot_top_get_val -->
 <g id="proc~~get_top_quadruple_vvect~~CallsGraph_edge1" class="edge">
-<title>proc~get_top_quadruple_vvect&#45;&gt;interface~aot_top_get_val~5</title>
+<title>proc~get_top_quadruple_vvect&#45;&gt;interface~aot_top_get_val</title>
 <path fill="none" stroke="#000000" d="M85.57,-125.65C104.94,-145.5 144.5,-185.01 181.02,-215.13 187.67,-220.62 195.13,-226.21 202.18,-231.26"/>
 <polygon fill="#000000" stroke="#000000" points="199.99,-234 210.19,-236.89 204.02,-228.27 199.99,-234"/>
 </g>
@@ -385,9 +387,9 @@ Components will be filled with the help of this default definition.</p>
 </a>
 </g>
 </g>
-<!-- interface~aot_top_get_val~5&#45;&gt;proc~aot_top_get_extdouble -->
+<!-- interface~aot_top_get_val&#45;&gt;proc~aot_top_get_extdouble -->
 <g id="proc~~get_top_quadruple_vvect~~CallsGraph_edge7" class="edge">
-<title>interface~aot_top_get_val~5&#45;&gt;proc~aot_top_get_extdouble</title>
+<title>interface~aot_top_get_val&#45;&gt;proc~aot_top_get_extdouble</title>
 <path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M278.6,-256.35C287.14,-257.49 296.27,-258.71 305.42,-259.94"/>
 <polygon fill="#000000" stroke="#000000" points="304.69,-263.37 315.06,-261.22 305.62,-256.43 304.69,-263.37"/>
 </g>
@@ -765,18 +767,18 @@ implementation in a submodule of an interface in a parent module.
 <polygon fill="none" stroke="black" points="275.79,-24.27 130.77,-24.27 130.77,0 275.79,0 275.79,-24.27"/>
 <text xml:space="preserve" text-anchor="middle" x="203.28" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50">get_top_quadruple_vvect</text>
 </g>
-<!-- interface~aot_top_get_val~2 -->
+<!-- interface~aot_top_get_val~4 -->
 <g id="proc~~get_top_quadruple_vvect~~CalledByGraph_node2" class="node">
-<title>interface~aot_top_get_val~2</title>
-<g id="a_proc~~get_top_quadruple_vvect~~CalledByGraph_node2"><a xlink:href="../interface/aot_top_get_val~2.html" xlink:title="aot_top_get_val">
+<title>interface~aot_top_get_val~4</title>
+<g id="a_proc~~get_top_quadruple_vvect~~CalledByGraph_node2"><a xlink:href="../interface/aot_top_get_val~4.html" xlink:title="aot_top_get_val">
 <polygon fill="#a7506f" stroke="#a7506f" points="94.77,-24.27 0,-24.27 0,0 94.77,0 94.77,-24.27"/>
 <text xml:space="preserve" text-anchor="middle" x="47.38" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">aot_top_get_val</text>
 </a>
 </g>
 </g>
-<!-- interface~aot_top_get_val~2&#45;&gt;proc~get_top_quadruple_vvect -->
+<!-- interface~aot_top_get_val~4&#45;&gt;proc~get_top_quadruple_vvect -->
 <g id="proc~~get_top_quadruple_vvect~~CalledByGraph_edge1" class="edge">
-<title>interface~aot_top_get_val~2&#45;&gt;proc~get_top_quadruple_vvect</title>
+<title>interface~aot_top_get_val~4&#45;&gt;proc~get_top_quadruple_vvect</title>
 <path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M94.98,-12.13C102.64,-12.13 110.78,-12.13 119.02,-12.13"/>
 <polygon fill="#000000" stroke="#000000" points="118.77,-15.64 128.77,-12.14 118.77,-8.64 118.77,-15.64"/>
 </g>
@@ -976,13 +978,13 @@ implementation in a submodule of an interface in a parent module.
             <p>
               Aotus
  was developed by APES Team<br>              &copy; 2026 <a rel="license" href="https://opensource.org/licenses/MIT">MIT</a>
-<br /><small>11f1b74f1188</small></p>
+<br /><small>f86655f5c5f3</small></p>
           </div>
           <div class="col">
             <p class="text-end">
               Documentation generated by
               <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
- on 2026-12-20T13:13:19.988017+0000             </p>
+ on 2026-12-20T20:30:35.742189+0000             </p>
           </div>
         </div>
         <br>
