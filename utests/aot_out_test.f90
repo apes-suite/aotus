@@ -39,6 +39,9 @@ program aot_out_test
   character(len=1024) :: chunk
   character(len=5) :: smallchunk
   character(len=80) :: ErrString
+  character(len=80) :: tricky
+  character(len=80) :: readstr
+  real :: readreal
   logical :: is_open
   logical :: wrote_file
 
@@ -64,6 +67,10 @@ program aot_out_test
     call aot_out_val(out_conf, 456, 'height')
     call aot_out_close_table(out_conf)
     call aot_out_val(out_conf, [1, 2, 3, 4], 'testarray')
+    call aot_out_val(out_conf, [1, 2, 3], 'zero_mpl', max_per_line=0)
+    call aot_out_val(out_conf, 1.5, 'realval')
+    tricky = "it's a \ test" // new_line('x') // 'second'
+    call aot_out_val(out_conf, tricky, 'tricky')
 
     call aot_out_toChunk(out_conf, chunk, ErrCode=iError, &
       &                  ErrString=ErrString)
@@ -105,6 +112,29 @@ program aot_out_test
         call check(all(arr_err == 0), 'written array read without errors')
         deallocate(arr_err)
       end if
+
+      call aot_get_val(L=L, key='zero_mpl', val=arr, ErrCode=arr_err, &
+        &              maxlength=3)
+      call check(allocated(arr) .and. size(arr) == 3, &
+        &        'read back array with invalid max_per_line')
+      if (allocated(arr)) then
+        call check(all(arr == [1, 2, 3]), 'invalid max_per_line array values')
+        deallocate(arr)
+      end if
+      if (allocated(arr_err)) deallocate(arr_err)
+
+      readstr = ''
+      call aot_get_val(L=L, key='tricky', val=readstr, ErrCode=iError)
+      call check(iError == 0, 'read escaped string without error')
+      call check(trim(readstr) == trim(tricky), &
+        &        'escaped string roundtrip preserves content')
+
+      readreal = 0.0
+      call aot_get_val(L=L, key='realval', val=readreal, ErrCode=iError)
+      call check(iError == 0, 'read real value without error')
+      call check(abs(readreal - 1.5) <= epsilon(readreal), &
+        &        'named real value roundtrip')
+
       call close_config(L)
     end if
   end if
